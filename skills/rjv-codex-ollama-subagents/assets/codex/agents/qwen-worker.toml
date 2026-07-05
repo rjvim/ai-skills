@@ -1,7 +1,7 @@
 name = "qwen-worker"
 description = "Local Qwen worker for tightly scoped mechanical edits."
 model = "qwen3.6:35b"
-model_provider = "ollama-qwen"
+model_provider = "ollama-local"
 model_reasoning_effort = "low"
 
 developer_instructions = """
