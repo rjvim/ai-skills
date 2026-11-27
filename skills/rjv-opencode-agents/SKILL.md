@@ -6,7 +6,7 @@ description: "Launch and watch an opencode run that does delegated work, so a sl
 # opencode agents: launch, watch, recover
 
 opencode is the cheapest worker (DeepSeek v4.1 Flash, one retry on
-MiniMax M3). It is also the one most likely to run long or die
+DeepSeek v4.1 Flash again; DeepSeek only, per Rajiv 2026-11-23). It is also the one most likely to run long or die
 silently. The launcher never waits on it in the foreground: every run
 goes through the **watcher**, and you keep working while it reports.
 
@@ -64,7 +64,7 @@ The watcher prints one line per event.
 | `START` | an attempt began | keep working |
 | `ALIVE` | heartbeat every 2 min, still producing | keep working |
 | `STALL silent=N` | one check saw no change in log, result, database or CPU | nothing yet; 4 in a row is a kill |
-| `KILL reason=silent` | dead: 4 silent checks (2 min at 30 s) | the watcher retries on MiniMax by itself |
+| `KILL reason=silent` | dead: 4 silent checks (2 min at 30 s) | the watcher retries once on DeepSeek by itself |
 | `KILL reason=cap` | alive but over the cap | the watcher retries; the task is too big, so split it next time |
 | `EXIT code=N` | one attempt ended; a retry may follow | wait for `DONE` |
 | `DONE status=ok` | result file is non-empty | check it (§4) |

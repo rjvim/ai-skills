@@ -99,6 +99,26 @@ with `git log --grep "Verified by nothing"`.
 
 Done when the commit body says what ran.
 
+## Speed: why fast checks matter
+
+Verification is what lets you hand off more work: with checks you
+trust, many agents run at once and you read evidence, not every diff.
+A slow check shrinks that: fewer runs per batch, and a failure is
+harder to place. So keep the loop fast:
+
+- Run only the checks the diff triggers: touched files, the slice's
+  own scenarios, the checklist items whose trigger matches.
+- One heavy run per merge batch, before the commit, never per edit.
+- On a loaded machine, run test files one at a time with a longer
+  timeout. A timeout under load is not a pass: rerun the file alone
+  once to place the cause, and say in the commit body that the first
+  failure was load.
+- A check that is slow every time is a defect: make it faster, or
+  move it to the batch run.
+
+Done when every check that ran was triggered by the diff, and no
+heavy suite ran per edit.
+
 ## 5. Review
 
 - **One correctness reviewer, several rounds.** Never add a second

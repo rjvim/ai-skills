@@ -113,7 +113,8 @@ Where:   exact files / dirs / commands allowed
 Know:    facts you already have, so it does not rediscover them
 Do not:  what to leave alone
 Return:  the distilled shape you want back (file:line list, diff, verdict)
-Budget:  10 min
+Budget:  10 min; at 20 min you will be stopped. Push as soon as done.
+Limits:  no polling long runs; one browser job machine-wide; never stash
 ```
 
 A vague brief is the usual reason a worker runs long.
@@ -138,9 +139,38 @@ opencode gets only mechanical work and is fast, so a slow run means
 looping.
 
 A worker that runs well past its box was given too much, or too little
-to go on. Let it finish, then split the next one smaller or brief it
-better. Stop a worker only when it is clearly stuck: no new output for
-several minutes, or looping on the same step.
+to go on. Split the next one smaller or brief it better.
+
+**Twice the box is the hard limit.** At 2x its box, check the worker's
+real state (its worktree's commits, its output files), not its transcript.
+If the work is done but unshipped, stop the worker and ship it yourself.
+If it is not done, stop it and relaunch a smaller piece. Never let a worker
+run past 2x because it says it is waiting.
+
+## 5a. Agents do judgment; scripts do runs
+
+Seen on 2026-11-20: an Opus agent ran 2.5 hours on a merge. Its work was
+committed after 30 minutes; it spent the rest re-running browser probe
+runs and polling their output files. Earlier the same day, five agents ran
+browser jobs at once and held the machine at load 40.
+
+- **Mechanical work is a script or a codemod, not an agent.** A rename,
+  a migration, a version bump, a sweep with a known rule: write the
+  command, run it in the background, read the result. An agent only for
+  the parts that need judgment.
+- **Long runs belong to the orchestrator.** A probe run, a full suite, a
+  screenshot sweep: the orchestrator starts it as a background command
+  and reads it when the host says it exited. A worker never polls an
+  output file and never waits on a run longer than its box.
+- **A worker's brief ends at "pushed".** Done criteria met means commit
+  and push now. Extra verification runs come after the push, or go back
+  to the orchestrator as a separate step.
+- **One browser job at a time, machine-wide.** Probes, Playwright, bench,
+  screenshots, agent-browser. Never launch two workers that each run a
+  browser. Check `uptime` first; over 16 means wait. Stop dev servers the
+  moment their job ends; kill orphaned test browsers.
+- **Every brief says:** time box and the 2x stop, push when done,
+  no polling, one browser job, never `git stash`, never `--no-verify`.
 
 ## 6. Run in parallel when pieces are independent
 
