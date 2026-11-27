@@ -27,13 +27,13 @@
 # quiet there while CPU time still moves.
 #
 # Env: OPENCODE_CHECK_SEC (default 30), OPENCODE_SILENT_MAX (default 4 checks),
-#      OPENCODE_MODELS (default "opencode-go/deepseek-v4.1-flash opencode-go/minimax-m3").
+#      OPENCODE_MODELS (default "opencode-go/deepseek-v4.1-flash opencode-go/deepseek-v4.1-flash").
 set -u
 dir=$1 prompt_file=$2 result=$3 cap_min=$4 mode=${5:-text}
 check=${OPENCODE_CHECK_SEC:-30}
 silent_max=${OPENCODE_SILENT_MAX:-4}
 beat_min=${OPENCODE_HEARTBEAT_MIN:-2}
-models=${OPENCODE_MODELS:-"opencode-go/deepseek-v4.1-flash opencode-go/minimax-m3"}
+models=${OPENCODE_MODELS:-"opencode-go/deepseek-v4.1-flash opencode-go/deepseek-v4.1-flash"}
 wal=~/.local/share/opencode/opencode.db-wal
 log="$result.log"
 

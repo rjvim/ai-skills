@@ -101,6 +101,11 @@ Done when the screenshot shows the fix on the live URL.
 - Reuse a running dev server; never start one per agent.
 - Kill servers, browsers and emulators you started as soon as the
   check is done.
+- In a long multi-agent run, keep a reaper going: every 5 minutes kill
+  your own processes (from your clones or helpers) older than 20
+  minutes at under 1% CPU, and orphaned headless browsers. Never touch
+  other repos' processes. Cap heavy runs (tests, tsc, fallow) at two
+  machine-wide with a lock wrapper, and run fallow once at merge.
 
 ## Report
 
