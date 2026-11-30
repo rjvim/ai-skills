@@ -23,7 +23,8 @@ sweeping is a minute a cheaper model could have spent.
 > the cheapest rung (§7), while you keep working or keep talking.
 
 Binds every orchestrator in Claude Code. Codex has its own copy,
-`rjv-subagents-codex`. Claude Code cannot run local Ollama models.
+`rjv-subagents-codex`. Claude Code runs local Ollama models through the
+`rjv-opencode-agents` watcher (§7 there).
 
 ## 1. Do it yourself, or delegate
 

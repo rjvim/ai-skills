@@ -117,9 +117,38 @@ stayed alive (no STALL) and was killed at the cap; a fake opencode that
 hangs with no output was killed after 2 silent checks on both models,
 with no orphan processes left.
 
+## 7. Local models (Ollama)
+
+The same watcher runs a local model: set `OPENCODE_MODELS="ollama/<name>"`.
+The model must be listed under `provider.ollama.models` in
+`~/.config/opencode/opencode.jsonc`.
+
+- **Context.** opencode's own system prompt and tool list take most of a
+  32k window. A 32k model answered "I'm ready to help!" to a real brief
+  (2026-11-30). Use a variant built with `PARAMETER num_ctx 65536`
+  (`qwen3-coder-next-64k`), and give that window as the config's `limit.context`.
+- **Brief small.** Ask one narrow question per file, or give a tight spec
+  to type out. An open "find every bug in 600 lines" missed the HIGH. The
+  same model answered "every unavailable path: throws or returns?" in 30 s and found it.
+- **Liveness.** The work runs in Ollama's `llama-server`, so the watcher
+  counts its CPU time as a sign of life.
+- **Memory.** It refuses to start an `ollama/*` model below
+  `OPENCODE_MIN_FREE_PCT` (25) free memory. The event is `SKIP reason=memory`.
+- **Kill.** On a kill or a failed exit it runs `ollama stop <name>`, which
+  stops generation and frees the memory. Tested: a 1-minute cap killed a
+  long essay at 64 s and left no model loaded.
+- **Load.** A cold start of a 52 GB model takes about 20 to 40 s. Keep
+  the cap at 3x the box anyway.
+- **Text mode, code pasted.** Paste the numbered code into the brief and
+  run `text`. In `repo` mode the same model read the file itself and got
+  the answer wrong. With the code pasted, it listed every path correctly
+  (2026-11-30, 2 min).
+- **Never the gate.** A local hit is a lead. Check it against the code
+  before acting, as in §4.
+
 ## Related
 
 - `rjv-subagents-claude` / `rjv-subagents-codex`: which work goes to
   opencode, and the boxes.
-- `rjv-codex-ollama-subagents`: local models through
-  `opencode-local.sh`, which has its own memory gate.
+- `rjv-codex-ollama-subagents`: Codex's local runners (`ollama-chat.sh`
+  for one-shot text through the API, `local-codex-agent.sh`).
