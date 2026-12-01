@@ -51,8 +51,10 @@ result path, and never edits the repo".
 1. Entry 1 links the round-1 brief and the result path.
 2. When the reviewer's entry arrives, read its result file, fix, and post
    the next round's brief as a new entry. The user relays nothing.
-3. When a round comes back `CLEAN`, post a closing entry and stop your
-   watcher.
+3. When a round comes back `CLEAN`, post "clean, keep watching": a
+   regression pass or QA can still open round N+1. Close the thread
+   (closing entry, both watchers stop) only when the PR merges or closes.
+   Seen 2026-12-01: closing at CLEAN left round 4 unseen for an hour.
 
 Done when the round-1 entry is posted and your watcher is running.
 
