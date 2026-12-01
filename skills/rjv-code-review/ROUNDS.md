@@ -3,24 +3,17 @@
 The loop branch of [`rjv-code-review`](SKILL.md). Read it when you write
 a round brief, read a round result, or clean up after a review.
 
-Claude writes a brief file, the reviewer (Codex, opencode or Neon, the
-Antigravity CLI `agy`) writes a result file. Every reviewer carries the
-same weight. Pick how the files travel:
+Claude writes a brief file, the reviewer (Codex, opencode, Neon or a
+Claude session) writes a result file. Every reviewer carries the same
+weight. Pick how the files travel:
 
 | The reviewer session... | Mode |
 |---|---|
-| can run a shell watcher (Claude, Codex, opencode, Neon) | **thread**: the default |
+| can run a shell watcher | **thread**: the default, over `rjv-session-link` |
 | cannot, or the user asks to paste paths | **by hand**: the user pastes each brief path in and each result path back |
 
-Then pick who starts the reviewer:
-
-| Start | When | How |
-|---|---|---|
-| **foreground**: the default | always, unless the user asks for background | the user opens the reviewer session and hands it the thread path once |
-| **background** | only when the user asks for it in this session | Claude reviewer: `rjv-agent-dispatch`. Neon: `agy -p "<read the brief, follow it, post in the thread>"` as a background command. Codex or opencode: their own skills (`codex:rescue`, `rjv-opencode-agents`) |
-
-**Never start the reviewer session yourself unless the user asks for a
-background start in this session.** Both starts post to the same thread.
+**Never start a reviewer session yourself unless the user asks for a
+background start in this session** (`rjv-session-link` owns how).
 
 ```
 ~/.reviews/<project>/<topic>/round-1-brief.md    Claude writes
@@ -49,24 +42,17 @@ the loop.
 
 ## Thread mode
 
-One thread per review, in the topic folder, using the thread rules of
-`rjv-agent-relay` (append-only heredoc entries, `## <n> · <lead|reviewer> · <time>`
-headers, entries under 10 lines, its `scripts/watch-thread.sh`).
+Open the link as `rjv-session-link` says: `THREAD.md` in the topic folder,
+roles `lead` and `reviewer`, foreground start by default. Add these lines
+to the thread's rules section: "the reviewer reads each brief the lead
+links, writes the result file it names, posts `round N: <verdict>` and the
+result path, and never edits the repo".
 
-1. Write `~/.reviews/<project>/<topic>/THREAD.md`: a rules section (the
-   lines above, plus "the reviewer posts `round N: <verdict>` and the
-   result path; it never edits the repo"), then entry 1 linking the
-   round-1 brief.
-2. Foreground: give the user one line, once: `For the reviewer session: <absolute THREAD.md path>`.
-   Background: start the reviewer as the table says, with the thread path in its prompt.
-3. Start your watcher (`watch-thread.sh <THREAD.md> lead`) under Monitor
-   with a 30-minute timeout; re-arm it on expiry. Then keep working on
-   anything else; never sit in a wait.
-4. When the reviewer's entry arrives, read its result file, fix, and
-   post the next round's brief as a new entry. The user relays nothing.
-5. The reviewer's watcher (`watch-thread.sh <THREAD.md> reviewer`)
-   picks up each new round. If it has stopped, the user tells that
-   session "next round".
+1. Entry 1 links the round-1 brief and the result path.
+2. When the reviewer's entry arrives, read its result file, fix, and post
+   the next round's brief as a new entry. The user relays nothing.
+3. When a round comes back `CLEAN`, post a closing entry and stop your
+   watcher.
 
 Done when the round-1 entry is posted and your watcher is running.
 
