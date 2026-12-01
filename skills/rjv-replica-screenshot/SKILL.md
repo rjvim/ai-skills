@@ -1,6 +1,6 @@
 ---
 name: rjv-replica-screenshot
-description: "Produce the one PR screenshot for a journey when the real screen won't render locally (broken dev build, feature flag, unstageable state, backend-only change with no easy UI path). Build a faithful HTML replica of the actual component using the REAL server payload strings, screenshot the after state, label it as payload-rendered. Triggers: 'add before/after screenshots' but the page is blank/broken in dev, 'the live page can't render', 'show the fix visually but I can't reach the screen'."
+description: "How-to: produce a labeled HTML replica PR screenshot from real dumped server payload strings when the real screen will not render locally (broken dev build, feature flag, unstageable state, backend-only change). Uses rjv-github-image-upload and rjv-pr-descriptions. Triggers: page is blank/broken in dev, live page cannot render, show the fix visually without reaching the screen."
 license: MIT
 ---
 

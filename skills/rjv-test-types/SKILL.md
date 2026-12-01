@@ -1,6 +1,6 @@
 ---
 name: rjv-test-types
-description: Which kind of test proves a change - end-to-end flow, property test or differential test - and how to write each so an agent cannot fool it. Use when choosing or writing tests for a feature, an invariant (money, balances, parsing, retries) or a rewrite or migration that must keep behaviour. The phases around testing live in rjv-verify; criterion mapping in rjv-spec-driven.
+description: "How-to: choose and write the test type that proves a change—end-to-end flow, property test or differential test—so an agent cannot fool it. Use when choosing or writing tests for a feature, invariant (money, balances, parsing, retries) or rewrite/migration. Verification phases live in rjv-verify; criterion mapping in rjv-spec-driven."
 ---
 
 # Test types that keep agents honest

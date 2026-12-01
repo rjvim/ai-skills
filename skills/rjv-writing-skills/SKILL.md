@@ -1,6 +1,6 @@
 ---
 name: rjv-writing-skills
-description: "Write, review or prune instructions that agents read: a skill (SKILL.md and its sibling files), an AGENTS.md or CLAUDE.md, or any doc an agent reaches through a pointer. Use when creating a skill, editing one, auditing a repo's internal skills, or when an agent keeps ignoring what a skill says, or global instructions grow long or contradict each other. Owns trigger choice, steps and reference layout, leading words, completion criteria, pruning, house prose, and testing a skill by running it."
+description: "How-to: write, review or prune instructions agents read (SKILL.md and sibling files, AGENTS.md, CLAUDE.md). Owns trigger choice, steps and reference layout, leading words, completion criteria, pruning, house prose and testing a skill by running it. Use when creating, editing or auditing skills or fixing ignored instructions."
 ---
 
 # Writing skills agents obey

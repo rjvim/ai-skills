@@ -1,6 +1,6 @@
 ---
 name: rjv-github-image-upload
-description: "Upload local images to GitHub and embed them in a PR/issue/comment as canonical github.com/user-attachments URLs (private repos stay private), via the gh-image CLI. Triggers: 'attach a screenshot to the PR', 'add an image to the PR/issue', 'show test results in the PR', 'embed before/after screenshots'."
+description: "Mechanism: upload local images to GitHub via the gh-image CLI and embed them in a PR, issue or comment as canonical github.com/user-attachments URLs (private repos stay private). Triggers: attach a screenshot to the PR, add an image to the PR/issue, show test results in the PR, embed before/after screenshots."
 license: MIT
 ---
 

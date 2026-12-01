@@ -1,6 +1,6 @@
 ---
 name: rjv-code-review
-description: "Review a code change, a proposed fix or a design for behavioral regressions, especially when a prior review missed a bug. Also runs the round-numbered review loop: Claude writes a brief file for Codex, opencode or Neon, the reviewer writes a result file, and both travel through a shared thread file both sessions watch, or by hand; every path absolute. Use for PR reviews, design reviews, follow-up review rounds, writing a review brief, reading a review result, and claims that a fix is clean. Works in Claude Code and Codex."
+description: "How-to: review a code change, proposed fix or design for behavioral regressions, and run the round-numbered review loop under ~/.reviews/ using rjv-session-link. Use for PR reviews, design reviews, follow-up review rounds, writing a review brief, reading a review result, and claims that a fix is clean. Works in Claude Code and Codex."
 ---
 
 # Code review: prove the neighboring behavior

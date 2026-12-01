@@ -1,6 +1,6 @@
 ---
 name: rjv-advisor-fable
-description: Claude Code only. When to consult the Fable advisor in a session started with `claude --advisor fable`, so Fable is spent only on decisions while Opus or Sonnet does the work. Use when the session has an advisor tool, when the user says advisor, Fable advisor or "ask Fable", or asks how to turn the advisor on for one session. Which model does delegated work stays with rjv-subagents-claude.
+description: "Mechanism: Claude Code only. Turn on and consult the Fable advisor tool per session (`claude --advisor fable`) so Fable is spent only on decisions while Opus or Sonnet does the work. Use when the session has an advisor tool, when the user says advisor, Fable advisor or 'ask Fable', or asks how to turn it on for one session. Delegation policy lives in rjv-delegate and rjv-subagents-claude."
 ---
 
 # Fable advisor, per session
