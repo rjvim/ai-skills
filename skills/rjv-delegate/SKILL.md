@@ -25,7 +25,6 @@ stall on difficulty.
 - **opencode**: `rjv-opencode-agents` (watched DeepSeek v4.1 Flash runs).
 - **Local Ollama**: `rjv-codex-ollama-subagents` (explorer, worker, one-shot).
 - **Other sessions**: `rjv-session-link` (shared thread file, dispatch).
-- **Model picker and spawn hooks**: `rjv-jev-decisions`.
 
 ## 1. Do it yourself, or delegate
 
@@ -62,7 +61,6 @@ Split by whether the job touches the repo (repo tools vs self-contained
 text), then pick the rung from your host mechanism (`rjv-subagents-claude`
 or `rjv-subagents-codex`).
 
-- **Ask Jev.** `rjv-jev-decisions` returns tier, model and time boxes.
 - **Always set the model explicitly.** Silent inheritance of the parent
   model is the most common leak.
 - **Unsure means one rung up.** A failed cheap attempt costs more than
@@ -74,8 +72,7 @@ or `rjv-subagents-codex`).
   higher): secrets, credentials, customer data, approval or
   access-control logic, migrations, the harness, or anything where a
   quiet mistake reaches production. No local or third-party model sees
-  it. Do not run `jev-model-pick.sh` on its brief either (it sends the
-  brief to TypeSafe).
+  it.
 - **A forwarder goes cheapest.** A subagent whose only job is one shell
   call to another agent runs on the cheapest rung.
 
@@ -168,8 +165,8 @@ Never sit in a foreground sleep, poll loop or blocking wait.
 
 - **You check it.** A cheap worker's PASS can be wrong. Run tests, read
   the diff, try a case the worker never saw.
-- **Keep or escalate.** `rjv-jev-decisions`' `jev-verify.sh` checks a
-  report against acceptance items; escalate one rung only when something
+- **Keep or escalate.** Check a report against its
+  acceptance items; escalate one rung only when something
   is missing.
 - **Never let a cheap worker be the gate.** Review, bug-hunting and
   approval stay on the big model or an independent reviewer

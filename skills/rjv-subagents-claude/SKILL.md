@@ -39,8 +39,7 @@ looping.
   not inherit the parent's model.
 - **Sensitive work stays on Claude** (Sonnet or higher). Never send
   secrets, credentials, customer data, approval/access-control logic,
-  migrations, harness edits or production-risk work to opencode or
-  `jev-model-pick.sh`.
+  migrations, harness edits or production-risk work to opencode.
 - **opencode** runs only through `rjv-opencode-agents`, which puts text
   work in an empty directory and watches every run. `repo` mode (under
   `--auto`) only when the user asks in this session; never start one on
@@ -55,5 +54,3 @@ looping.
 - **Unattended runs.** No Opus subagents unless the piece is Hard.
 - **Global instructions** live at `~/.claude/CLAUDE.md` (prune with
   `rjv-writing-skills`).
-- **Model picker and spawn hooks**: `rjv-jev-decisions` (`jev-model-pick.sh`
-  fills in tier, model and boxes; hooks catch missing `model`).
