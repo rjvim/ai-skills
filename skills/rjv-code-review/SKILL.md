@@ -9,7 +9,7 @@ Review the behavior users can reach. A passing test and a plausible diff do not 
 
 A stated scope limits what you report on. It does not limit what you read. When an existing rule, producer or feature the change depends on sits outside the scope, read it anyway and report the gap as a finding: "the brief put X out of scope, and the change depends on it". **Base a clean verdict only on code you read**, never on code the scope told you to skip.
 
-When you run the review loop with Codex, opencode or Neon (writing a round brief, opening the review thread, reading a round result, or cleaning up the round files under `~/.reviews/`), read [`ROUNDS.md`](ROUNDS.md). **Never start a reviewer (Codex, opencode or Neon) yourself unless the user asks in this session or the plan's Cast (`rjv-gated-build`) names a self-started reviewer**; otherwise the user starts it and hands it the thread path, or relays each file by hand.
+When you run the review loop with Codex, opencode or Neon (writing a round brief, opening the review thread, reading a round result, or cleaning up the round files under `~/.reviews/`), read [`ROUNDS.md`](ROUNDS.md). **Never start a reviewer (Codex, opencode or Neon) yourself unless the user asks in this session or the plan's Cast (`rjv-gated-build`) names a self-started reviewer**; otherwise the user starts it and hands it the thread path (`rjv-session-link`), or relays each file by hand.
 
 ## Before judging the diff
 
