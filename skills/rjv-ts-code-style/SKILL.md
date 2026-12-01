@@ -1,6 +1,6 @@
 ---
 name: rjv-ts-code-style
-description: How TypeScript and TSX are written and wired in a pnpm monorepo - imports (package names, `./`, `@/` for bundled code, `#src/` for Node-run code, never `../`), kebab-case files, a shared tsconfig package, strict TypeScript without enums or any. Use when writing, moving, converting or reviewing .ts/.tsx files, package.json or tsconfig.json. A repo's own skill names which of its packages are Node-run or bundled.
+description: "How-to: write and wire strict TypeScript and TSX in a pnpm monorepo—imports (package names, ./, @/ for bundled code, #src/ for Node-run code, never ../), kebab-case files, shared tsconfig package, no enums or any. Use when writing, moving, converting or reviewing .ts/.tsx files, package.json or tsconfig.json."
 ---
 
 # TypeScript code style

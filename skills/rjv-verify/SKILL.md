@@ -1,6 +1,6 @@
 ---
 name: rjv-verify
-description: How a change proves it works, phase by phase - picking the proof before code, running the change, a failing check, before a commit or PR, review, and after a missed bug. Use before calling work done, when choosing what tests to write, when a check keeps failing or is flaky, before committing or opening a PR, and when a bug escaped review. Points to rjv-test-types, rjv-verify-skill and rjv-diff-checklist; small fixes stay with rjv-fast-code.
+description: "How-to: prove a change works phase by phase—pick the proof before code, run the change, stop after three failed fix rounds, run cheap checks before commit or PR, review once, and turn missed bugs into rules. Points to rjv-test-types, rjv-verify-skill, rjv-diff-checklist, rjv-code-review and rjv-laravel-hooks; small fixes use rjv-work-plan's simple lane."
 ---
 
 # Verify: evidence before done
@@ -20,8 +20,8 @@ This skill holds the phases. Each phase points to the material it needs.
 | 5. Review | one reviewer, diff-triggered checklist | `rjv-code-review`, `rjv-diff-checklist` |
 | 6. After a miss | turn it into a rule | `rjv-diff-checklist` |
 
-A small fix through `rjv-fast-code` skips phases 1, 5 and 6. Phase 3
-and the live look still apply.
+A small fix through `rjv-work-plan`'s `simple` lane (`/rjv-fast-code`)
+skips phases 1, 5 and 6. Phase 3 and the live look still apply.
 
 ## 1. Before code: pick the proof
 

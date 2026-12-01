@@ -1,6 +1,6 @@
 ---
 name: rjv-monochart
-description: "Draw a system as a terminal-native text diagram — boxes, rails, arrows — that lives in a README, code comment, or chat. Topology (things fan out) or flow (decisions, loops). Cheap, diffable, renders anywhere monospace does. Triggers: 'monochart', 'draw a flowchart', 'flowchart this', 'diagram it', 'draw the flow', 'ascii diagram', 'terminal diagram', 'box diagram', 'sketch the architecture', 'draw it out', 'show the topology'."
+description: "How-to: draw a system as a terminal-native text diagram (boxes, rails, arrows) for a README, code comment or chat. Covers topology (fan-out) and flow (decisions, loops) via PLAN-DRAW-VERIFY. Triggers: monochart, draw a flowchart, flowchart this, diagram it, draw the flow, ascii diagram, terminal diagram, box diagram, sketch the architecture, show the topology."
 ---
 
 # monochart: draw a system in text, in the terminal

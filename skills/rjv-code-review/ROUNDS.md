@@ -32,8 +32,8 @@ or a commit. `<project>` is the repo folder's name.
   directory, so no printed path is relative or starts with `~`.
   The user copies it straight into the other tool.
 - In Claude Code, gather the facts (diff, SHAs, prior art, callers) with
-  cheap subagents per `rjv-subagents-claude`. The big model writes the
-  brief.
+  cheap subagents per `rjv-delegate` and `rjv-subagents-claude`. The big
+  model writes the brief.
 - End the reply with the brief's absolute path on its own line.
 
 The review is **done** when a round comes back `CLEAN` or the user ends

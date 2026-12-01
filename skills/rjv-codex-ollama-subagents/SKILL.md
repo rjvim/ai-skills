@@ -1,6 +1,6 @@
 ---
 name: rjv-codex-ollama-subagents
-description: "How to run local Ollama models: as separate Codex or opencode processes with repository tools (gemma-explorer, gemma-worker), or as a one-shot text function with no tools (ollama-chat.sh). Covers install, Ollama serve tuning, the runners and their time-budget flags, prompt rules and verifying the output. When to delegate at all and which worker to pick is rjv-subagents-codex. Triggers: local Ollama, local model, gemma-explorer, gemma-worker, ollama-chat, local-codex-agent, opencode-local, one-shot local model."
+description: "Mechanism: run local Ollama models as separate Codex or opencode processes with repo tools (gemma-explorer, gemma-worker) or as a one-shot text function (ollama-chat.sh). Covers setup, Ollama serve tuning, runner scripts and time-budget flags. Delegation policy lives in rjv-delegate; host rungs and boxes in rjv-subagents-codex. Triggers: local Ollama, local model, gemma-explorer, gemma-worker, ollama-chat, local-codex-agent, opencode-local, one-shot local model."
 ---
 
 # Codex + local Ollama
@@ -33,8 +33,9 @@ flags and the expected model-load evidence.
 
 ## Routing and time budgets
 
-Which worker to pick and the time boxes are owned by `rjv-subagents-codex`
-(§3 and §5). Every runner refuses to start without a box: set
+Delegation policy lives in `rjv-delegate`; which worker to pick and the
+time boxes are owned by `rjv-subagents-codex`. Every runner refuses to
+start without a box: set
 `OLLAMA_CHAT_MINUTES` for `ollama-chat.sh` and `LOCAL_AGENT_MINUTES` for the
 explorer, worker and `opencode-local.sh`.
 
@@ -98,7 +99,7 @@ following, use mode (a):
   reviewer.
 
 When a local draft is worth it at all, and why high-stakes drafts stay on a
-cloud model: `rjv-subagents-codex`.
+cloud model: `rjv-delegate` §3 and `rjv-subagents-codex`.
 
 **How to run.** Use the bundled runner (relative to this skill dir). `ollama run`
 emits TTY escape codes into stdout even when redirected, so it is the wrong tool here.

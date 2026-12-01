@@ -1,6 +1,6 @@
 ---
 name: rjv-verify-skill
-description: Write or harden a repo's own `verify` skill - the smoke harness that boots, drives and inspects the running app before a commit. Use when a repo has an app but no verify skill, when a verify run is slow or flaky, or when asked to make an agent able to test its own changes end to end. When to run it lives in rjv-verify.
+description: "How-to: write or harden a repo's own verify skill—the smoke harness that boots, drives and inspects the running app before a commit. Use when a repo has an app with no verify skill, when a verify run is slow or flaky, or when making an agent test its own changes end to end. When to run it lives in rjv-verify."
 ---
 
 # Writing a repo's verify skill

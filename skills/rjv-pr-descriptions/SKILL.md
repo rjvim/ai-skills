@@ -1,6 +1,6 @@
 ---
 name: rjv-pr-descriptions
-description: Use when writing, generating, updating, or fixing a GitHub PR or GitLab MR description. Splits the body into what a tester can check in the UI alone and what needs code or environment setup; each part is written from the tester's view, with grounded steps, a screenshot or a command's output, and ticks for what was actually run. Enforces hard caps; on update preserves checked checkboxes + author content; posts the result.
+description: "How-to: write, generate, update or fix a GitHub PR or GitLab MR description for the tester. Splits the body into Test in the UI and Needs code or environment setup, with grounded steps, evidence (using rjv-github-image-upload and rjv-replica-screenshot), honest ticks and hard caps; preserves checked checkboxes and author content on update."
 ---
 
 # PR Descriptions
