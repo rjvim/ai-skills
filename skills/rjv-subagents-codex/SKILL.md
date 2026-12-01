@@ -48,7 +48,7 @@ queues parallel calls, so their boxes are larger.
 - **Sensitive work stays on Codex cloud models** (Terra or higher).
   Never send secrets, credentials, customer data, approval/access-control
   logic, migrations, harness edits or production-risk work to local
-  Ollama, opencode or `jev-model-pick.sh`.
+  Ollama or opencode.
 - **opencode** runs only through `rjv-opencode-agents`, which puts text
   work in an empty directory and watches every run. `repo` mode (under
   `--auto`) only when the user asks in this session; never start one on
@@ -63,5 +63,3 @@ queues parallel calls, so their boxes are larger.
   Luna. No Astra sub-agents unless the piece is Hard.
 - **Global instructions** live at `~/.codex/AGENTS.md` (prune with
   `rjv-writing-skills`).
-- **Model picker and spawn hooks**: `rjv-jev-decisions` (`jev-model-pick.sh`
-  fills in tier, model and boxes; hooks catch missing model).
