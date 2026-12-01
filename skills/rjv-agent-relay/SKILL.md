@@ -20,6 +20,9 @@ thread. Every hand-out and report below is a thread entry. In a hand-out
 entry, name the part, its brief path and how to report; in a report, the
 part, the branch head and the result.md path.
 
+Workers are listed in `~/.agents/sessions.json` (local, never committed; see
+`rjv-session-link`). Read it for a worker's tool, config folder and launch command.
+
 ## Files
 
 One folder per initiative, every path absolute:
