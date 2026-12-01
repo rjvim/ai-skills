@@ -1,6 +1,6 @@
 ---
 name: rjv-session-link
-description: "The link between two agent sessions: a shared append-only thread file both sides watch every 20 seconds, and how the other session starts (foreground: the user opens it, the default; background: Claude starts it, only when asked). Covers workers crm, cmm, main, codex, opencode and neon (Antigravity agy). Use when opening, joining, watching, rotating or closing a thread, or starting another session. What travels over the link is owned by rjv-agent-relay (lead work) and rjv-code-review (review rounds)."
+description: "Mechanism: link two agent sessions over a shared append-only thread file watched every 20 seconds, and start another session (foreground by default; background only when asked, including dispatch.sh and OpenAI Codex CLI runner rules). Covers workers in ~/.agents/sessions.json. Use when opening, joining, watching, rotating or closing a thread, or starting another session. What travels over the link is owned by rjv-agent-relay and rjv-code-review."
 ---
 
 # Session link: thread file and start
@@ -19,7 +19,8 @@ Workers are listed in `~/.agents/sessions.json`. That file is local and never
 committed; copy `sessions.example.json` from this skill to start it. Read it
 to find a worker's tool, config folder and launch command.
 
-What may go to Codex, opencode or Neon: `rjv-subagents-claude` §3.
+What may go to Codex, opencode or Neon: `rjv-delegate` §3 and the host
+mechanism skill (`rjv-subagents-claude` or `rjv-subagents-codex`).
 
 ## Starting the other session
 
@@ -50,6 +51,29 @@ limits. `scripts/dispatch.sh` wraps it; `D=<topic folder>/dispatch`.
 `CLAUDE_CONFIG_DIR=<config-dir> claude agents` shows that account's
 sessions; `claude attach <id>` takes one over. Tested 2026-11-27 on crm:
 a killed worker resumed within 10 s with its conversation intact.
+
+### Background OpenAI Codex CLI runner
+
+Applies when the user asks you to start Codex CLI or a plan's Cast names
+a self-started Codex reviewer:
+
+- **15-minute wall-clock cap.** Run in the background with a 15-minute
+  hard cap (Codex sandboxes hang). Cap relaunches at 3; a persistent
+  no-verdict is a tooling failure—park the step and report it.
+- **Cancel-first on timeout.** Timeout → cancel → verify nothing is
+  running → relaunch `--fresh`. Do not reattach to preserve work:
+  reattach can die silently and orphan runs for hours.
+- **Kill orphans.** Cancelled or hung jobs leave `codex app-server`,
+  `codex resume`, and `app-server-broker`; `pkill -9 -f` them so they do
+  not pile up.
+- **Sandbox limits.** Its sandbox cannot run tests (no writable temp
+  dir; hangs "verifying"). Run the suite yourself and paste results;
+  Codex reads files (`grep`/`sed`/`cat`) only.
+- **Git.** As an author Codex writes files but cannot run git; commit
+  from the orchestrator. As a reviewer it writes nothing.
+- **Resuming.** Session/thread ids are resumable (`--resume-last` / by
+  id) for follow-up rounds needing prior context, subject to
+  cancel-first.
 
 ## The thread
 
