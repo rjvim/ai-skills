@@ -17,7 +17,7 @@ before a commit.
 | several apps | one per app: `.claude/skills/verify-<app>/SKILL.md` |
 
 Codex reads the same files when the repo's `AGENTS.md` points to them.
-An existing local-test skill (for example `carnelian-local-test`) is a
+An existing local-test skill (for example `myapp-local-test`) is a
 verify skill already: harden it, never add a second one.
 
 ## 2. Write five sections

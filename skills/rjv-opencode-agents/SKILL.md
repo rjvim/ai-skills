@@ -6,7 +6,7 @@ description: "Launch and watch an opencode run that does delegated work, so a sl
 # opencode agents: launch, watch, recover
 
 opencode is the cheapest worker (DeepSeek v4.1 Flash, one retry on
-DeepSeek v4.1 Flash again; DeepSeek only, per Rajiv 2026-11-23). It is also the one most likely to run long or die
+DeepSeek v4.1 Flash again; DeepSeek only, per the user 2026-11-23). It is also the one most likely to run long or die
 silently. The launcher never waits on it in the foreground: every run
 goes through the **watcher**, and you keep working while it reports.
 

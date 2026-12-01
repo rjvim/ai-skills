@@ -90,7 +90,7 @@ file paths; each fact marked "checked in code" or "not checked">
 
 ## How to reply
 1. Read <absolute path of the installed rjv-code-review SKILL.md, e.g.
-   /Users/<you>/.agents/skills/rjv-code-review/SKILL.md> and follow it.
+   $HOME/.agents/skills/rjv-code-review/SKILL.md> and follow it.
    This is a read-only review: edit, stage or commit nothing in the
    repo. The only file you write is the result file below.
 2. Write your result to <absolute path of round-N-result.md>.
