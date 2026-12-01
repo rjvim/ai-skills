@@ -12,8 +12,7 @@ weight. Pick how the files travel:
 | can run a shell watcher | **thread**: the default, over `rjv-session-link` |
 | cannot, or the user asks to paste paths | **by hand**: the user pastes each brief path in and each result path back |
 
-**Never start a reviewer session yourself unless the user asks for a
-background start in this session** (`rjv-session-link` owns how).
+Starting a reviewer session yourself: `rjv-session-link` owns the rule and how.
 
 ```
 ~/.reviews/<project>/<topic>/round-1-brief.md    Claude writes

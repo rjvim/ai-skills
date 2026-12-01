@@ -152,12 +152,7 @@ style doing the wrong thing):
   documented repo standard overrides the baseline. Skip what tooling already
   enforces.
 
-Reviewer posture is adversarial. First restate the invariant, then look for a
-legal implementation shape that violates it while leaving the author's exact
-fixtures green. Inspect the adjacent load-bearing boundaries as well as the
-touched files. Approval evidence names the bypasses attempted and the failure
-path exercised. A working diff alone does not show that the invariant will
-survive the next refactor.
+Reviewer posture and approval evidence: `rjv-code-review` ("Disprove the change").
 
 Reviewer output ends with exactly one verdict:
 

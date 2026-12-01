@@ -68,7 +68,7 @@ Split by whether the job touches the repo, then pick the rung.
 | **Repo tools** (recon, file reads, edits, running commands) | Haiku → Sonnet → Opus |
 | **Self-contained text** (context is all in the prompt) | opencode → Haiku → Sonnet |
 
-opencode runs DeepSeek Flash and retries on MiniMax. Give it only work
+opencode runs DeepSeek v4.1 Flash only, with one retry on the same model. Give it only work
 whose context fits in the prompt. `repo` mode (the repo under `--auto`)
 only when the user asks for an opencode run on the repo in this session;
 never start one on your own. It reads files and runs shell commands
@@ -80,7 +80,7 @@ brief never names a secret, a credential or customer data.
 | Rung | Mechanical | Standard | Hard |
 |---|---|---|---|
 | Model | Haiku | Sonnet | Opus |
-| opencode | DeepSeek Flash, retry on MiniMax | not used | not used |
+| opencode | DeepSeek v4.1 Flash, one retry | not used | not used |
 
 - **Ask Jev.** `rjv-jev-decisions`' `jev-model-pick.sh` returns the tier, the
   model, and the time boxes. Its hooks fill in a model when you

@@ -19,9 +19,7 @@ Workers are listed in `~/.agents/sessions.json`. That file is local and never
 committed; copy `sessions.example.json` from this skill to start it. Read it
 to find a worker's tool, config folder and launch command.
 
-What may go to Codex, opencode or Neon follows `rjv-subagents-claude` §3:
-work touching secrets, credentials, customer data, money or production
-stays on Claude. A brief for opencode or Neon never names a secret.
+What may go to Codex, opencode or Neon: `rjv-subagents-claude` §3.
 
 ## Starting the other session
 

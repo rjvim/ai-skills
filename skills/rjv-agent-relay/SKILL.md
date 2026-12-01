@@ -65,15 +65,8 @@ way `rjv-subagents-claude` §4 says, plus these lines every time:
 3. **Read-only repos:** name any repo it must not change.
 4. **Standing rules:** never git stash, never `--no-verify`, never
    force-push; its own dev-server port and agent-browser session name,
-   killed when done; never ports 3456 or 4173; at most 3 subagents,
-   model named.
-   **Keep the worker session cheap**, said in every brief: the worker
-   keeps judgment and integration, and sends legwork (sweeps, file
-   reads across many files, mechanical edits, test batches, waiting on
-   runs) to Haiku or Sonnet subagents, or to opencode DeepSeek through
-   `rjv-opencode-agents` for 5-10 minute self-contained text. It loads
-   `rjv-subagents-claude` first, reads results as distilled answers, and
-   never pulls whole logs, test output or large files into its own context.
+   killed when done; never ports 3456 or 4173. Say in every brief: load
+   `rjv-subagents-claude` for model and count.
 5. **Done means:** the exact deliverable and its format, and the checks
    that must pass.
 6. **Log and result:** append `HH:MM what` to log.md as it goes;
@@ -85,6 +78,8 @@ way `rjv-subagents-claude` §4 says, plus these lines every time:
 One part per brief. A worker's part must not touch files the lead, the
 lead's agents or another worker are changing at the same time. Hand the
 brief out with a thread entry that links it.
+
+PLAN.md here is the relay ledger, not a `rjv-work-plan` `.plans/` file.
 
 Done when the brief carries all seven lines and the hand-out entry is
 posted.

@@ -128,10 +128,9 @@ heavy suite ran per edit.
   `REVIEW.md`, the diff checklist. Rounds build on each other: give
   each round the earlier findings and past failures
   (`rjv-code-review`).
-- **Checks sit out of reach.** Read `REVIEW.md`, the diff checklist
-  and the spec from the base branch (`git show origin/main:REVIEW.md`),
-  never from the change under review. A diff that edits the checks
-  that judge it is a finding.
+- **Checks sit out of reach.** `REVIEW.md` and the diff checklist are read
+  from the base branch: `rjv-diff-checklist`. Read the spec from the base
+  branch too.
 - **Review a commit.** A review result belongs to one SHA. A push
   during the review makes the result stale; review the new SHA.
 - Run the diff checklist from `rjv-diff-checklist`: only items whose
