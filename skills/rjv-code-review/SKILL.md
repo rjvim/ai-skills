@@ -1,6 +1,6 @@
 ---
 name: rjv-code-review
-description: "Review a code change, a proposed fix or a design for behavioral regressions, especially when a prior review missed a bug. Also runs the round-numbered review loop: Claude writes a brief file for Codex or opencode, the user relays it, the reviewer writes a result file, every path absolute. Use for PR reviews, design reviews, follow-up review rounds, writing a review brief, reading a review result, and claims that a fix is clean. Works in Claude Code and Codex."
+description: "Review a code change, a proposed fix or a design for behavioral regressions, especially when a prior review missed a bug. Also runs the round-numbered review loop: Claude writes a brief file for Codex, opencode or Neon, the reviewer writes a result file, and both travel through a shared thread file both sessions watch, or by hand; every path absolute. Use for PR reviews, design reviews, follow-up review rounds, writing a review brief, reading a review result, and claims that a fix is clean. Works in Claude Code and Codex."
 ---
 
 # Code review: prove the neighboring behavior
@@ -9,7 +9,7 @@ Review the behavior users can reach. A passing test and a plausible diff do not 
 
 A stated scope limits what you report on. It does not limit what you read. When an existing rule, producer or feature the change depends on sits outside the scope, read it anyway and report the gap as a finding: "the brief put X out of scope, and the change depends on it". **Base a clean verdict only on code you read**, never on code the scope told you to skip.
 
-When you run the review loop with Codex or opencode (writing a round brief, reading a round result, or cleaning up the round files under `~/.reviews/`), read [`ROUNDS.md`](ROUNDS.md). **Never start a reviewer (Codex or opencode) yourself unless the user asks in this session or the plan's Cast (`rjv-gated-build`) names a self-started reviewer**; otherwise the user relays each file by hand.
+When you run the review loop with Codex, opencode or Neon (writing a round brief, opening the review thread, reading a round result, or cleaning up the round files under `~/.reviews/`), read [`ROUNDS.md`](ROUNDS.md). **Never start a reviewer (Codex, opencode or Neon) yourself unless the user asks in this session or the plan's Cast (`rjv-gated-build`) names a self-started reviewer**; otherwise the user starts it and hands it the thread path, or relays each file by hand.
 
 ## Before judging the diff
 
