@@ -15,14 +15,9 @@ skill that uses it: `rjv-agent-relay` for a lead handing out parts,
 
 ## Workers
 
-| Worker | Runs as | Launch |
-|---|---|---|
-| crm | Claude Code, config `~/.claude-<profile>` | `crm` |
-| cmm | Claude Code, config `~/.claude-cmm` | `cmm` |
-| main | Claude Code, config `~/.claude` (when another session leads) | `claude` |
-| codex | Codex | `codex` |
-| opencode | opencode, DeepSeek Flash | `opencode` |
-| neon | Antigravity CLI (Google), model Gemini 4 Neon | `agy` |
+Workers are listed in `~/.agents/sessions.json`. That file is local and never
+committed; copy `sessions.example.json` from this skill to start it. Read it
+to find a worker's tool, config folder and launch command.
 
 What may go to Codex, opencode or Neon follows `rjv-subagents-claude` §3:
 work touching secrets, credentials, customer data, money or production

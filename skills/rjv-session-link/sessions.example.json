@@ -1,0 +1,32 @@
+{
+  "workers": [
+    {
+      "name": "worker-a",
+      "tool": "Claude Code",
+      "config": "~/.claude-<profile>",
+      "launch": "claude-a",
+      "notes": "second Claude account; CLAUDE_CONFIG_DIR set by an alias"
+    },
+    {
+      "name": "codex",
+      "tool": "Codex",
+      "config": "~/.codex",
+      "launch": "codex",
+      "notes": "Codex CLI"
+    },
+    {
+      "name": "opencode",
+      "tool": "opencode",
+      "config": "~/.config/opencode",
+      "launch": "opencode",
+      "notes": "DeepSeek Flash model"
+    },
+    {
+      "name": "neon",
+      "tool": "Antigravity CLI (agy)",
+      "config": "CLI default config",
+      "launch": "agy",
+      "notes": "Gemini model"
+    }
+  ]
+}
