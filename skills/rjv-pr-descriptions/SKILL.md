@@ -7,7 +7,7 @@ description: Use when writing, generating, updating, or fixing a GitHub PR or Gi
 
 Two people read this: a reviewer deciding if the change is right, and a
 tester deciding what to check. Write for the tester and the reviewer is
-served too. In MFStack work the tester clicks through the product and does
+served too. In client product work the tester clicks through the product and does
 not read code.
 
 Treat length as a defect. An invented test step is worse than no test

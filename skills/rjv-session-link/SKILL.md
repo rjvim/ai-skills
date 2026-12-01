@@ -17,7 +17,7 @@ skill that uses it: `rjv-agent-relay` for a lead handing out parts,
 
 | Worker | Runs as | Launch |
 |---|---|---|
-| crm | Claude Code, config `~/.claude-rajiv-mfstack` | `crm` |
+| crm | Claude Code, config `~/.claude-<profile>` | `crm` |
 | cmm | Claude Code, config `~/.claude-cmm` | `cmm` |
 | main | Claude Code, config `~/.claude` (when another session leads) | `claude` |
 | codex | Codex | `codex` |

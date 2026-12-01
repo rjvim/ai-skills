@@ -139,7 +139,7 @@ this line than without it? Delete whole sentences that fail.
 
 Done when every remaining sentence changes what the agent does.
 
-## 5. House prose (Rajiv's repos)
+## 5. House prose (the author's repos)
 
 Prose rules change little about what an agent does. Apply them only to
 lines you are already editing for steps 1 to 4; never spend a pass on

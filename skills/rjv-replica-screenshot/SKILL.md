@@ -91,7 +91,7 @@ Done when every box holds:
 
 ## Evidence
 
-A worked case (mfstack bug #3604) is in [`EVIDENCE.md`](./EVIDENCE.md).
+A worked case (client bug #3604) is in [`EVIDENCE.md`](./EVIDENCE.md).
 
 ## Pairs with
 

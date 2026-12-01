@@ -126,7 +126,7 @@ row matches its before screenshot.
 
 ## Evidence
 
-Imprint (MFStack), short-screens feature, 2026-09-25: the home hero was cut off at 1351 × 625 and 1280 × 680 on real
+A client app, short-screens feature, 2026-09-25: the home hero was cut off at 1351 × 625 and 1280 × 680 on real
 Windows 11 via BrowserStack while rendering normally at 1728 × 962. The same variant (named `short` there), the type rule and the
 height budget fixed it with nothing changed at 1728 × 1000. Spec and design:
-`MFStack/imprint/_docs/features/short-screens/` (criteria SV1 to SV12).
+the app's `_docs/features/short-screens/` (criteria SV1 to SV12).

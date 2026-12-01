@@ -4,7 +4,7 @@ Moved out of SKILL.md so agents do not load it every time.
 
 ## Evidence
 
-Bug #3604 (mfstack): SIP "Instalment Details" showed the Upcoming installment
+Bug #3604 (a client app): SIP "Instalment Details" showed the Upcoming installment
 date raw (`2026-08-24 00:00:00`) vs completed `d M y h:i a`. The real SIP detail
 page couldn't render in local dev: a pre-existing unrelated broken import in
 `SipPage.tsx` left the page blank. So: dumped the real `OrderHistoryReport::groupSipData()`
