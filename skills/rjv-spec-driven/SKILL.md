@@ -1,6 +1,6 @@
 ---
 name: rjv-spec-driven
-description: "Use BEFORE coding any real feature, architecture/foundation, public SDK/API/contract, state machine, durable-data change, multi-app/multi-actor journey, embedded feature, or branch with multiple implementation/review slices—even when the user never says 'spec'. Also use for acceptance criteria, requirements docs, glossary/ubiquitous language, ADRs, reviewing a diff against requirements, or answering what behavior is live. Create `_docs/features/{area}/spec.md` with permanent criterion IDs and one test per criterion; bind WORK, handoff, REVIEW, and QA to those IDs. No criterion is met without a passing mapped test, and no QA/ship approval is allowed while any criterion is GAP. Compose with `rjv-work-plan`; high-stakes or multi-agent work also requires `rjv-gated-build`."
+description: "How-to: author durable acceptance-criteria specs (_docs/features/{area}/spec.md), glossaries (CONTEXT.md) and immutable ADRs, and bind WORK, handoff, REVIEW and QA to permanent criterion IDs. Use before coding any real feature, architecture, public contract, state machine, durable-data change or multi-slice branch—even when the user never says 'spec'. Composes with rjv-work-plan and rjv-gated-build."
 ---
 
 # Spec-driven: durable truth and acceptance criteria
@@ -166,8 +166,7 @@ Reviewer output ends with exactly one verdict:
 A pure-docs sweep ("redo all docs to the format") is branch work. Run
 `rjv-work-plan` for the resumable plan (inventory + conformance status), use the
 format files here as the done target, and delegate the mechanical rewrites
-(cost rules in `rjv-subagents-claude` (Codex: `rjv-subagents-codex`) /
-`rjv-codex-ollama-subagents`). The flagship model judges conformance. No
+(cost rules in `rjv-delegate` and host mechanisms). The flagship model judges conformance. No
 separate migration skill exists; these compose.
 
 ## Reality wins

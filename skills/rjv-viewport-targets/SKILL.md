@@ -1,6 +1,6 @@
 ---
 name: rjv-viewport-targets
-description: "Viewport targets for web UI: which screen sizes a design must work on, including short laptop windows (1366 × 768 gives a 1351 × 625 page), and how to adapt to height with fit-screen variants without touching tall screens. Use when designing or reviewing a hero, first screen, sign-in, app shell or dialog; when content is cut off on a laptop; when choosing breakpoints, a height media query or svh; or when listing the sizes to screenshot. Phone-only fixes (tap highlight, safe areas, input zoom) are emil-mobile-native."
+description: "How-to: design and check web UI against viewport targets including short laptop windows (1366 x 768 gives a 1351 x 625 page), adapting height with fit-screen variants without touching tall screens. Use when designing or reviewing a hero, first screen, sign-in, app shell or dialog, choosing breakpoints/svh, or listing sizes to screenshot. Phone-only fixes live in emil-mobile-native."
 ---
 
 # Viewport targets

@@ -1,6 +1,6 @@
 ---
 name: rjv-agent-browser-notes
-description: "Field notes that sit ON TOP of the vendor agent-browser skill — the failures it does not cover. Load together with `agent-browser` whenever driving a real React app (Radix/shadcn, Inertia, react-hook-form) or QA-ing a feature end to end. Triggers: clicks report success but nothing happens, hover or tooltips never fire, `fill` does not stick, a Select or Tab will not open, a menu picks the wrong row, the cart or form silently empties, `doctor` says pass but the page is dead, dev-server reloads wipe state, several agents share one browser."
+description: "Mechanism: field notes layered on the vendor agent-browser skill covering failures it omits when driving real React apps (Radix/shadcn, Inertia, react-hook-form). Load with agent-browser. Triggers: clicks report success but nothing happens, hover or tooltips never fire, fill does not stick, Select or Tab will not open, menu picks wrong row, cart or form silently empties, doctor says pass but page is dead, dev-server reloads wipe state, several agents share one browser."
 ---
 
 # agent-browser: what the vendor skill leaves out

@@ -1,6 +1,6 @@
 ---
 name: rjv-gated-build
-description: "Use automatically for financial/money, production-safety, security, destructive, high-blast-radius, zero-debt, multi-agent, or phase-reviewed builds where an INDEPENDENT reviewer must approve each slice—even when the user never says 'gated build'. Compose with `rjv-work-plan` and `rjv-spec-driven`: durable acceptance criteria live in `spec.md`; the plan holds cast, active criterion IDs, evidence, grill trail, and RESUME HERE. Enforce spec grill before code, ID-bound WORK/REVIEW, explicit APPROVED/REJECTED loops, crash/compaction durability, and model-economy routing (via `rjv-subagents-claude` / `rjv-subagents-codex`). Triggers also include: gated build, grill each step, adversarial review, overnight run, high-stakes build, human QA gate, or repeated review rejections."
+description: "How-to: run an adversarial multi-agent gated build where an independent reviewer approves each slice. Use automatically for financial/money, production-safety, security, destructive, high-blast-radius, zero-debt, multi-agent, or phase-reviewed builds—even when the user never says 'gated build'. Composes with rjv-work-plan, rjv-spec-driven and rjv-delegate. Triggers: gated build, grill each step, adversarial review, overnight run, high-stakes build, human QA gate, repeated review rejections."
 ---
 
 # Gated build: adversarial multi-agent construction
@@ -125,13 +125,9 @@ defined in `rjv-spec-driven`. Put these rules into every grill prompt:
   code: double-exposure, oversell, lost/duplicated intent across restart, ordering
   races, idempotency, fees/precision, the risky path just written. Vague prompts
   give vague reviews.
-- **Bound every grill you start yourself (only when the Cast names a
-  self-started reviewer); cancel-first on timeout.** Run it in the background
-  with a 15 min wall-clock cap. This cap is a stop rule owned here, because
-  reviewer sandboxes hang; the box in `rjv-subagents-claude` is sizing advice
-  only. Timeout → cancel FIRST, verify nothing is running,
-  relaunch fresh, kill orphans. Cap relaunches (~3). A persistent no-verdict is a
-  tooling failure: park the step and report it.
+- **Self-started Codex CLI reviewers** (only when the Cast names one):
+  follow `rjv-session-link` (15-minute cap, cancel-first on timeout,
+  orphan cleanup, sandbox limits).
 
 Reviewer handoff must include this compact evidence table:
 
@@ -159,19 +155,20 @@ mandate that says what collapses to where.
 **Keep all state on disk; the live conversation can drop at any time.** Rewrite
 `>>> RESUME HERE <<<` at the END of every step; commit each approved step
 immediately; hand the grill to a background command or a watcher subagent
-(`rjv-subagents-claude` §7); the host wakes you when it exits. Never sleep or
+(`rjv-delegate` §8); the host wakes you when it exits. Never sleep or
 poll for it. Keep steps idempotent so a mid-step re-entry is replay-safe.
 
-Read [`RUNTIME.md`](./RUNTIME.md) after a drop, compaction or wake, before a long
-or overnight run, and when driving an OpenAI Codex CLI reviewer (cancel-first on
-timeout, pkill orphans, why its sandbox can't run your tests).
+Read [`RUNTIME.md`](./RUNTIME.md) after a drop, compaction or wake, or
+before a long or overnight run. Driving an OpenAI Codex CLI reviewer
+lives in `rjv-session-link`.
 
-## 7. Model economy → `rjv-subagents-claude` (Codex: `rjv-subagents-codex`)
+## 7. Model economy → `rjv-delegate`
 
-Load `rjv-subagents-claude` (Codex: `rjv-subagents-codex`) before delegating
-anything: who does the work, which model, the brief and the time budget. Reviewer
-grills take a 15 min cap (§4). Who may author and who must review is in
-[`CASTING.md`](./CASTING.md).
+Load `rjv-delegate` (and your host mechanism, `rjv-subagents-claude` or
+`rjv-subagents-codex`) before delegating anything: who does the work,
+which model, the brief and the time budget. Self-started Codex CLI
+reviewer caps live in `rjv-session-link`. Who may author and who must
+review is in [`CASTING.md`](./CASTING.md).
 
 ## 8. Scope honesty, especially for financial systems
 

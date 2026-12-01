@@ -1,6 +1,6 @@
 ---
 name: rjv-opencode-agents
-description: "Launch and watch an opencode run that does delegated work, so a slow or dead run is caught and handled while you keep working. Use whenever you hand a task to opencode (text drafting, summaries, lint passes, read-only repo reviews), when an opencode run is taking longer than its box, or when one died or hung. Owns the launch command, the liveness watcher, the retry and fallback rules, and checking the result. Which tasks go to opencode at all is owned by rjv-subagents-claude / rjv-subagents-codex."
+description: "Mechanism: launch and watch an opencode run via opencode-watch.sh (DeepSeek v4.1 Flash, one retry, liveness heartbeat, stall/cap kill, tree fingerprint, optional local Ollama models). Delegation policy lives in rjv-delegate; host rungs and boxes in rjv-subagents-claude / rjv-subagents-codex. Triggers: opencode, opencode-watch, opencode stall, opencode retry."
 ---
 
 # opencode agents: launch, watch, recover
@@ -10,9 +10,10 @@ DeepSeek v4.1 Flash again; DeepSeek only, per the user 2026-11-23). It is also t
 silently. The launcher never waits on it in the foreground: every run
 goes through the **watcher**, and you keep working while it reports.
 
-Which tasks go to opencode, and the 2 / 5 minute boxes, are owned by
-`rjv-subagents-claude` (Codex: `rjv-subagents-codex`). This skill owns
-what happens after you decide.
+Delegation policy and watching background work live in `rjv-delegate`
+(§8); which tasks go to opencode and the 2 / 5 minute boxes live in
+`rjv-subagents-claude` / `rjv-subagents-codex`. This skill owns what
+happens after you decide.
 
 ## 1. Pick the mode
 
@@ -25,7 +26,7 @@ what happens after you decide.
 directory even without `--auto`** (probe, 2026-11-04: it read a file
 and wrote another with no approval). So `text` mode always runs in an
 empty directory, and anything that touches secrets, customer data or
-production stays on Claude, as `rjv-subagents-claude` §3 says.
+production stays on host cloud models, as `rjv-delegate` §3 says.
 
 In `repo` mode the brief says read-only unless edits are the task. The
 watcher fingerprints the git tree before and after. `tree=CHANGED` on a
@@ -140,7 +141,7 @@ which owns local models.
 
 ## Related
 
-- `rjv-subagents-claude` / `rjv-subagents-codex`: which work goes to
-  opencode, and the boxes.
+- `rjv-delegate`: delegation policy and watching slow work off the main thread.
+- `rjv-subagents-claude` / `rjv-subagents-codex`: host ladders, rungs and boxes.
 - `rjv-codex-ollama-subagents`: Codex's local runners (`ollama-chat.sh`
   for one-shot text through the API, `local-codex-agent.sh`).
