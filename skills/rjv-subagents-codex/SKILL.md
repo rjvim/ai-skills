@@ -80,7 +80,7 @@ never do recon.
 | Rung | Mechanical | Standard | Hard |
 |---|---|---|---|
 | Codex sub-agent | gpt-5.6-luna, low | gpt-5.6-terra, medium | gpt-6-astra, high |
-| opencode | DeepSeek Flash, retry on MiniMax | not used | not used |
+| opencode | DeepSeek v4.1 Flash, one retry | not used | not used |
 | Local Ollama (`rjv-codex-ollama-subagents`) | gemma explorer or worker; qwen coder one-shot | not used | not used |
 
 - **Ask Jev.** `rjv-jev-decisions`' `jev-model-pick.sh` returns the tier, the

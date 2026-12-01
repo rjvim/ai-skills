@@ -31,28 +31,15 @@ or wants to run local Gemma agents now and Ollama is not yet serving with the tu
 flags, read [`SETUP.md`](SETUP.md). It holds the installer, the `ollama serve`
 flags and the expected model-load evidence.
 
-## Recommended model routing
+## Routing and time budgets
 
-| Work | Agent |
-|---|---|
-| Planning, review, final decision | main OpenAI model |
-| Bounded repository exploration | `gemma-explorer` (`gemma4:26b`) |
-| Scoped edits and tests | `gemma-worker` (`gemma4:26b`) |
-| Fast second check with exact supplied context | one-shot `qwen2.5-coder:14b-instruct` |
+Which worker to pick and the time boxes are owned by `rjv-subagents-codex`
+(§3 and §5). Every runner refuses to start without a box: set
+`OLLAMA_CHAT_MINUTES` for `ollama-chat.sh` and `LOCAL_AGENT_MINUTES` for the
+explorer, worker and `opencode-local.sh`.
 
 Local Ollama models save main-model tokens and context. Expect no wall-clock gain
 from running several at once: Ollama queues concurrent requests.
-
-## Time budgets
-
-Every runner needs a time budget and refuses to start without one:
-
-| Run | Boxes | Flag |
-|---|---|---|
-| One-shot text (`ollama-chat.sh`) | 5 · 10 min | `OLLAMA_CHAT_MINUTES` |
-| Explorer or worker with repo tools | 10 · 20 · 30 min | `LOCAL_AGENT_MINUTES` |
-
-How to pick the box: `rjv-subagents-codex`.
 
 ## Repository-tool examples
 
@@ -74,6 +61,24 @@ through a shared opencode server, from any host. It also takes
 `LOCAL_AGENT_MINUTES`. It refuses to start below `OPENCODE_MIN_FREE_PCT` free
 memory (default 25), and unloads every other model when more than
 `OPENCODE_MAX_LOADED` (default 2) are resident.
+
+Through the watcher: `rjv-opencode-agents` can also run a local model
+(`OPENCODE_MODELS="ollama/<name>"`, the model listed under
+`provider.ollama.models` in `~/.config/opencode/opencode.jsonc`). Then:
+
+- **Context.** opencode's own system prompt and tool list take most of a
+  32k window. A 32k model answered "I'm ready to help!" to a real brief
+  (2026-11-30). Use a variant built with `PARAMETER num_ctx 65536`
+  (`qwen3-coder-next-64k`), and give that window as the config's `limit.context`.
+- **Brief small.** Ask one narrow question per file, or give a tight spec
+  to type out. An open "find every bug in 600 lines" missed the HIGH. The
+  same model answered "every unavailable path: throws or returns?" in 30 s and found it.
+- **Text mode, code pasted.** Paste the numbered code into the brief and
+  run `text`. In `repo` mode the same model read the file itself and got
+  the answer wrong. With the code pasted, it listed every path correctly
+  (2026-11-30, 2 min).
+- **Never the gate.** A local hit is a lead. Check it against the code
+  before acting.
 
 ## One-shot local text generation (no repo tools)
 

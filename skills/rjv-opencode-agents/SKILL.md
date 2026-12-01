@@ -121,15 +121,9 @@ with no orphan processes left.
 
 The same watcher runs a local model: set `OPENCODE_MODELS="ollama/<name>"`.
 The model must be listed under `provider.ollama.models` in
-`~/.config/opencode/opencode.jsonc`.
+`~/.config/opencode/opencode.jsonc`. Local models are owned by
+`rjv-codex-ollama-subagents`; this section is only what the watcher does.
 
-- **Context.** opencode's own system prompt and tool list take most of a
-  32k window. A 32k model answered "I'm ready to help!" to a real brief
-  (2026-11-30). Use a variant built with `PARAMETER num_ctx 65536`
-  (`qwen3-coder-next-64k`), and give that window as the config's `limit.context`.
-- **Brief small.** Ask one narrow question per file, or give a tight spec
-  to type out. An open "find every bug in 600 lines" missed the HIGH. The
-  same model answered "every unavailable path: throws or returns?" in 30 s and found it.
 - **Liveness.** The work runs in Ollama's `llama-server`, so the watcher
   counts its CPU time as a sign of life.
 - **Memory.** It refuses to start an `ollama/*` model below
@@ -139,12 +133,10 @@ The model must be listed under `provider.ollama.models` in
   long essay at 64 s and left no model loaded.
 - **Load.** A cold start of a 52 GB model takes about 20 to 40 s. Keep
   the cap at 3x the box anyway.
-- **Text mode, code pasted.** Paste the numbered code into the brief and
-  run `text`. In `repo` mode the same model read the file itself and got
-  the answer wrong. With the code pasted, it listed every path correctly
-  (2026-11-30, 2 min).
-- **Never the gate.** A local hit is a lead. Check it against the code
-  before acting, as in §4.
+
+How to brief and judge a local model (context size, narrow questions,
+text mode with code pasted, never the gate): `rjv-codex-ollama-subagents`,
+which owns local models.
 
 ## Related
 
