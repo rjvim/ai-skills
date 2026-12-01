@@ -1,6 +1,6 @@
 ---
 name: rjv-work-plan
-description: "Use for every branch when starting, resuming, planning or checking status (handing work between agents is `rjv-agent-relay`). Maintain one committed `.plans/{name}.md` keyed by `Branch:` (a `simple` branch gets none), reconcile it against code before acting, and leave a deterministic RESUME HERE pointer. At plan creation and every reconcile, classify Build mode as `simple`, `spec-driven`, or `gated + spec-driven`; automatically load `rjv-spec-driven` for real features/contracts/architecture/stateful or multi-surface work, and `rjv-gated-build` for financial, production, multi-agent, or independently reviewed work. Archive plans after merge for delivery history. Triggers include: start/pick up/resume a branch, make a plan, status/check-in, what next, or when did this ship."
+description: "How-to: maintain branch-scoped working memory in one committed .plans/{name}.md keyed by Branch: (a simple branch gets none and uses SIMPLE-LANE.md), reconcile against code before acting, and leave a deterministic RESUME HERE pointer. Classifies Build mode (simple, spec-driven, gated + spec-driven) at creation and every reconcile, loading rjv-spec-driven or rjv-gated-build when required. Archives plans after merge. Handing work between agents is rjv-agent-relay. Triggers: start/pick up/resume a branch, make a plan, status/check-in, what next, when did this ship."
 ---
 
 # Work plan: branch-scoped working memory
@@ -137,14 +137,15 @@ creation. Every resume plays its role without renegotiating:
 Orchestrator: claude-code @ fable        ← holds this plan, integrates
 Author:       claude (main session)      ← or: codex · qwen3.6:35b via rjv-codex-ollama-subagents
 Reviewer:     codex via codex:rescue     ← explicit APPROVED gates each step (gated builds)
-Subagents:    haiku = sweeps/forwarders · sonnet = routine code   ← picked per task via rjv-subagents-claude
+Subagents:    haiku = sweeps/forwarders · sonnet = routine code   ← picked per task via rjv-delegate
 Human gates:  spec sign-off · USER-flagged decisions · live/prod switches
 ```
 
-**Every task on every branch is routed by `rjv-subagents-claude` (Codex:
-`rjv-subagents-codex`).** The Cast is the starting default. When the mix of
-work shifts, recast and log it as a Decision with the why. Casting rules for
-gated builds live in `rjv-gated-build` (`CASTING.md`).
+**Every task on every branch is routed by `rjv-delegate`** (with host
+rungs in `rjv-subagents-claude` or `rjv-subagents-codex`). The Cast is
+the starting default. When the mix of work shifts, recast and log it as
+a Decision with the why. Casting rules for gated builds live in
+`rjv-gated-build` (`CASTING.md`).
 
 ## Build-mode gate: classify before code
 
@@ -179,8 +180,8 @@ inconvenient.
 
 Mode consequences:
 
-- `simple` → no plan file and no spec. If the branch later qualifies for a
-  stricter mode, create the plan then.
+- `simple` → no plan file and no spec; follow [`SIMPLE-LANE.md`](./SIMPLE-LANE.md).
+  If the branch later qualifies for a stricter mode, create the plan then.
 - `spec-driven` → load `rjv-spec-driven`; create/link the durable spec before `WORK`.
 - `gated + spec-driven` → also load `rjv-gated-build`; grill the spec before code and
   require independent approval per slice.
