@@ -1,6 +1,6 @@
 ---
 name: rjv-monochart
-description: "How-to: draw a system as a terminal-native text diagram (boxes, rails, arrows) for a README, code comment or chat. Covers topology (fan-out) and flow (decisions, loops) via PLAN-DRAW-VERIFY. Triggers: monochart, draw a flowchart, flowchart this, diagram it, draw the flow, ascii diagram, terminal diagram, box diagram, sketch the architecture, show the topology."
+description: "How-to: draw a system as a terminal-native text diagram (boxes, rails, arrows) for a README, code comment or chat. Covers topology (fan-out), flow (decisions, loops) and the compact mini-monochart, via PLAN-DRAW-VERIFY. Triggers: monochart, mini-monochart, draw a flowchart, flowchart this, diagram it, draw the flow, ascii diagram, terminal diagram, box diagram, sketch the architecture, show the topology."
 ---
 
 # monochart: draw a system in text, in the terminal
@@ -98,6 +98,25 @@ fetch DB,  return
 cache it🟦 cached🟩
 
 🟩 return · 🟦 write · 🟥 stop
+```
+
+## mini-monochart: compact, no boxes
+
+user's name for the small form. ask: "mini-monochart". default in chat when the flow fits in 6 lines.
+- no boxes. node = plain words. rails `─ ┬ ┴ ├ └ ┄` + arrows `─>` only.
+- one row per path. branches hang off a `┐ ┘ ├ └` join. dashed `┄┄` = loop back.
+- label conditions on the rail: `yes ─>`, `no ─>`.
+- at most 6 lines, at most 65 wide. bigger → full monochart.
+```
+5.7 Nominees ─┐
+5.10 E-sign ──┴─> Create profile + MF account ─> Created?
+                   yes ─> 5.11 Folio created ─> 7. Home
+                   no  ─> 5.11 Creation failed ┄┄ try again ┄┄> create
+```
+two straight paths to compare: one row each, aligned.
+```
+compliant       … 5.6 Bank → 5.7 Nominees → done
+not compliant   … 5.6 Bank → 5.7 Nominees → 5.8 Signature → …
 ```
 
 ## rules (this is the "one-shot with best practice")
