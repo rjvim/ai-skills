@@ -1,6 +1,6 @@
 ---
 name: rjv-excalidash-drawing
-description: "How-to: draw free-form diagrams on the local ExcaliDash board (excalidash.test) through the excalidash MCP: placed boxes, sticky notes, callouts, annotations and arrows, checked by rendering. Triggers: excalidash, excalidraw, whiteboard, draw it on the board, sketch this, sticky notes, annotate the diagram, open or import an .excalidraw file. Text diagrams for a terminal, README or chat belong to rjv-monochart."
+description: "How-to: draw free-form diagrams on the local ExcaliDash board (excalidash.test) through the excalidash MCP: placed boxes, sticky notes, callouts, annotations and arrows, checked by geometry. Triggers: excalidash, excalidraw, whiteboard, draw it on the board, sketch this, sticky notes, annotate the diagram, open or import an .excalidraw file. Text diagrams for a terminal, README or chat belong to rjv-monochart."
 ---
 
 # Free drawing on ExcaliDash
@@ -82,18 +82,23 @@ deletes the user's hand-drawn work with yours.
 
 Done when every planned shape for the zone is on the board.
 
-## 5. Look at it
+## 5. Check the geometry
 
-After every pass, call `export_png` and open the image. Check:
+The user has the board open and is your eyes. Do not call
+`export_png` unless the user asks for an image; rendering is slow.
 
-- no two shapes overlap, and no arrow crosses an unrelated shape;
-- every label fits inside its shape;
+After every pass, `read_board` and check the numbers:
+
+- no two shape boxes overlap, and no arrow crosses an unrelated shape;
+- every label is at most 24 characters per 200 px of shape width;
 - zones keep their 120 px gaps.
 
 Fix each failure with `update_element` (move or resize) or
-`delete_elements`, then export again.
+`delete_elements`. Then tell the user what you drew and where, in one
+line, so they can look.
 
-Done when the rendered image passes all three checks.
+Done when the geometry passes all three checks and the user has been
+told where to look.
 
 ## 6. Iterate with the user
 
