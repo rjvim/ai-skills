@@ -110,6 +110,12 @@ login" board). Build every journey board the same way:
    has at least one arrow. Push only when the check passes, and print
    its result.
 
+7. **Make a big board navigable from far out.** Each section gets a
+   heading at size 120 at its top-left and a light pastel zone behind
+   it (a named frame when the Excalidraw version supports it), one
+   colour per section, plus a small board map at the top-left listing
+   the sections in order.
+
 Done when the check passes and every screen has an arrow in or out.
 
 ## Building screens
