@@ -46,6 +46,12 @@ Done when the user has the board open and you hold its id.
 
 ## 3. Plan on a grid
 
+Read the canvas first. `read_board` (or `kit.bounds(c, board_id)`)
+gives the box around everything already drawn. New work goes in empty
+space: start new zones 200 px right of that box's right edge, or 200 px
+below its bottom. Move or redraw existing elements only when the user
+asks.
+
 Write the plan before the first shape, as `#` comment lines at the
 top of the first scene. The grid unit is 40 px; every x, y, width and
 height is a multiple of 40.
@@ -122,6 +128,13 @@ line, so they can look.
 
 Done when the geometry passes all three checks and the user has been
 told where to look.
+
+## Undo
+
+The user undoes their own edits with Cmd+Z in the browser. To undo
+yours, `board_history` lists the board's snapshots and
+`restore_version` brings one back; tell the user which snapshot and
+when it was taken before restoring.
 
 ## 6. Iterate with the user
 
