@@ -71,11 +71,13 @@ faster than labels do.
 | Something the backend does | `Flow / System step`: violet sharp-cornered box (fill `#d0bfff`, stroke `#6741d9`), a few words |
 | A choice the system makes | `Flow / Decision`: orange diamond (fill `#ffd8a8`, stroke `#e8590c`), 2 to 4 words, branches `yes` / `no` |
 | Error or alternate state | its own screen on the branch it belongs to |
+| A platform setting that changes the flow | a blue pill labelled `Platform: ...`, with a screen on each branch |
 
 Each node type has its own shape and its own colour, so a reader tells
 user, backend and system decision apart at a glance. Every alternate a
 user can pick (email or mobile) gets a user-choice pill and its own
-screen on each branch.
+screen on each branch. **Every scenario is its own screen**; a sticky note
+is only for an open question.
 
 Every screen connects to the flow: the happy path runs left to right on
 straight arrows, branches leave a diamond on rounded elbows, and loops
