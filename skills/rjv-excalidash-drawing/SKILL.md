@@ -80,6 +80,13 @@ each shape with `{"roughness":1}`; for a tilted sticky note add
 **Never use `mode=wipe` unless the user asks for an empty board.** It
 deletes the user's hand-drawn work with yours.
 
+**Never write a board through the REST API while it is open in a
+browser tab.** The open tab saves its old copy back and the board ends
+up with both versions drawn on top of each other. Edit open boards only
+through the MCP tools, which update every open tab live. To push a
+generated board (the kit scripts in `~/Projects/RJVIM/excalidash-kit`),
+close its tab first, push, then reopen it.
+
 Done when every planned shape for the zone is on the board.
 
 ## 5. Check the geometry
