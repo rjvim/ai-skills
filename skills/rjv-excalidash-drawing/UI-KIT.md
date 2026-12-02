@@ -127,7 +127,8 @@ Done when the check passes and every screen has an arrow in or out.
 
 ## Building screens
 
-1. Pick the shell from the table.
+1. Pick the shell from the table. A mobile shell's top-bar title is the
+   step's own title ("Tax status"), never a generic flow name.
 2. For a new board of several screens, write a script beside
    `screens.py` that composes kit builders (`shell`, `button`,
    `input_box`, `otp`, ...), and push it with `kit.save_board` (new board)
