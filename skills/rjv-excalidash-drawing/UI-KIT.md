@@ -75,10 +75,17 @@ faster than labels do.
 | A platform setting that changes the flow | a blue pill labelled `Platform: ...`, with a screen on each branch |
 
 Each node type has its own shape and its own colour, so a reader tells
-user, backend and system decision apart at a glance. Every alternate a
-user can pick (email or mobile) gets a user-choice pill and its own
-screen on each branch. **Every scenario is its own screen**; a sticky note
+user, backend and system decision apart at a glance. **Every scenario is its own screen**; a sticky note
 is only for an open question.
+
+**Number screens `section.step`**: `5.2 Tax status`. Error and
+alternate screens keep their step's number (`5.1 PAN error`). Inserting
+a step renumbers every later step, caption, heading, map entry and
+sticky in the same rebuild.
+
+**A routing decision that is not about one step sits between sections**
+as a standalone diamond, never inside a step's section (a KYC route
+after Nominees does not belong to Nominees).
 
 Every screen connects to the flow: the happy path runs left to right on
 straight arrows, branches leave a diamond on rounded elbows, and loops
@@ -112,16 +119,24 @@ login" board). Build every journey board the same way:
 6. **Check before every push**, in the script: no two screens closer
    than 160 px, no arrow segment through a screen, no arrow crossing
    another arrow where a different route avoids it, and every screen
-   has at least one arrow. Push only when the check passes, and print
-   its result.
+   has at least one arrow, and no two live elements with the same text
+   or the same type and size within 40 px (duplicates). Push only when
+   the check passes, print its result, then read the board back and run
+   the duplicate check again.
 7. **Make a big board navigable from far out.** Each section zone is a
    plain rectangle at opacity 30, first in the element list, one colour
    per section, neighbours never the same colour. Never use a frame:
    frames clip the arrows that cross sections. A small board map at the
    top-left lists the sections in order.
-8. **Draw only what the user said.** Keep the user's notes in a notes
+8. **A rebuild replaces the whole board**, so anything the user drew by
+   hand in the tab is wiped. Before rebuilding a board the user edits,
+   ask where their drawings should live.
+9. **Draw only what the user said.** Keep the user's notes in a notes
    file beside the board's script and draw from it. Anything the notes
    do not cover is a question sticky, never an invented screen or field.
+   While the user is giving notes, record each one and acknowledge it
+   in one line; add no proposals or questions of your own built on
+   domain assumptions.
 
 Done when the check passes and every screen has an arrow in or out.
 
