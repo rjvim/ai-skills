@@ -139,9 +139,13 @@ login" board). Build every journey board the same way:
    per section, neighbours never the same colour. Never use a frame:
    frames clip the arrows that cross sections. A small board map at the
    top-left lists the sections in order.
-8. **A rebuild replaces the whole board**, so anything the user drew by
-   hand in the tab is wiped. Before rebuilding a board the user edits,
-   ask where their drawings should live.
+8. **A rebuild replaces only what the kit drew.** Kit elements carry
+   kit ids (`kit-` prefix); `kit.save_board_live` deletes only those and
+   keeps every element the user drew in the tab, printing "kept N user
+   elements". A kit element the user moved or edited is redrawn from the
+   script, so ask the user to change kit elements through notes. Never
+   delete a user element; report user-drawn duplicates, do not remove
+   them.
 9. **Draw only what the user said.** Keep the user's notes in a notes
    file beside the board's script and draw from it. Anything the notes
    do not cover is a question sticky, never an invented screen or field.
