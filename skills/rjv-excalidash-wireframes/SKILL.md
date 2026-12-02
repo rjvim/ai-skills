@@ -104,6 +104,12 @@ back are dashed. Never draw a row of disconnected variants (6a, 6b, 6c);
 put each state on the branch that leads to it. Add a small legend
 (screen, user choice, system step, decision) at the top left.
 
+**A UX flow grows step by step.** When the user dictates a flow live,
+some steps start as screens and others as notes, boxes or decisions;
+they are converted into screens later, one at a time, when the user
+asks. Add each step live beside the last (board is the source, no
+script), and record it in the flow's notes file first.
+
 ### Layout and build
 
 The reference is `journey.py` in the kit (the "investor - signup +
