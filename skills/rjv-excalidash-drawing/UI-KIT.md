@@ -1,0 +1,66 @@
+# UI screens with the hand-drawn kit
+
+The UI branch of [`rjv-excalidash-drawing`](SKILL.md). Read it when the
+drawing is a web or mobile screen, a wireframe, or a UI component.
+
+## Style
+
+Plain Excalidraw, the way the user draws by hand:
+
+| Property | Value |
+|---|---|
+| Roughness | 1 ("Artist") |
+| Stroke width | 2 ("Bold") |
+| Font | Excalifont, `fontFamily` 5 |
+| Text sizes | 20 for labels, 16 for small text, 28 to 36 for headings |
+| Ink, muted, error | `#1e1e1e`, `#868e96`, `#e03131` |
+| Fills | `#a5d8ff` primary button, `#e9ecef` selected or muted |
+
+**Bind every label inside its box**, the way double-clicking a rectangle
+does: the text's `containerId` is the box's id, its width is the box
+width minus 10 px, and `verticalAlign` is `middle`. Never lay loose text
+over a box. Keep pieces bare: outlines, labels and one fill colour.
+Skip shadows, hover states and pixel detail.
+
+`draw_scene` draws roughness 0 in the default font. After a `draw_scene`
+pass on a UI board, `update_element` each new element with
+`{"roughness":1,"fontFamily":5}`.
+
+## The kit
+
+Everything lives in `~/Projects/RJVIM/excalidash-kit`, a Python project
+with no dependencies:
+
+| File | Holds |
+|---|---|
+| `kit.py` | style constants, primitives (`box`, `text`, `line`, `arrow`), Actions and Form inputs, the push client |
+| `components.py` | every other component group, the shells, and `SECTIONS`, the board order |
+| `screens.py` | the "investor - signup + login" board, built from the kit |
+
+`python3 -I kit.py` rebuilds the "UI Kit" board in the Standards
+collection and the user's library panel: about 110 pieces named
+`Group / Variant` (`Button / Primary`, `Web / Auth`, `Mobile / Shell`).
+Change a style constant and rerun it to restyle every piece.
+
+The shells:
+
+| Shell | Size | Use |
+|---|---|---|
+| `Mobile / Shell`, `Mobile / Shell with tabs` | 390 x 844 | every investor app screen |
+| `Web / App with sidebar`, `Web / App with top bar` | 1200 x 760 | signed-in web app |
+| `Web / Guest` | 1200 x 760 | signed-out public pages |
+| `Web / Auth` | 1200 x 760 | sign in, sign up, reset |
+
+## Building screens
+
+1. Pick the shell from the table.
+2. For a new board of several screens, write a script beside
+   `screens.py` that composes kit builders (`shell`, `button`,
+   `input_box`, `otp`, ...), and push it with `kit.save_board`. Lay
+   screens left to right in flow order with an arrow between each pair
+   and a numbered caption above each.
+3. For a change to a board the user has open, use the MCP tools so the
+   open tab updates live; restyle as in "Style" above.
+
+Done when every screen sits in its shell, every label is bound, and the
+geometry check in SKILL.md step 5 passes.

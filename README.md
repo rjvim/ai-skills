@@ -61,7 +61,7 @@ pointing to mechanism skills in one line each).
 | [`rjv-agent-browser-notes`](./skills/rjv-agent-browser-notes/SKILL.md) | Mechanism | Field notes layered on the vendor `agent-browser` skill: dead-session liveness probe, pointer sequence for Radix/shadcn triggers, native setter for react-hook-form, and read-state caveats. |
 | [`rjv-writing-skills`](./skills/rjv-writing-skills/SKILL.md) | How-to | Write, review (`REVIEW.md`) and prune instructions agents read (`SKILL.md`, `AGENTS.md`, `CLAUDE.md`) and prove them by running (`TESTING.md`). |
 | [`rjv-ts-code-style`](./skills/rjv-ts-code-style/SKILL.md) | How-to | Strict TypeScript and TSX conventions in a pnpm monorepo: package-name / `./` / `@/` / `#src/` imports (never `../`), kebab-case files, `exports`, shared tsconfig package, no `enum` or `any`. |
-| [`rjv-excalidash-drawing`](./skills/rjv-excalidash-drawing/SKILL.md) | How-to | Draw free-form diagrams on the local ExcaliDash board through its MCP: grid plan, one zone per pass, sticky notes and callouts, geometry check; imports `.excalidraw` files. |
+| [`rjv-excalidash-drawing`](./skills/rjv-excalidash-drawing/SKILL.md) | How-to | Draw free-form diagrams on the local ExcaliDash board through its MCP: grid plan, one zone per pass, sticky notes and callouts, geometry check; imports `.excalidraw` files; hand-drawn UI kit with web and mobile shells. |
 | [`rjv-monochart`](./skills/rjv-monochart/SKILL.md) | How-to | Draw a system as a terminal-native text diagram (topology or flow) using box-drawing rails, `▼` arrows and leaf state markers via `PLAN -> DRAW -> VERIFY`. |
 
 ## Philosophy
