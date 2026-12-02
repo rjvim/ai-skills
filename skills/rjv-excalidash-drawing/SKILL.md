@@ -71,15 +71,28 @@ One `draw_scene` call per zone, `mode=append`. Element ids are
 |---|---|
 | Step or system | `rect flow-pan 80,120 200x80 color=blue fill=blue 'PAN check'` |
 | Decision | `diamond flow-ok 360,120 240x120 color=orange fill=orange 'Valid?'`: 2 or 3 words, 1.6x the width of a rect |
-| Sticky note | `rect note-zbf 760,120 200x200 color=gray fill=yellow 'Ask Cybrilla about ZBF'`: square, yellow for questions, pink for risks, green for decisions |
-| Callout | `text call-1 x,y size=16 color=gray '...'` plus a dashed manual arrow to the target: `arrow call-1-a x1,y1 -> x2,y2 style=dashed color=gray` |
-| Link between shapes | `arrow flow-a1 0,0 -> 0,0 from=flow-pan to=flow-ok color=gray 'yes'`: label 1 to 3 words |
+| Sticky note | kit `sticky(x, y, text, kind)`, library `Note / <Kind>`: a 200 px square, no outline, slight tilt, text bound inside |
+| Annotation | kit `annotate(x, y, text, target_x, target_y, kind)`, library `Annotation / <Kind>`: loose text plus a bent arrow, both in the kind's colour |
+| Link between shapes | kit `bent_arrow(...)`, library `Arrow / Bent`: always bent, never straight; label 1 to 3 words |
 | Zone frame | a large `rect`, then `update_element` with `{"strokeStyle":"dashed","backgroundColor":"transparent"}` |
 | Title | `text title 80,40 size=28 color=black '...'` |
 
-`draw_scene` draws clean lines. For a hand-drawn look, `update_element`
-each shape with `{"roughness":1}`; for a tilted sticky note add
-`{"angle":0.04}`.
+**Arrows are always bent.** `draw_scene` only draws straight arrows, so
+draw arrows, sticky notes and annotations with the kit and push them
+live: `kit.push_live(board_id, elements)` in
+`~/Projects/RJVIM/excalidash-kit` (it goes through `live.mjs`, which uses
+the MCP's own live path, so open tabs update). `draw_scene` draws clean
+lines; restyle what it draws with `update_element`
+`{"roughness":1,"fontFamily":5}`.
+
+Note kinds, one colour each, never mixed on one note:
+
+| Kind | Sticky fill | Annotation and arrow colour |
+|---|---|---|
+| question | yellow `#ffec99` | orange `#f08c00` |
+| risk | pink `#ffc9c9` | red `#e03131` |
+| decision | green `#b2f2bb` | green `#2f9e44` |
+| info | blue `#a5d8ff` | blue `#1971c2` |
 
 **Never use `mode=wipe` unless the user asks for an empty board.** It
 deletes the user's hand-drawn work with yours.
@@ -87,9 +100,8 @@ deletes the user's hand-drawn work with yours.
 **Never write a board through the REST API while it is open in a
 browser tab.** The open tab saves its old copy back and the board ends
 up with both versions drawn on top of each other. Edit open boards only
-through the MCP tools, which update every open tab live. Push a
-generated board by script only when its tab is closed. Never close a tab
-the user is reviewing; ask first.
+through the MCP tools or `kit.push_live` / `kit.save_board_live`, which
+update every open tab live. Never close a tab the user is reviewing.
 
 Done when every planned shape for the zone is on the board.
 

@@ -36,6 +36,7 @@ with no dependencies:
 | `kit.py` | style constants, primitives (`box`, `text`, `line`, `arrow`), Actions and Form inputs, the push client |
 | `components.py` | every other component group, the shells, and `SECTIONS`, the board order |
 | `screens.py` | the "investor - signup + login" board, built from the kit |
+| `live.mjs` | pushes elements live through the MCP's own path; called by `kit.push_live` |
 
 `python3 -I kit.py` rebuilds the "UI Kit" board in the Standards
 collection and the user's library panel: about 110 pieces named
@@ -56,9 +57,10 @@ The shells:
 1. Pick the shell from the table.
 2. For a new board of several screens, write a script beside
    `screens.py` that composes kit builders (`shell`, `button`,
-   `input_box`, `otp`, ...), and push it with `kit.save_board`. Lay
+   `input_box`, `otp`, ...), and push it with `kit.save_board` (new board)
+   or `kit.save_board_live` (existing board, safe while open). Lay
    screens left to right in flow order with an arrow between each pair
-   and a numbered caption above each.
+   and a numbered caption above each. Flow arrows are bent (`kit.arrow`).
 3. For a change to a board the user has open, use the MCP tools so the
    open tab updates live; restyle as in "Style" above.
 
