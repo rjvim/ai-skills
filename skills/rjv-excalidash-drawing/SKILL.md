@@ -19,6 +19,10 @@ The board is ExcaliDash, self-hosted on the user's Mac:
 | App folder, `start.sh`, `stop.sh` | `~/Projects/RJVIM/excalidash` |
 | Login | the user's own account; the MCP signs in as the user, so every board is theirs and needs no sharing |
 
+When the drawing is a web or mobile screen, a wireframe or a UI
+component, read [`UI-KIT.md`](UI-KIT.md): the hand-drawn style, the kit
+of about 110 pieces and the web and mobile shells.
+
 ## 1. Board up
 
 Run `curl -sk -o /dev/null -w '%{http_code}' https://excalidash.test/api/health`.
@@ -83,9 +87,9 @@ deletes the user's hand-drawn work with yours.
 **Never write a board through the REST API while it is open in a
 browser tab.** The open tab saves its old copy back and the board ends
 up with both versions drawn on top of each other. Edit open boards only
-through the MCP tools, which update every open tab live. To push a
-generated board (the kit scripts in `~/Projects/RJVIM/excalidash-kit`),
-close its tab first, push, then reopen it.
+through the MCP tools, which update every open tab live. Push a
+generated board by script only when its tab is closed. Never close a tab
+the user is reviewing; ask first.
 
 Done when every planned shape for the zone is on the board.
 
