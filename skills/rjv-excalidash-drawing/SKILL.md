@@ -33,6 +33,12 @@ style, the kit, the web and mobile shells, and journey flowcharts.
 boards and where each flow stands. Update it, and the flow's notes file,
 as decisions land.
 
+**A decision flowchart** (an answer that branches by a field's value
+into outcome groups, like PAN readiness) is planned with
+`rjv-decision-flowchart` step 1, then drawn here in its top-to-bottom
+shape: gate, steps row, key bar, value branches, grouped outcome boxes.
+Journey boards with screens follow UI-KIT.md instead.
+
 ## 1. Board up
 
 Run `curl -sk -o /dev/null -w '%{http_code}' https://excalidash.test/api/health`.
