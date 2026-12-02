@@ -112,7 +112,8 @@ login" board). Build every journey board the same way:
 
 7. **Make a big board navigable from far out.** Each section gets a
    heading at size 120 at its top-left and a light pastel zone behind
-   it (a named frame when the Excalidraw version supports it), one
+   it (a plain rectangle at opacity 30, first in the element list; never a
+   frame, because frames clip the arrows that cross sections), one
    colour per section, plus a small board map at the top-left listing
    the sections in order.
 
