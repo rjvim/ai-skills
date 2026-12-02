@@ -66,16 +66,22 @@ faster than labels do.
 
 | Step | Draw |
 |---|---|
-| Something the user sees | a screen in its shell, numbered `6.1`, `6.2` |
-| Something the backend does | `Flow / System step`: dashed gray box, a few words |
-| A choice the system makes | `Flow / Decision`: diamond, 2 to 4 words, branches labelled `yes` / `no` |
+| Something the user sees | a screen in its shell (plain, no fill), numbered `6.1`, `6.2` |
+| A path the user picks | `Flow / User choice`: blue pill (ellipse, fill `#a5d8ff`, stroke `#1971c2`), e.g. "Sign in with?" |
+| Something the backend does | `Flow / System step`: violet sharp-cornered box (fill `#d0bfff`, stroke `#6741d9`), a few words |
+| A choice the system makes | `Flow / Decision`: orange diamond (fill `#ffd8a8`, stroke `#e8590c`), 2 to 4 words, branches `yes` / `no` |
 | Error or alternate state | its own screen on the branch it belongs to |
+
+Each node type has its own shape and its own colour, so a reader tells
+user, backend and system decision apart at a glance. Every alternate a
+user can pick (email or mobile) gets a user-choice pill and its own
+screen on each branch.
 
 Every screen connects to the flow: the happy path runs left to right on
 straight arrows, branches leave a diamond on rounded elbows, and loops
 back are dashed. Never draw a row of disconnected variants (6a, 6b, 6c);
 put each state on the branch that leads to it. Add a small legend
-(screen, system step, decision) at the top left.
+(screen, user choice, system step, decision) at the top left.
 
 ### Layout and build
 
