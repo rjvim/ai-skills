@@ -1,7 +1,18 @@
-# UI screens with the hand-drawn kit
+---
+name: rjv-excalidash-wireframes
+description: "How-to: draw hand-drawn UI wireframes and journey boards on the local ExcaliDash board: web and mobile screens in shells from the kit, and product flows where every user-facing step is a screen, laid out as sections and rows. Triggers: wireframe, mockup, screens, mobile screen, web page layout, journey flow, user journey, onboarding flow, sign-up flow, UI kit. Board mechanics (start, push live, never close the tab) belong to rjv-excalidash-drawing; status or code decision charts belong to rjv-decision-flowchart."
+---
 
-The UI branch of [`rjv-excalidash-drawing`](SKILL.md). Read it when the
-drawing is a web or mobile screen, a wireframe, or a UI component.
+# Wireframes and journey boards on ExcaliDash
+
+Screens drawn the way the user sketches by hand, and product flows
+built from those screens. Board mechanics (health check, picking a
+board, pushing live, guardrails, undo) come from
+`rjv-excalidash-drawing`; load it too.
+
+**Before any board work, read
+`~/Projects/RJVIM/excalidash-kit/notes/README.md`**: how we work, the
+boards and where each flow stands.
 
 ## Style
 
@@ -154,4 +165,4 @@ Done when the check passes and every screen has an arrow in or out.
    open tab updates live; restyle as in "Style" above.
 
 Done when every screen sits in its shell, every label is bound, and the
-geometry check in SKILL.md step 5 passes.
+geometry check in `rjv-excalidash-drawing` step 5 passes.
