@@ -1,6 +1,6 @@
 ---
 name: rjv-excalidash-drawing
-description: "How-to: draw free-form diagrams on the local ExcaliDash board (excalidash.test) through the excalidash MCP: placed boxes, sticky notes, callouts, annotations and arrows, checked by geometry. Triggers: excalidash, excalidraw, whiteboard, draw it on the board, sketch this, sticky notes, annotate the diagram, open or import an .excalidraw file. Text diagrams for a terminal, README or chat belong to rjv-monochart."
+description: "How-to: draw free-form diagrams on the local ExcaliDash board (excalidash.test) through the excalidash MCP: placed boxes, sticky notes, callouts, annotations and arrows, checked by geometry. Triggers: excalidash, excalidraw, whiteboard, draw it on the board, sketch this, sticky notes, annotate the diagram, open or import an .excalidraw file. Screens, wireframes and journey boards belong to rjv-excalidash-wireframes; status or code decision charts to rjv-decision-flowchart; text diagrams for a terminal, README or chat to rjv-monochart."
 ---
 
 # Free drawing on ExcaliDash
@@ -24,9 +24,9 @@ The board is ExcaliDash, self-hosted on the user's Mac:
 | App folder, `start.sh`, `stop.sh` | `~/Projects/RJVIM/excalidash` |
 | Login | the user's own account; the MCP signs in as the user, so every board is theirs and needs no sharing |
 
-When the drawing is a web or mobile screen, a wireframe or a UI
-component, or a product flow, read [`UI-KIT.md`](UI-KIT.md): the hand-drawn
-style, the kit, the web and mobile shells, and journey flowcharts.
+**When the drawing is a web or mobile screen, a wireframe, a UI
+component or a product journey, load `rjv-excalidash-wireframes`** for
+the hand-drawn style, the kit, the shells and journey boards.
 
 **Before any board or flow work, read
 `~/Projects/RJVIM/excalidash-kit/notes/README.md`**: how we work, the
@@ -37,7 +37,7 @@ as decisions land.
 into outcome groups, like PAN readiness) is planned with
 `rjv-decision-flowchart` step 1, then drawn here in its top-to-bottom
 shape: gate, steps row, key bar, value branches, grouped outcome boxes.
-Journey boards with screens follow UI-KIT.md instead.
+Journey boards with screens follow `rjv-excalidash-wireframes` instead.
 
 ## 1. Board up
 
