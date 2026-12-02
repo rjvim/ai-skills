@@ -51,6 +51,13 @@ Keep every element they add, move, edit or delete; change only what the
 user asks for. Pushes go through `kit.save_board_live`, which merges:
 it sends only the delta and never overwrites an element the user touched.
 
+**A board built by a script is changed only through its script.** Never
+use the MCP drawing tools (`draw_scene`, `update_element`,
+`delete_elements`) on it: the script would fall out of date and the
+merge would treat your edit as the user's. Change the script or the
+board's notes file, then push. MCP drawing tools are for boards that
+have no script.
+
 ## 1. Board up
 
 Run `curl -sk -o /dev/null -w '%{http_code}' https://excalidash.test/api/health`.
