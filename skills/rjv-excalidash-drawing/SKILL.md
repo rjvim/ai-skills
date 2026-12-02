@@ -25,8 +25,8 @@ The board is ExcaliDash, self-hosted on the user's Mac:
 | Login | the user's own account; the MCP signs in as the user, so every board is theirs and needs no sharing |
 
 When the drawing is a web or mobile screen, a wireframe or a UI
-component, read [`UI-KIT.md`](UI-KIT.md): the hand-drawn style, the kit
-of about 110 pieces and the web and mobile shells.
+component, or a product flow, read [`UI-KIT.md`](UI-KIT.md): the hand-drawn
+style, the kit, the web and mobile shells, and journey flowcharts.
 
 ## 1. Board up
 
