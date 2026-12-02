@@ -84,13 +84,16 @@ One `draw_scene` call per zone, `mode=append`. Element ids are
 | Decision | `diamond flow-ok 360,120 240x120 color=orange fill=orange 'Valid?'`: 2 or 3 words, 1.6x the width of a rect |
 | Sticky note | kit `sticky(x, y, text, kind)`, library `Note / <Kind>`: a 200 px square, no outline, slight tilt, text bound inside |
 | Annotation | kit `annotate(x, y, text, target_x, target_y, kind)`, library `Annotation / <Kind>`: loose text plus a bent arrow, both in the kind's colour |
-| Link between shapes | kit `bent_arrow(...)`, library `Arrow / Bent`: always bent, never straight; label 1 to 3 words |
+| Flow between screens or steps | kit `arrow(...)`, library `Arrow / Straight`: straight |
+| Decision branch | kit `elbow_arrow(...)`, library `Arrow / Decision`: one right-angle turn with a rounded corner; label `yes` / `no` or 1 to 3 words |
+| Annotation pointer | kit `bent_arrow(...)`, library `Arrow / Curved`: curved, in the note kind's colour |
 | Zone frame | a large `rect`, then `update_element` with `{"strokeStyle":"dashed","backgroundColor":"transparent"}` |
 | Title | `text title 80,40 size=28 color=black '...'` |
 
-**Arrows are always bent.** `draw_scene` only draws straight arrows, so
-draw arrows, sticky notes and annotations with the kit and push them
-live: `kit.push_live(board_id, elements)` in
+**Pick the arrow by its job:** straight for flow, a rounded elbow for a
+decision branch, curved only for annotations. `draw_scene` only draws
+straight arrows, so draw elbows, curves, sticky notes and annotations
+with the kit and push them live: `kit.push_live(board_id, elements)` in
 `~/Projects/RJVIM/excalidash-kit` (it goes through `live.mjs`, which uses
 the MCP's own live path, so open tabs update). `draw_scene` draws clean
 lines; restyle what it draws with `update_element`

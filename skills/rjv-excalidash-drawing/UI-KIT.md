@@ -60,7 +60,7 @@ The shells:
    `input_box`, `otp`, ...), and push it with `kit.save_board` (new board)
    or `kit.save_board_live` (existing board, safe while open). Lay
    screens left to right in flow order with an arrow between each pair
-   and a numbered caption above each. Flow arrows are bent (`kit.arrow`).
+   and a numbered caption above each. Flow arrows are straight (`kit.arrow`).
 3. For a change to a board the user has open, use the MCP tools so the
    open tab updates live; restyle as in "Style" above.
 
