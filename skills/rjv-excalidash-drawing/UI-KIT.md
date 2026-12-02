@@ -117,6 +117,13 @@ login" board). Build every journey board the same way:
    colour per section, plus a small board map at the top-left listing
    the sections in order.
 
+8. **One block per step.** Inside a section, each step gets its own
+   light zone with a heading at size 80 ("5.2 Tax status"), holding the
+   step's screen, its error screens and its backend nodes.
+9. **Draw only what the user said.** Keep the user's notes in a notes
+   file beside the board's script and draw from it. Anything the notes
+   do not cover is a question sticky, never an invented screen or field.
+
 Done when the check passes and every screen has an arrow in or out.
 
 ## Building screens
