@@ -16,6 +16,10 @@ Plain Excalidraw, the way the user draws by hand:
 | Ink, muted, error | `#1e1e1e`, `#868e96`, `#e03131` |
 | Fills | `#a5d8ff` primary button, `#e9ecef` selected or muted |
 
+**Use generic names in drawings:** the product is "MF Investor App",
+domains are `example.com`, emails `you@example.com`. Never put a real
+company or product brand on a board.
+
 **Bind every label inside its box**, the way double-clicking a rectangle
 does: the text's `containerId` is the box's id, its width is the box
 width minus 10 px, and `verticalAlign` is `middle`. Never lay loose text
