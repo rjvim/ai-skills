@@ -40,6 +40,7 @@ with no dependencies:
 | `kit.py` | style constants, primitives (`box`, `text`, `line`, `arrow`), Actions and Form inputs, the push client |
 | `components.py` | every other component group, the shells, and `SECTIONS`, the board order |
 | `screens.py` | the "investor - signup + login" board, built from the kit |
+| `journey.py` | reference journey board: layout plan, geometry check, one live push |
 | `live.mjs` | pushes elements live through the MCP's own path; called by `kit.push_live` |
 
 `python3 -I kit.py` rebuilds the "UI Kit" board in the Standards
@@ -75,6 +76,32 @@ straight arrows, branches leave a diamond on rounded elbows, and loops
 back are dashed. Never draw a row of disconnected variants (6a, 6b, 6c);
 put each state on the branch that leads to it. Add a small legend
 (screen, system step, decision) at the top left.
+
+### Layout and build
+
+The reference is `journey.py` in the kit (the "investor - signup +
+login" board). Build every journey board the same way:
+
+1. **One script owns the whole board.** Plan the layout in code first,
+   then push the full board with `kit.save_board_live`, which swaps all
+   elements in one live push. Never patch a journey piece by piece;
+   when a change touches the structure, change the script and rebuild.
+2. **One row per path.** Start screen at the left. Each path (new user,
+   existing user) is a row running left to right. Columns are
+   `start + i * (screen width + 200)`.
+3. **Failures go in a row under their path**, each screen directly under
+   the diamond that leads to it, with the "no" arrow straight down.
+4. **Shared end screens sit at the far right, between the rows they
+   join** (Home), so every path converges on them with elbows.
+5. **Loops back are dashed elbows routed through the gaps between rows**,
+   never across a screen.
+6. **Check before every push**, in the script: no two screens closer
+   than 160 px, no arrow segment through a screen, no arrow crossing
+   another arrow where a different route avoids it, and every screen
+   has at least one arrow. Push only when the check passes, and print
+   its result.
+
+Done when the check passes and every screen has an arrow in or out.
 
 ## Building screens
 
