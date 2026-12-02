@@ -67,7 +67,8 @@ faster than labels do.
 | Step | Draw |
 |---|---|
 | Something the user sees | a screen in its shell (plain, no fill), numbered `6.1`, `6.2` |
-| A path the user picks | `Flow / User choice`: blue pill (ellipse, fill `#a5d8ff`, stroke `#1971c2`), e.g. "Sign in with?" |
+| An action the user takes on a screen (taps a tab, radio or link) | an arrow from that screen to the screen it leads to, labelled with the action: "taps Mobile". The entry arrow lands on the default state |
+| A path the user picks before any screen | `Flow / User choice`: blue pill (ellipse, fill `#a5d8ff`, stroke `#1971c2`) |
 | Something the backend does | `Flow / System step`: violet sharp-cornered box (fill `#d0bfff`, stroke `#6741d9`), a few words |
 | A choice the system makes | `Flow / Decision`: orange diamond (fill `#ffd8a8`, stroke `#e8590c`), 2 to 4 words, branches `yes` / `no` |
 | Error or alternate state | its own screen on the branch it belongs to |
