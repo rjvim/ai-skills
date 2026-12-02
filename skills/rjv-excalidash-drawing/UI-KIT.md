@@ -95,32 +95,31 @@ login" board). Build every journey board the same way:
    then push the full board with `kit.save_board_live`, which swaps all
    elements in one live push. Never patch a journey piece by piece;
    when a change touches the structure, change the script and rebuild.
-2. **One row per path.** Start screen at the left. Each path (new user,
-   existing user) is a row running left to right. Columns are
-   `start + i * (screen width + 200)`.
-3. **Failures go in a row under their path**, each screen directly under
-   the diamond that leads to it, with the "no" arrow straight down.
-4. **Shared end screens sit at the far right, between the rows they
-   join** (Home), so every path converges on them with elbows.
-5. **Loops back are dashed elbows routed through the gaps between rows**,
-   never across a screen.
+2. **Sections stacked top to bottom.** A section is one step of the
+   journey (or one self-contained part such as sign-up). Each section
+   gets a heading at size 80 at its top-left, its own light colour zone,
+   and at least 300 px of empty space above and below it.
+3. **A section's main row runs left to right.** Fit the whole step on
+   one row: the screen, its backend boxes and its decisions.
+4. **A decision that breaks off an alternate flow starts a new row in
+   the same section**, directly under the main row, starting under the
+   decision. Error and alternate screens live on these sub rows; the
+   "no" arrow drops straight down to them.
+5. **Sections join end to start.** The last node of one section's main
+   row arrows into the first node of the next section. Loops back are
+   dashed elbows routed through the gaps, never across a screen. A
+   shared end screen (Home) is its own section at the bottom.
 6. **Check before every push**, in the script: no two screens closer
    than 160 px, no arrow segment through a screen, no arrow crossing
    another arrow where a different route avoids it, and every screen
    has at least one arrow. Push only when the check passes, and print
    its result.
-
-7. **Make a big board navigable from far out.** Each section gets a
-   heading at size 120 at its top-left and a light pastel zone behind
-   it (a plain rectangle at opacity 30, first in the element list; never a
-   frame, because frames clip the arrows that cross sections), one
-   colour per section, plus a small board map at the top-left listing
-   the sections in order.
-
-8. **One block per step.** Inside a section, each step gets its own
-   light zone with a heading at size 80 ("5.2 Tax status"), holding the
-   step's screen, its error screens and its backend nodes.
-9. **Draw only what the user said.** Keep the user's notes in a notes
+7. **Make a big board navigable from far out.** Each section zone is a
+   plain rectangle at opacity 30, first in the element list, one colour
+   per section, neighbours never the same colour. Never use a frame:
+   frames clip the arrows that cross sections. A small board map at the
+   top-left lists the sections in order.
+8. **Draw only what the user said.** Keep the user's notes in a notes
    file beside the board's script and draw from it. Anything the notes
    do not cover is a question sticky, never an invented screen or field.
 
