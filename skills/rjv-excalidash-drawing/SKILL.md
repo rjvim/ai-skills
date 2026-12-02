@@ -28,6 +28,11 @@ When the drawing is a web or mobile screen, a wireframe or a UI
 component, or a product flow, read [`UI-KIT.md`](UI-KIT.md): the hand-drawn
 style, the kit, the web and mobile shells, and journey flowcharts.
 
+**Before any board or flow work, read
+`~/Projects/RJVIM/excalidash-kit/notes/README.md`**: how we work, the
+boards and where each flow stands. Update it, and the flow's notes file,
+as decisions land.
+
 ## 1. Board up
 
 Run `curl -sk -o /dev/null -w '%{http_code}' https://excalidash.test/api/health`.
