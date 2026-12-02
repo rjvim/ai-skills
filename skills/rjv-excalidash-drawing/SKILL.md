@@ -11,6 +11,11 @@ callouts and loose annotations that no auto-layout produces.
 **Use `draw_mermaid` or `draw_graph` only when the user asks for
 Mermaid or an auto-laid-out graph.**
 
+**Drawing passes run on a cheap model.** The lead model decides what
+to draw; a Sonnet subagent (layout and screens) or Haiku subagent
+(restyles, bulk kit edits) does the drawing, briefed with this skill.
+The lead edits directly only for a one-element fix.
+
 The board is ExcaliDash, self-hosted on the user's Mac:
 
 | Thing | Where |
