@@ -132,20 +132,18 @@ login" board). Build every journey board the same way:
    another arrow where a different route avoids it, and every screen
    has at least one arrow, and no two live elements with the same text
    or the same type and size within 40 px (duplicates). Push only when
-   the check passes, print its result, then read the board back and run
-   the duplicate check again.
+   the check passes and print its result. Never read the whole board
+   back to verify; the merge reports what it changed.
 7. **Make a big board navigable from far out.** Each section zone is a
    plain rectangle at opacity 30, first in the element list, one colour
    per section, neighbours never the same colour. Never use a frame:
    frames clip the arrows that cross sections. A small board map at the
    top-left lists the sections in order.
-8. **A rebuild replaces only what the kit drew.** Kit elements carry
-   kit ids (`kit-` prefix); `kit.save_board_live` deletes only those and
-   keeps every element the user drew in the tab, printing "kept N user
-   elements". A kit element the user moved or edited is redrawn from the
-   script, so ask the user to change kit elements through notes. Never
-   delete a user element; report user-drawn duplicates, do not remove
-   them.
+8. **The board is shared; a rebuild merges.** `kit.save_board_live`
+   pushes only the delta. It keeps every element the user drew, keeps
+   any kit element the user moved, edited or deleted (and reports it),
+   and changes a kit element only when the user has not touched it.
+   Start every run with `kit.py changes` and act on the user's comments.
 9. **Draw only what the user said.** Keep the user's notes in a notes
    file beside the board's script and draw from it. Anything the notes
    do not cover is a question sticky, never an invented screen or field.
