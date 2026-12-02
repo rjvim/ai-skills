@@ -39,6 +39,18 @@ into outcome groups, like PAN readiness) is planned with
 shape: gate, steps row, key bar, value branches, grouped outcome boxes.
 Journey boards with screens follow `rjv-excalidash-wireframes` instead.
 
+**Never read a whole board without the user's permission.** No
+`read_board`, `kit.bounds` or full element fetch unless the user says
+so. To learn what changed, run `python3 -I kit.py changes <board-id>`
+in `~/Projects/RJVIM/excalidash-kit`: it compares the board's version
+with the last one seen and, only when it moved, lists the elements
+that changed (the user's comments, moves, edits and deletes).
+
+**The board is shared.** The user works on it alone between your turns.
+Keep every element they add, move, edit or delete; change only what the
+user asks for. Pushes go through `kit.save_board_live`, which merges:
+it sends only the delta and never overwrites an element the user touched.
+
 ## 1. Board up
 
 Run `curl -sk -o /dev/null -w '%{http_code}' https://excalidash.test/api/health`.
@@ -50,7 +62,7 @@ Done when health returns 200.
 ## 2. Pick the board
 
 - New drawing: `create_board` with a name in the user's words.
-- Existing drawing: `list_boards`, then `read_board`.
+- Existing drawing: `list_boards` for its id, then `kit.py changes`.
 - A `.excalidraw` file from disk: run `scripts/import-excalidraw.sh <file> '<name>'`.
   The MCP has no import tool. The open-source editor has no sticky
   note element, so the script turns excalidraw.com's `stickynote`
@@ -62,8 +74,9 @@ Done when the user has the board open and you hold its id.
 
 ## 3. Plan on a grid
 
-Read the canvas first. `read_board` (or `kit.bounds(c, board_id)`)
-gives the box around everything already drawn. New work goes in empty
+Find empty space from the board's own script (its layout plan knows
+every box it drew) plus `kit.py changes` for what the user added. Ask
+before reading the whole board. New work goes in empty
 space: start new zones 200 px right of that box's right edge, or 200 px
 below its bottom. Move or redraw existing elements only when the user
 asks.
@@ -135,7 +148,8 @@ Done when every planned shape for the zone is on the board.
 The user has the board open and is your eyes. Do not call
 `export_png` unless the user asks for an image; rendering is slow.
 
-After every pass, `read_board` and check the numbers:
+Check the numbers on the elements you are about to push, before the
+push (the board's script runs this check):
 
 - no two shape boxes overlap, and no arrow crosses an unrelated shape;
 - every label is at most 24 characters per 200 px of shape width;
@@ -157,8 +171,9 @@ when it was taken before restoring.
 
 ## 6. Iterate with the user
 
-The user edits the same board between your turns. Call `read_board`
-before every change and work from what is there. Move or restyle the
+The user edits the same board between your turns. Run `kit.py changes`
+before every change, read the user's comments it lists, and work from
+them. Move or restyle the
 user's hand-drawn elements only when they ask. `mode=replace` removes
 only elements this server drew before, so redraw a zone with it, never
 with `wipe`.
