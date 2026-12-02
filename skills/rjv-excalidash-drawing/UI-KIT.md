@@ -52,6 +52,26 @@ The shells:
 | `Web / Guest` | 1200 x 760 | signed-out public pages |
 | `Web / Auth` | 1200 x 760 | sign in, sign up, reset |
 
+## Journey flowcharts
+
+A product flow is a **journey flowchart**: one connected flowchart of
+the user's journey and what the backend does, where every user-facing
+step is drawn as a screen instead of a box. Screens make the discussion
+faster than labels do.
+
+| Step | Draw |
+|---|---|
+| Something the user sees | a screen in its shell, numbered `6.1`, `6.2` |
+| Something the backend does | `Flow / System step`: dashed gray box, a few words |
+| A choice the system makes | `Flow / Decision`: diamond, 2 to 4 words, branches labelled `yes` / `no` |
+| Error or alternate state | its own screen on the branch it belongs to |
+
+Every screen connects to the flow: the happy path runs left to right on
+straight arrows, branches leave a diamond on rounded elbows, and loops
+back are dashed. Never draw a row of disconnected variants (6a, 6b, 6c);
+put each state on the branch that leads to it. Add a small legend
+(screen, system step, decision) at the top left.
+
 ## Building screens
 
 1. Pick the shell from the table.
