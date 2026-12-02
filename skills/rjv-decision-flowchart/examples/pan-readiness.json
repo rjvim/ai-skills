@@ -1,0 +1,34 @@
+{
+  "eyebrow": "Example · Phase 2",
+  "title": "PAN readiness and KYC forms",
+  "intro": "We call Cybrilla's pre-verification API with the investor's PAN. Cybrilla answers with readiness.status, verified or failed. A failed one carries readiness.code, and each code value leads to no KYC form, a fresh KYC form, a modify KYC form, or no form at all. We do this only for an individual PAN: the 4th letter of the PAN says who holds it, and P means an individual.",
+  "source": "Statuses and codes as Cybrilla documents them, poa.cybrilla.com, Pre Verifications.",
+  "gate": {
+    "question": "PAN 4th letter is P?",
+    "sub": "P means an individual",
+    "yes": "yes",
+    "no": "no: C, F, H, T, A, B, G, J or L",
+    "no_sub": "not an individual, so no pre-verification and no KYC form"
+  },
+  "steps": [
+    {"title": "Create pre-verification", "sub": "with the PAN"},
+    {"title": "status: accepted", "sub": "still running", "mono": true, "loop": "read it again"},
+    {"title": "status: completed", "sub": "answer is ready", "mono": true, "dark": true}
+  ],
+  "key": {"name": "readiness.status", "sub": "verified or failed; a failed one carries readiness.code"},
+  "branches": [
+    {"value": "verified", "tone": "good", "outcome": {"text": "No KYC form needed", "tone": "good"}},
+    {"value": "failed", "tone": "bad", "subkey": "readiness.code", "groups": [
+      {"label": "Fresh KYC", "tone": "blue", "outcome": "Fresh KYC form",
+       "values": [["kyc_unavailable", "no KYC record at the KRA"], ["kyc_rejected", "earlier KYC was rejected"]]},
+      {"label": "Modify KYC", "tone": "violet", "outcome": "Modify KYC form",
+       "values": [["kyc_incomplete", "Aadhaar, seeding, email or phone"], ["kyc_onhold", "on hold at the KRA"], ["kyc_legacy", "meets older rules only"]]},
+      {"label": "Wait", "tone": "amber", "outcome": "No form, wait for KRA", "values": [["kyc_underprocess", "under process at the KRA"]]},
+      {"label": "Stop", "tone": "grey", "outcome": "No form, cannot invest", "values": [["kyc_deactivated", "permanently deactivated"]]},
+      {"label": "Undetermined", "tone": "grey", "outcome": "No form, cannot decide", "values": [["unknown", "KRA gave no reason"]]},
+      {"label": "Retry", "tone": "amber", "outcome": "Check again later", "values": [["upstream_error", "KRA not reachable"]]},
+      {"label": "Seen from Cybrilla, not in the docs", "tone": "ghost", "dashed": true, "outcome": "No form, fix or retry",
+       "values": [["invalid", "PAN invalid"], ["aadhaar_not_linked", "Aadhaar not seeded"], ["kyc_rate_limit_exceeded", "too many checks"]]}
+    ]}
+  ]
+}
