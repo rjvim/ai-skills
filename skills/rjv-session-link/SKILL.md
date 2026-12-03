@@ -1,6 +1,6 @@
 ---
 name: rjv-session-link
-description: "Mechanism: link two agent sessions over a shared append-only thread file watched every 20 seconds, and start another session (foreground by default; background only when asked, including dispatch.sh and OpenAI Codex CLI runner rules). Covers workers in ~/.agents/sessions.json. Use when opening, joining, watching, rotating or closing a thread, or starting another session. What travels over the link is owned by rjv-agent-relay and rjv-code-review."
+description: "Mechanism: link two agent sessions over a shared append-only thread file watched every 20 seconds, read another account's usage meters, and start another session (foreground by default; background only when asked, including dispatch.sh and OpenAI Codex CLI runner rules). Covers workers in ~/.agents/sessions.json. Use when opening, joining, watching, rotating or closing a thread, starting another session, or checking another session's usage. What travels over the link is owned by rjv-agent-relay and rjv-code-review."
 ---
 
 # Session link: thread file and start
@@ -21,6 +21,23 @@ to find a worker's tool, config folder and launch command.
 
 What may go to Codex, opencode or Neon: `rjv-delegate` §3 and the host
 mechanism skill (`rjv-subagents-claude` or `rjv-subagents-codex`).
+
+## Reading a worker's usage
+
+Any session can read another Claude account's meters without the user:
+
+```sh
+CLAUDE_CONFIG_DIR=<config-dir> claude -p "/usage" --model haiku
+```
+
+It prints the 5-hour, weekly and weekly-Fable meters with reset times,
+plus a 7-day breakdown for sessions on this machine. The call costs
+nothing measurable (cmm stayed at 0%, 2026-12-03). It fails for the
+account the calling session runs on; ask the user for that one only.
+Read a worker's meters before and after each run it does and log the
+change beside the thread. Never ask the user for a meter this command
+can read. Antigravity (Gemini) meters:
+`agy -p /usage --model "Gemini 4 Hydrogen (Low)"`.
 
 ## Starting the other session
 
