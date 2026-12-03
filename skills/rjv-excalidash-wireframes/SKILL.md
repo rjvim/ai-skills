@@ -176,6 +176,13 @@ Done when the check passes and every screen has an arrow in or out.
 Done when every screen sits in its shell, every label is bound, and the
 geometry check in `rjv-excalidash-drawing` step 5 passes.
 
+## What a mockup carries
+
+UX mockups exist to settle core logic, functionality and UX writing.
+Draw the fields, rules, states, validation and copy; leave out
+conveniences that change no logic (amount suggestion chips, promo
+banners, decorative charts) unless the user asks for them.
+
 ## Zoom callout (magnified detail)
 
 To show what one part of a screen holds (a date picker, a dropdown, a
