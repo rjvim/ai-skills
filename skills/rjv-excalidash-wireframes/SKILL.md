@@ -192,7 +192,10 @@ sheet), draw a zoom callout instead of a new full screen:
 
 1. Outline the part on the screen: thin rounded box, accent colour.
 2. Two thin straight lines from that outline's two corners fan out to
-   the matching corners of a bigger box beside or below the screen.
+   the matching corners of a bigger box placed on the side of the
+   screen nearest the zoomed part, as close as it fits (a field near the
+   top: right side, top-aligned with the field). Move other screens out
+   of the way (stack them down) rather than push the callout far off.
 3. The bigger box shows the detail at a readable size, same accent.
 4. For pickers, use a concrete "today" stated in the caption and show
    real dates for min and max, never T+n alone.
