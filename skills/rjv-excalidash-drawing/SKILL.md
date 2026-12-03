@@ -117,12 +117,15 @@ One `draw_scene` call per zone, `mode=append`. Element ids are
 | Annotation | kit `annotate(x, y, text, target_x, target_y, kind)`, library `Annotation / <Kind>`: loose text plus a bent arrow, both in the kind's colour |
 | Flow between screens or steps | kit `arrow(...)`, library `Arrow / Straight`: straight |
 | Decision branch | kit `elbow_arrow(...)`, library `Arrow / Decision`: straight segments with sharp right-angle corners (never smoothed into a curve); label `yes` / `no` or 1 to 3 words |
-| Annotation pointer | kit `bent_arrow(...)`, library `Arrow / Curved`: curved, in the note kind's colour |
+| Annotation pointer | kit `bent_arrow(...)`, library `Arrow / Curved`: curved, in the note kind's colour; the only curved arrow, used only from a sticky note |
 | Zone frame | a large `rect`, then `update_element` with `{"strokeStyle":"dashed","backgroundColor":"transparent"}` |
 | Title | `text title 80,40 size=28 color=black '...'` |
 
 **Pick the arrow by its job:** straight for flow, a bent (right-angled, not curved) elbow for a
-decision branch, curved only for annotations. `draw_scene` only draws
+decision branch, curved only for annotations (an arrow tying a sticky
+note to what it is about). Every flowchart, journey board and UX flow
+uses straight and bent arrows only; a curved arrow anywhere else is a
+bug. `draw_scene` only draws
 straight arrows, so draw elbows, curves, sticky notes and annotations
 with the kit and push them live: `kit.push_live(board_id, elements)` in
 `~/Projects/RJVIM/excalidash-kit` (it goes through `live.mjs`, which uses

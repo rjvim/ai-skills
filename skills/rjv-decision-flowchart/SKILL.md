@@ -67,6 +67,7 @@ Render page 1 to an image (`pdftoppm -r 70 -png out.pdf check`) and look:
 
 - [ ] exactly 1 page; nothing cut off at the bottom
 - [ ] every arrow has a visible line before its head
+- [ ] flow arrows are straight or bent at right angles; curved only from a sticky note
 - [ ] no text spills out of a box (outcome text at most 26 characters)
 - [ ] every value from the plan is on the page, each once
 - [ ] key and sub-key names match the source's spelling
