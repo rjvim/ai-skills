@@ -182,6 +182,8 @@ UX mockups exist to settle core logic, functionality and UX writing.
 Draw the fields, rules, states, validation and copy; leave out
 conveniences that change no logic (amount suggestion chips, promo
 banners, decorative charts) unless the user asks for them.
+A block that is common or out of scope for the topic (a folio picker on
+a SIP card) becomes one greyed-out placeholder box with its name.
 
 ## Zoom callout (magnified detail)
 
