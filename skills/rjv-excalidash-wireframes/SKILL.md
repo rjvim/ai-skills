@@ -174,3 +174,18 @@ Done when the check passes and every screen has an arrow in or out.
 
 Done when every screen sits in its shell, every label is bound, and the
 geometry check in `rjv-excalidash-drawing` step 5 passes.
+
+## Zoom callout (magnified detail)
+
+To show what one part of a screen holds (a date picker, a dropdown, a
+sheet), draw a zoom callout instead of a new full screen:
+
+1. Outline the part on the screen: thin rounded box, accent colour.
+2. Two thin straight lines from that outline's two corners fan out to
+   the matching corners of a bigger box beside or below the screen.
+3. The bigger box shows the detail at a readable size, same accent.
+4. For pickers, use a concrete "today" stated in the caption and show
+   real dates for min and max, never T+n alone.
+
+One callout per screen state; a state that differs only in that part
+is still its own screen copy with its own callout.
