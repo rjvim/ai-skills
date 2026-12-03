@@ -99,7 +99,7 @@ as a standalone diamond, never inside a step's section (a KYC route
 after Nominees does not belong to Nominees).
 
 Every screen connects to the flow: the happy path runs left to right on
-straight arrows, branches leave a diamond on rounded elbows, and loops
+straight arrows, branches leave a diamond on bent right-angle elbows (not curved), and loops
 back are dashed. Never draw a row of disconnected variants (6a, 6b, 6c);
 put each state on the branch that leads to it. Add a small legend
 (screen, user choice, system step, decision) at the top left.

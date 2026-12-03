@@ -116,12 +116,12 @@ One `draw_scene` call per zone, `mode=append`. Element ids are
 | Sticky note | kit `sticky(x, y, text, kind)`, library `Note / <Kind>`: a 200 px square, no outline, slight tilt, text bound inside |
 | Annotation | kit `annotate(x, y, text, target_x, target_y, kind)`, library `Annotation / <Kind>`: loose text plus a bent arrow, both in the kind's colour |
 | Flow between screens or steps | kit `arrow(...)`, library `Arrow / Straight`: straight |
-| Decision branch | kit `elbow_arrow(...)`, library `Arrow / Decision`: one right-angle turn with a rounded corner; label `yes` / `no` or 1 to 3 words |
+| Decision branch | kit `elbow_arrow(...)`, library `Arrow / Decision`: straight segments with sharp right-angle corners (never smoothed into a curve); label `yes` / `no` or 1 to 3 words |
 | Annotation pointer | kit `bent_arrow(...)`, library `Arrow / Curved`: curved, in the note kind's colour |
 | Zone frame | a large `rect`, then `update_element` with `{"strokeStyle":"dashed","backgroundColor":"transparent"}` |
 | Title | `text title 80,40 size=28 color=black '...'` |
 
-**Pick the arrow by its job:** straight for flow, a rounded elbow for a
+**Pick the arrow by its job:** straight for flow, a bent (right-angled, not curved) elbow for a
 decision branch, curved only for annotations. `draw_scene` only draws
 straight arrows, so draw elbows, curves, sticky notes and annotations
 with the kit and push them live: `kit.push_live(board_id, elements)` in
