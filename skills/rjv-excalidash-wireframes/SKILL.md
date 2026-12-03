@@ -185,6 +185,18 @@ banners, decorative charts) unless the user asks for them.
 A block that is common or out of scope for the topic (a folio picker on
 a SIP card) becomes one greyed-out placeholder box with its name.
 
+## Screen states
+
+A screen drawn in several states comes from one script function
+(`card(x, y, state)`), with every value bound to its box (containerId).
+Never copy and patch live elements to make a new state: offsets drift,
+text leaves its box and the open tab revives stale copies (2026-12-03,
+SIP cards). Calendars are built as real grids: month title, weekday
+header row, day d at its weekday column and week row.
+
+Before reporting any push, render only the changed region to a PNG and
+look at it. Report only when every text sits in its box.
+
 ## Zoom callout (magnified detail)
 
 To show what one part of a screen holds (a date picker, a dropdown, a
