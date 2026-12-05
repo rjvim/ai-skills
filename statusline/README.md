@@ -39,7 +39,6 @@ backs up any setting it replaces, and shows you the line.
 4. Keep every other setting in the file as it is. Change only the
    status line.
 5. Run the check at the end of the guide and show the user its output.
-
 6. Compare the live line with SPEC.md row by row. Fix what differs.
    What the CLI cannot do goes in its README, under "Gaps".
 
