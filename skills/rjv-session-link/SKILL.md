@@ -49,6 +49,8 @@ each run and log the change beside the thread. Antigravity (Gemini) meters:
 **Never start another session yourself unless the user asks for a
 background start in this session.**
 
+An opencode worker does not wake on watcher output: see `rjv-opencode-worker`.
+
 ### Background Claude worker
 
 `claude --bg` under `CLAUDE_CONFIG_DIR=<profile>` runs on that account's
