@@ -1,7 +1,8 @@
 #!/bin/sh
 # Progress bars from markdown task tables (the source of truth), for a scheduled tick.
 #
-#   progress.sh [--thread <relay-THREAD.md>] "<title>|<tasks.md>|<id-regex>|all|active" ...
+#   progress.sh [--thread <relay-THREAD.md>] [--commits "<repo>|<ref-glob>|<minutes>"] \
+#               "<title>|<tasks.md>|<id-regex>|all|active" ...
 #
 # Each section reads rows of the table in <tasks.md> whose first cell matches <id-regex>
 # (e.g. 'VDS-8[a-j]|VDS-11'). It finds the State column from the table header.
@@ -9,8 +10,16 @@
 #   active  only rows in progress, by name; one line when none
 # Stage from the State cell: todo/blocked 0, doing/coding 30, partial 45, coded 60, tested 80,
 # done/merged 100. Words in the cell decide, so the table must use them.
-T=""
-[ "${1:-}" = "--thread" ] && { T=$2; shift 2; }
+# --commits fetches <repo> and lists commits on refs matching <ref-glob> (e.g. 'origin/crm-*')
+# made in the last <minutes>, so work between stages shows even when no bar moves.
+T=""; C=""
+while :; do
+  case "${1:-}" in
+    --thread) T=$2; shift 2 ;;
+    --commits) C=$2; shift 2 ;;
+    *) break ;;
+  esac
+done
 [ $# -gt 0 ] || { sed -n '2,12p' "$0"; exit 2; }
 python3 - "$T" "$@" <<'PY'
 import sys,re
@@ -54,3 +63,11 @@ if thread:
   heads=[l.strip() for l in open(thread) if l.startswith('## ')]
   if heads: print('last thread entry:',heads[-1][3:])
 PY
+if [ -n "$C" ]; then
+  repo=${C%%|*}; rest=${C#*|}; glob=${rest%%|*}; mins=${rest##*|}
+  git -C "$repo" fetch -q 2>/dev/null
+  lines=$(git -C "$repo" log --since="$mins minutes ago" --format='%ct|%cr|%s' $(git -C "$repo" for-each-ref --format='%(refname:short)' "refs/remotes/${glob#refs/remotes/}") 2>/dev/null | sort -t'|' -k1,1rn | awk -F'|' '!seen[$3]++')
+  n=$(printf '%s' "$lines" | grep -c . )
+  echo; echo "commits in the last $mins min: $n"
+  printf '%s\n' "$lines" | grep . | head -8 | awk -F'|' '{printf "  %-16s %s\n", $2, substr($3,1,70)}'
+fi
