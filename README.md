@@ -167,6 +167,9 @@ wish about how an agent should behave.
 
 ## Notes
 
+- [Security rules](./SECURITY.md): what the pre-commit hook blocks, and
+  how to check the scanner verdicts installers show. Turn the hook on
+  once per clone with `git config core.hooksPath .githooks`.
 - [Status line setup for AI CLIs](./statusline/README.md): the same
   status line in Claude Code, Codex, Antigravity and opencode, set up by pasting one prompt.
 - [Cost discipline for Claude Code](./docs/cost-discipline.md) — where the

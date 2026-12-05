@@ -3,8 +3,8 @@
 The loop branch of [`rjv-code-review`](SKILL.md). Read it when you write
 a round brief, read a round result, or clean up after a review.
 
-Claude writes a brief file, the reviewer (Codex, opencode, Neon or a
-Claude session) writes a result file. Every reviewer carries the same
+Claude writes a brief file, the reviewer (Codex, Neon or a Claude
+session) writes a result file. Every reviewer carries the same
 weight. Pick how the files travel:
 
 | The reviewer session... | Mode |
@@ -127,8 +127,10 @@ project asks for none, write none.
   `~/.reviews/<project>/<topic>/` and say so in one line. The summary is
   the record; the round files are not kept.
 - Also delete the folder when the PR merges or closes.
-- When you start a new loop, delete every topic folder under
-  `~/.reviews/` whose PR has merged or closed. A folder for a still-open
+- When you start a new loop, delete the topic folders under
+  `~/.reviews/<project>/` whose PR has merged or closed, and only those:
+  check each PR's state first, and delete with `rm -r` on that one
+  folder path, never a wildcard. A folder for a still-open
   PR that sat 14 days is a stalled review: keep it and say so.
 - Never delete a folder that holds `PLAN.md`, `to-lead/` or `to-<name>/`.
   It is a multi-session initiative, not a review. A review's own

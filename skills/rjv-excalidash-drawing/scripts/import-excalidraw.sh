@@ -15,7 +15,7 @@ email=$(grep '^ADMIN_EMAIL=' "$dir/.credentials" | cut -d= -f2-)
 password=$(grep '^ADMIN_PASSWORD=' "$dir/.credentials" | cut -d= -f2-)
 
 work=$(mktemp -d)
-trap 'rm -rf "$work"' EXIT
+trap 'rm -rf "$work"' EXIT  # security-ok: removes only the mktemp folder this script made
 jar="$work/cookies"
 
 csrf=$(curl -sk -c "$jar" -b "$jar" "$base/api/csrf-token" |

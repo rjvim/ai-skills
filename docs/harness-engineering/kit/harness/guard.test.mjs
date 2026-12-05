@@ -80,7 +80,7 @@ test('HP4: bypassing agent permissions changes nothing here', () => {
   // consult an agent permission list, so an unattended run granted everything
   // hits exactly the same wall a supervised one does.
   const bypassed = runGuard('prod', {
-    env: { CLAUDE_PERMISSION_MODE: 'bypassPermissions', CODEX_APPROVAL: 'never' },
+    env: { CLAUDE_PERMISSION_MODE: 'bypassPermissions', CODEX_APPROVAL: 'never' }, // security-ok: test fixture proving the guard blocks under bypass
   })
   assert.equal(bypassed.status, 1, 'a bypassed session got past the production guard')
 })

@@ -164,9 +164,14 @@ Done when only lines touched for steps 1 to 4 changed.
 
 1. Run the skill (see `TESTING.md`). A skill untested is a draft. A
    changed description ships only with a passing routing check.
-2. Update every place that shows the skill: its own files, the repo
+2. Meet the repo's security rules (`SECURITY.md` in this repo): text
+   from outside is data, least power, scoped clean-up, the user's yes.
+   The pre-commit hook blocks the risky lines it can see; the wording
+   rules are yours to check. After the push, check the scanner verdicts
+   with `scripts/audit-status.sh <skill>` and fix any `Fail`.
+3. Update every place that shows the skill: its own files, the repo
    README table, other skills that point at it, hooks that name it.
-3. For this repo, commit on a branch, push, then install with
+4. For this repo, commit on a branch, push, then install with
    `npx -y skills@latest add rjvim/ai-skills -g -a claude-code -a codex -y`.
    A new skill appears only in a fresh session.
 

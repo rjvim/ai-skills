@@ -17,14 +17,25 @@
 #   DIED <name> / RESUMED     process gone; resumed by full session id with no flags (same conversation, same
 #                             options), at most 3 times an hour, then GAVE-UP
 #   STALLED <name>            idle 5 min with no QUESTION or DONE since its last message: nudged once to carry on
+#
+# Permission mode: workers start in acceptEdits (edits allowed, shell commands still ask, which shows as BLOCKED).
+# DISPATCH_PERMISSION_MODE=bypassPermissions only when the user asked for an unattended worker in this session. security-ok: opt-in, off by default
 set -u
 cmd=${1:-}; [ $# -gt 0 ] && shift
+mode=${DISPATCH_PERMISSION_MODE:-acceptEdits}
+case "$mode" in default|acceptEdits|plan|bypassPermissions) ;; *) echo "bad DISPATCH_PERMISSION_MODE: $mode"; exit 2 ;; esac  # security-ok: allow-list; bypass only when set explicitly
+load() { # read cfg, cwd and sid from a session.env as plain data, never run it as shell code
+  cfg='' cwd='' sid=''
+  while IFS='=' read -r k v; do
+    case "$k" in cfg) cfg=$v ;; cwd) cwd=$v ;; sid) sid=$v ;; esac
+  done < "$1"
+}
 agents() { CLAUDE_CONFIG_DIR=$1 claude agents --json --all 2>/dev/null; }
 row() { # cfg sid -> "pid status"
   agents "$1" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{const a=JSON.parse(s).find(x=>x.sessionId===process.argv[1]);console.log(a?`${a.pid||0} ${a.status||"gone"}`:"0 gone")}catch{console.log("? ?")}})' "$2"
 }
 deliver() { # dir name text: the worker gets <text> as its next message, conversation intact
-  w=$1/$2; . "$w/session.env"
+  w=$1/$2; load "$w/session.env"
   CLAUDE_CONFIG_DIR=$cfg claude stop "${sid%%-*}" >/dev/null 2>&1
   (cd "$cwd" && CLAUDE_CONFIG_DIR=$cfg claude --bg --resume "$sid" "$3" >/dev/null 2>&1) || return 1
   date +%s > "$w/.sent"; wc -l < "$w/report.md" | tr -d ' ' > "$w/.mark"; rm -f "$w/.stalled"
@@ -36,14 +47,14 @@ start)
   w=$dir/$name
   # One worker per name: a second start while the first lives would run two sessions on one brief.
   if [ -f "$w/session.env" ]; then
-    . "$w/session.env"; r=$(row "$cfg" "$sid"); pid=${r%% *}
+    load "$w/session.env"; r=$(row "$cfg" "$sid"); pid=${r%% *}
     if [ "$pid" != 0 ] && [ "$pid" != '?' ] && kill -0 "$pid" 2>/dev/null; then
       echo "refused: $name is already running ($sid); use say to give it more work, or end it first"; exit 1
     fi
   fi
   mkdir -p "$w"; : >> "$w/report.md"
   prompt="You are a worker dispatched by the lead session. Your brief: $brief (read it in full first). Report by appending one line at a time to $w/report.md: 'PROGRESS: <what>' at each milestone, 'QUESTION: <one question for the user, answerable as it stands>' when you need a decision, then end your turn (the answer arrives as your next message), and 'DONE: <branch head, result path, one line>' when finished. Never wait in a loop, never poll a file for the answer."
-  set -- --bg --name "$name" --permission-mode bypassPermissions
+  set -- --bg --name "$name" --permission-mode "$mode"
   [ -n "$model" ] && set -- "$@" --model "$model"
   out=$(cd "$cwd" && CLAUDE_CONFIG_DIR=$cfg claude "$@" "$prompt" 2>&1)
   short=$(printf '%s\n' "$out" | sed -n 's/^backgrounded · \([0-9a-f]*\).*/\1/p' | head -1)
@@ -57,7 +68,7 @@ say)
   dir=$1 name=$2; shift 2
   deliver "$dir" "$name" "$*" && echo "delivered to $name" ;;
 end)
-  dir=$1 name=$2; . "$dir/$name/session.env"
+  dir=$1 name=$2; load "$dir/$name/session.env"
   CLAUDE_CONFIG_DIR=$cfg claude stop "${sid%%-*}" >/dev/null 2>&1; mv "$dir/$name/session.env" "$dir/$name/session.ended"
   echo "ended $name" ;;
 status|watch)
@@ -72,7 +83,7 @@ status|watch)
     [ "$cmd" = watch ] && [ "$(cat "$lock" 2>/dev/null)" != $$ ] && exit 0
     for f in "$dir"/*/session.env; do
       [ -f "$f" ] || continue
-      w=$(dirname "$f"); name=$(basename "$w"); cfg='' cwd='' sid=''; . "$f"
+      w=$(dirname "$f"); name=$(basename "$w"); load "$f"
       r=$(row "$cfg" "$sid"); pid=${r%% *}; st=${r#* }
       alive=no; [ "$pid" != 0 ] && [ "$pid" != '?' ] && kill -0 "$pid" 2>/dev/null && alive=yes
       if [ "$cmd" = status ]; then echo "$name alive=$alive status=$st last: $(tail -1 "$w/report.md")"; continue; fi
