@@ -160,6 +160,8 @@ wish about how an agent should behave.
 
 ## Notes
 
+- [Status line setup for AI CLIs](./statusline/README.md): the same
+  status line in Claude Code and Codex, set up by pasting one prompt.
 - [Cost discipline for Claude Code](./docs/cost-discipline.md) — where the
   money actually goes on long sessions, and the global config setup to keep
   it down (re-applyable on a fresh machine).
