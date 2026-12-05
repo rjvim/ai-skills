@@ -21,6 +21,20 @@ it.
 Read this page as a tutorial. Each step adds one set of skills, in the
 order you would use them.
 
+## Stages
+
+Like [CNCF projects](https://www.cncf.io/project-metrics/), every skill
+carries a stage, so you know how far to trust it.
+
+| Stage | Means | Rule |
+|---|---|---|
+| Graduated | Proven in daily work. Install it and rely on it. | Loaded in 15 or more agent sessions, or read 150 or more times by Codex. |
+| Incubating | In real use, still changing. | Loaded in 3 or more sessions, or read 20 or more times by Codex. |
+| Sandbox | Written, barely run. Expect gaps. | Everything else. |
+
+Stages come from counting how often agents actually loaded each skill
+in past sessions. A skill moves up when its use does.
+
 ## Step 1. Install
 
 With the [skills CLI](https://skills.sh), pick your agents:
@@ -57,86 +71,86 @@ an agent the same thing twice, write it down as a skill.
 an agent actually follows, and how to test that it does. Every other
 skill in this repo was written and tested with it.
 
-| Skill | What it does |
-|---|---|
-| [`rjv-writing-skills`](./skills/rjv-writing-skills/SKILL.md) | Write, review (`REVIEW.md`) and prune instructions agents read (`SKILL.md`, `AGENTS.md`, `CLAUDE.md`) and prove them by running (`TESTING.md`). |
-| [`rjv-verify-skill`](./skills/rjv-verify-skill/SKILL.md) | Write or harden a repo's own `verify` skill: boot, drive, feature map, inspect, teardown. Done when a fresh session runs it cold three times in a row under five minutes each. |
+| Skill | Stage | What it does |
+|---|---|---|
+| [`rjv-writing-skills`](./skills/rjv-writing-skills/SKILL.md) | Graduated | Write, review (`REVIEW.md`) and prune instructions agents read (`SKILL.md`, `AGENTS.md`, `CLAUDE.md`) and prove them by running (`TESTING.md`). |
+| [`rjv-verify-skill`](./skills/rjv-verify-skill/SKILL.md) | Sandbox | Write or harden a repo's own `verify` skill: boot, drive, feature map, inspect, teardown. Done when a fresh session runs it cold three times in a row under five minutes each. |
 
 ## Step 3. Plan and build
 
 Give each branch a plan the agent keeps up to date, write specs before
 code, and add an independent reviewer when the build is high stakes.
 
-| Skill | What it does |
-|---|---|
-| [`rjv-work-plan`](./skills/rjv-work-plan/SKILL.md) | Branch-scoped working memory: one committed `.plans/<branch>.md` per non-trivial branch (a `simple` branch gets none and follows `SIMPLE-LANE.md`), reconcile-on-open, ~400-line ceiling, real-time promotion to `_docs/`, `Build mode` classification (`simple` / `spec-driven` / `gated + spec-driven`), and post-merge archiving to `.plans/shipped/`. |
-| [`rjv-fast-code`](./skills/rjv-fast-code/SKILL.md) | User-invoked (`/rjv-fast-code`) shortcut for `rjv-work-plan`'s `simple` lane (`SIMPLE-LANE.md`): one scoped change, smoke checks only, shipped and seen live. |
-| [`rjv-spec-driven`](./skills/rjv-spec-driven/SKILL.md) | The durable-truth layer on top of `rjv-work-plan`: acceptance-criteria specs (`_docs/features/<area>/spec.md`) with test-backed status, glossaries (`CONTEXT.md`), immutable ADRs, two-axis (Spec + Standards) diff review, and `check_spec_coverage.py`. |
-| [`rjv-gated-build`](./skills/rjv-gated-build/SKILL.md) | Adversarial multi-agent construction for high-stakes builds: independent reviewer grilling every slice to an explicit `APPROVED`, role casting (`CASTING.md`), spec-grilled-before-code, anchor doc (`ANCHOR-DOC.md`), and drop-safe runtime (`RUNTIME.md`). |
-| [`rjv-progress-ticks`](./skills/rjv-progress-ticks/SKILL.md) | Progress bars drawn from a job's markdown task table (stage read from each row's State words), shown on a schedule, every 10 minutes by default; the table is updated from each report before the bars are drawn. |
+| Skill | Stage | What it does |
+|---|---|---|
+| [`rjv-work-plan`](./skills/rjv-work-plan/SKILL.md) | Graduated | Branch-scoped working memory: one committed `.plans/<branch>.md` per non-trivial branch (a `simple` branch gets none and follows `SIMPLE-LANE.md`), reconcile-on-open, ~400-line ceiling, real-time promotion to `_docs/`, `Build mode` classification (`simple` / `spec-driven` / `gated + spec-driven`), and post-merge archiving to `.plans/shipped/`. |
+| [`rjv-fast-code`](./skills/rjv-fast-code/SKILL.md) | Incubating | User-invoked (`/rjv-fast-code`) shortcut for `rjv-work-plan`'s `simple` lane (`SIMPLE-LANE.md`): one scoped change, smoke checks only, shipped and seen live. |
+| [`rjv-spec-driven`](./skills/rjv-spec-driven/SKILL.md) | Graduated | The durable-truth layer on top of `rjv-work-plan`: acceptance-criteria specs (`_docs/features/<area>/spec.md`) with test-backed status, glossaries (`CONTEXT.md`), immutable ADRs, two-axis (Spec + Standards) diff review, and `check_spec_coverage.py`. |
+| [`rjv-gated-build`](./skills/rjv-gated-build/SKILL.md) | Graduated | Adversarial multi-agent construction for high-stakes builds: independent reviewer grilling every slice to an explicit `APPROVED`, role casting (`CASTING.md`), spec-grilled-before-code, anchor doc (`ANCHOR-DOC.md`), and drop-safe runtime (`RUNTIME.md`). |
+| [`rjv-progress-ticks`](./skills/rjv-progress-ticks/SKILL.md) | Sandbox | Progress bars drawn from a job's markdown task table (stage read from each row's State words), shown on a schedule, every 10 minutes by default; the table is updated from each report before the bars are drawn. |
 
 ## Step 4. Test and review
 
 Decide how a change proves it works before you write it, then catch
 regressions before it merges.
 
-| Skill | What it does |
-|---|---|
-| [`rjv-verify`](./skills/rjv-verify/SKILL.md) | How a change proves it works, phase by phase: pick the proof before code, run the change through the repo's verify skill, stop after three failed fix rounds, cheap checks before a commit with a plain "Verified by" sentence, one reviewer reading its rules from the base branch, and turning a missed bug into a rule. |
-| [`rjv-test-types`](./skills/rjv-test-types/SKILL.md) | Which test proves a change: a decision tree between end-to-end flows, property tests (round trip, invariant, idempotency, equivalence) and differential tests against the old system, with how to keep each from being fooled. |
-| [`rjv-code-review`](./skills/rjv-code-review/SKILL.md) | Review a diff, fix or design for behavioral regressions against existing predicates, producers and preservation states, and run the round-numbered review loop under `~/.reviews/` over `rjv-session-link`. |
-| [`rjv-diff-checklist`](./skills/rjv-diff-checklist/SKILL.md) | A `REVIEW.md` checklist whose items fire on diff triggers (read from the base branch, findings tagged Important, Nit or Pre-existing), plus the stack-agnostic protected-files guard (`scripts/check-edits.sh`, `.protected-paths`, CI guard), pruning every three months, and reviewer recall evals. |
-| [`rjv-laravel-hooks`](./skills/rjv-laravel-hooks/SKILL.md) | Install the Laravel pre-push hook (`scripts/pre-push`, macOS bash 3.2) under 60 seconds: database-reset guard, Pint, PHPStan, ratchets and touched Pest files (invoking `check-edits.sh` from `rjv-diff-checklist`). |
+| Skill | Stage | What it does |
+|---|---|---|
+| [`rjv-verify`](./skills/rjv-verify/SKILL.md) | Sandbox | How a change proves it works, phase by phase: pick the proof before code, run the change through the repo's verify skill, stop after three failed fix rounds, cheap checks before a commit with a plain "Verified by" sentence, one reviewer reading its rules from the base branch, and turning a missed bug into a rule. |
+| [`rjv-test-types`](./skills/rjv-test-types/SKILL.md) | Sandbox | Which test proves a change: a decision tree between end-to-end flows, property tests (round trip, invariant, idempotency, equivalence) and differential tests against the old system, with how to keep each from being fooled. |
+| [`rjv-code-review`](./skills/rjv-code-review/SKILL.md) | Graduated | Review a diff, fix or design for behavioral regressions against existing predicates, producers and preservation states, and run the round-numbered review loop under `~/.reviews/` over `rjv-session-link`. |
+| [`rjv-diff-checklist`](./skills/rjv-diff-checklist/SKILL.md) | Sandbox | A `REVIEW.md` checklist whose items fire on diff triggers (read from the base branch, findings tagged Important, Nit or Pre-existing), plus the stack-agnostic protected-files guard (`scripts/check-edits.sh`, `.protected-paths`, CI guard), pruning every three months, and reviewer recall evals. |
+| [`rjv-laravel-hooks`](./skills/rjv-laravel-hooks/SKILL.md) | Sandbox | Install the Laravel pre-push hook (`scripts/pre-push`, macOS bash 3.2) under 60 seconds: database-reset guard, Pint, PHPStan, ratchets and touched Pest files (invoking `check-edits.sh` from `rjv-diff-checklist`). |
 
 ## Step 5. Run other agents
 
 Keep the expensive model for judgment. Hand searching, reading and
 waiting to subagents, other sessions and local models.
 
-| Skill | What it does |
-|---|---|
-| [`rjv-delegate`](./skills/rjv-delegate/SKILL.md) | Shared delegation policy so the big model is spent only on judgment: when to do it yourself, splitting, briefs, time boxes and the 2x hard limit, scripts over agents, machine hygiene, parallel limits, watching slow work off the main thread, unattended runs and checking results. |
-| [`rjv-subagents-claude`](./skills/rjv-subagents-claude/SKILL.md) | Claude Code host mechanism: ladders, rung table (Haiku, Sonnet, Opus, plus opencode and local Ollama), time boxes and Claude-specific spawn rules. Loads `rjv-delegate` first. |
-| [`rjv-subagents-codex`](./skills/rjv-subagents-codex/SKILL.md) | Codex host mechanism: ladders, rung table (Luna, Terra, Astra, opencode and local Ollama), time boxes and Codex-specific spawn rules (`fork_turns`). Loads `rjv-delegate` first. |
-| [`rjv-opencode-agents`](./skills/rjv-opencode-agents/SKILL.md) | Launch and watch opencode runs (`scripts/opencode-watch.sh`, DeepSeek v4.1 Flash with one retry, liveness heartbeat, stall/cap kill, git-tree fingerprint, empty-dir text mode, optional local Ollama). |
-| [`rjv-codex-ollama-subagents`](./skills/rjv-codex-ollama-subagents/SKILL.md) | Run local Ollama models as separate Codex or opencode processes with repo tools (`gemma-explorer`, `gemma-worker`, `local-codex-agent.sh`, `opencode-local.sh`) or as a one-shot text function (`ollama-chat.sh`), plus `SETUP.md`. |
-| [`rjv-advisor-fable`](./skills/rjv-advisor-fable/SKILL.md) | Claude Code only: turn on and consult the Fable advisor server tool per session (`claude --advisor fable`) at four checkpoints, keeping legwork subagents from spending advisor tokens. |
-| [`rjv-agent-relay`](./skills/rjv-agent-relay/SKILL.md) | Lead a long job across agent sessions: split into parts, track them in `PLAN.md`, write each part's seven-line brief (one worktree and branch per worker), check every result yourself, and merge from the lead over `rjv-session-link`. |
-| [`rjv-session-link`](./skills/rjv-session-link/SKILL.md) | Shared append-only thread file (`watch-thread.sh` every 20 s) and session start rules: foreground by default, background only when asked (`dispatch.sh` for Claude workers, `agy -p` for Neon, and OpenAI Codex CLI runner rules with 15-minute cap, cancel-first and orphan cleanup). |
+| Skill | Stage | What it does |
+|---|---|---|
+| [`rjv-delegate`](./skills/rjv-delegate/SKILL.md) | Sandbox | Shared delegation policy so the big model is spent only on judgment: when to do it yourself, splitting, briefs, time boxes and the 2x hard limit, scripts over agents, machine hygiene, parallel limits, watching slow work off the main thread, unattended runs and checking results. |
+| [`rjv-subagents-claude`](./skills/rjv-subagents-claude/SKILL.md) | Graduated | Claude Code host mechanism: ladders, rung table (Haiku, Sonnet, Opus, plus opencode and local Ollama), time boxes and Claude-specific spawn rules. Loads `rjv-delegate` first. |
+| [`rjv-subagents-codex`](./skills/rjv-subagents-codex/SKILL.md) | Incubating | Codex host mechanism: ladders, rung table (Luna, Terra, Astra, opencode and local Ollama), time boxes and Codex-specific spawn rules (`fork_turns`). Loads `rjv-delegate` first. |
+| [`rjv-opencode-agents`](./skills/rjv-opencode-agents/SKILL.md) | Incubating | Launch and watch opencode runs (`scripts/opencode-watch.sh`, DeepSeek v4.1 Flash with one retry, liveness heartbeat, stall/cap kill, git-tree fingerprint, empty-dir text mode, optional local Ollama). |
+| [`rjv-codex-ollama-subagents`](./skills/rjv-codex-ollama-subagents/SKILL.md) | Graduated | Run local Ollama models as separate Codex or opencode processes with repo tools (`gemma-explorer`, `gemma-worker`, `local-codex-agent.sh`, `opencode-local.sh`) or as a one-shot text function (`ollama-chat.sh`), plus `SETUP.md`. |
+| [`rjv-advisor-fable`](./skills/rjv-advisor-fable/SKILL.md) | Incubating | Claude Code only: turn on and consult the Fable advisor server tool per session (`claude --advisor fable`) at four checkpoints, keeping legwork subagents from spending advisor tokens. |
+| [`rjv-agent-relay`](./skills/rjv-agent-relay/SKILL.md) | Incubating | Lead a long job across agent sessions: split into parts, track them in `PLAN.md`, write each part's seven-line brief (one worktree and branch per worker), check every result yourself, and merge from the lead over `rjv-session-link`. |
+| [`rjv-session-link`](./skills/rjv-session-link/SKILL.md) | Incubating | Shared append-only thread file (`watch-thread.sh` every 20 s) and session start rules: foreground by default, background only when asked (`dispatch.sh` for Claude workers, `agy -p` for Neon, and OpenAI Codex CLI runner rules with 15-minute cap, cancel-first and orphan cleanup). |
 
 ## Step 6. Show the work
 
 Write each PR for the person who tests it, with screenshots taken from
 the real app.
 
-| Skill | What it does |
-|---|---|
-| [`rjv-pr-descriptions`](./skills/rjv-pr-descriptions/SKILL.md) | Write or update GitHub PR and GitLab MR descriptions for the tester: two sections (`Test in the UI` and `Needs code or environment setup`), grounded steps, evidence, honest ticks, hard caps, preserving checked boxes and author content, plus `pr-body-hook.sh`. |
-| [`rjv-github-image-upload`](./skills/rjv-github-image-upload/SKILL.md) | Upload local images to GitHub via the `gh-image` CLI and embed canonical `user-attachments` URLs (private repos stay private), with SSO and cookie troubleshooting. |
-| [`rjv-replica-screenshot`](./skills/rjv-replica-screenshot/SKILL.md) | Produce a labeled HTML replica PR screenshot from real dumped server payload strings when the real screen will not render locally, under a strict honesty contract. |
-| [`rjv-hidpi-fullpage`](./skills/rjv-hidpi-fullpage/SKILL.md) | Full-page, full-width, real 2x screenshots with `agent-browser` and `capture.sh`: viewport-emulation density, lazy-load scroll, unclipping fixed inner panels, and visual verification. |
-| [`rjv-page-crawl`](./skills/rjv-page-crawl/SKILL.md) | Crawl a signed-in web app's read-only pages (reports, tables, detail pages, tabs) into a named high-DPI screenshot catalogue using `rjv-hidpi-fullpage`, under absolute read-only rules. |
-| [`rjv-agent-browser-notes`](./skills/rjv-agent-browser-notes/SKILL.md) | Field notes layered on the vendor `agent-browser` skill: dead-session liveness probe, pointer sequence for Radix/shadcn triggers, native setter for react-hook-form, and read-state caveats. |
+| Skill | Stage | What it does |
+|---|---|---|
+| [`rjv-pr-descriptions`](./skills/rjv-pr-descriptions/SKILL.md) | Graduated | Write or update GitHub PR and GitLab MR descriptions for the tester: two sections (`Test in the UI` and `Needs code or environment setup`), grounded steps, evidence, honest ticks, hard caps, preserving checked boxes and author content, plus `pr-body-hook.sh`. |
+| [`rjv-github-image-upload`](./skills/rjv-github-image-upload/SKILL.md) | Graduated | Upload local images to GitHub via the `gh-image` CLI and embed canonical `user-attachments` URLs (private repos stay private), with SSO and cookie troubleshooting. |
+| [`rjv-replica-screenshot`](./skills/rjv-replica-screenshot/SKILL.md) | Incubating | Produce a labeled HTML replica PR screenshot from real dumped server payload strings when the real screen will not render locally, under a strict honesty contract. |
+| [`rjv-hidpi-fullpage`](./skills/rjv-hidpi-fullpage/SKILL.md) | Incubating | Full-page, full-width, real 2x screenshots with `agent-browser` and `capture.sh`: viewport-emulation density, lazy-load scroll, unclipping fixed inner panels, and visual verification. |
+| [`rjv-page-crawl`](./skills/rjv-page-crawl/SKILL.md) | Sandbox | Crawl a signed-in web app's read-only pages (reports, tables, detail pages, tabs) into a named high-DPI screenshot catalogue using `rjv-hidpi-fullpage`, under absolute read-only rules. |
+| [`rjv-agent-browser-notes`](./skills/rjv-agent-browser-notes/SKILL.md) | Graduated | Field notes layered on the vendor `agent-browser` skill: dead-session liveness probe, pointer sequence for Radix/shadcn triggers, native setter for react-hook-form, and read-state caveats. |
 
 ## Step 7. Hold a style
 
 Fix the screen sizes a UI must fit and the shape TypeScript code takes.
 
-| Skill | What it does |
-|---|---|
-| [`rjv-viewport-targets`](./skills/rjv-viewport-targets/SKILL.md) | Screen sizes a web UI must fit (including short laptop windows like 1351 × 625), two opt-in height variants (`fit-screen` and `fit-screen-tight`), non-shrinking reading type, `svh` height budget, and fully-visible checks. |
-| [`rjv-ts-code-style`](./skills/rjv-ts-code-style/SKILL.md) | Strict TypeScript and TSX conventions in a pnpm monorepo: package-name / `./` / `@/` / `#src/` imports (never `../`), kebab-case files, `exports`, shared tsconfig package, no `enum` or `any`. |
+| Skill | Stage | What it does |
+|---|---|---|
+| [`rjv-viewport-targets`](./skills/rjv-viewport-targets/SKILL.md) | Sandbox | Screen sizes a web UI must fit (including short laptop windows like 1351 × 625), two opt-in height variants (`fit-screen` and `fit-screen-tight`), non-shrinking reading type, `svh` height budget, and fully-visible checks. |
+| [`rjv-ts-code-style`](./skills/rjv-ts-code-style/SKILL.md) | Sandbox | Strict TypeScript and TSX conventions in a pnpm monorepo: package-name / `./` / `@/` / `#src/` imports (never `../`), kebab-case files, `exports`, shared tsconfig package, no `enum` or `any`. |
 
 ## Step 8. Draw it
 
 When a system, flow or screen is easier to see than to read, draw it.
 
-| Skill | What it does |
-|---|---|
-| [`rjv-monochart`](./skills/rjv-monochart/SKILL.md) | Draw a system as a terminal-native text diagram (topology or flow) using box-drawing rails, `▼` arrows and leaf state markers via `PLAN -> DRAW -> VERIFY`. |
-| [`rjv-decision-flowchart`](./skills/rjv-decision-flowchart/SKILL.md) | Draw a one-page PDF decision flowchart: a field's values, then a sub-field's values in labelled groups, each ending in one outcome; built from a JSON spec by `scripts/build.py`. |
-| [`rjv-excalidash-drawing`](./skills/rjv-excalidash-drawing/SKILL.md) | Draw free-form diagrams on the local ExcaliDash board through its MCP: grid plan, one zone per pass, sticky notes and callouts, geometry check; imports `.excalidraw` files. |
-| [`rjv-excalidash-wireframes`](./skills/rjv-excalidash-wireframes/SKILL.md) | Hand-drawn UI wireframes and journey boards on ExcaliDash: kit, web and mobile shells, every step a screen, sections and rows, numbering, draw only from the user's notes. |
+| Skill | Stage | What it does |
+|---|---|---|
+| [`rjv-monochart`](./skills/rjv-monochart/SKILL.md) | Graduated | Draw a system as a terminal-native text diagram (topology or flow) using box-drawing rails, `▼` arrows and leaf state markers via `PLAN -> DRAW -> VERIFY`. |
+| [`rjv-decision-flowchart`](./skills/rjv-decision-flowchart/SKILL.md) | Sandbox | Draw a one-page PDF decision flowchart: a field's values, then a sub-field's values in labelled groups, each ending in one outcome; built from a JSON spec by `scripts/build.py`. |
+| [`rjv-excalidash-drawing`](./skills/rjv-excalidash-drawing/SKILL.md) | Incubating | Draw free-form diagrams on the local ExcaliDash board through its MCP: grid plan, one zone per pass, sticky notes and callouts, geometry check; imports `.excalidraw` files. |
+| [`rjv-excalidash-wireframes`](./skills/rjv-excalidash-wireframes/SKILL.md) | Sandbox | Hand-drawn UI wireframes and journey boards on ExcaliDash: kit, web and mobile shells, every step a screen, sections and rows, numbering, draw only from the user's notes. |
 
 ## How these skills are written
 
