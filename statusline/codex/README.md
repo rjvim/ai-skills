@@ -1,10 +1,14 @@
 # Codex status line
 
-Codex draws its own status line from a list of built-in items. No
-script is needed.
+Codex draws its own status line from a list of built-in items. It
+cannot run a custom script, so this folder has no script.
 
-Shows: the current folder, the branch, the model with its reasoning
-level, tokens used, and the context window size, in colour.
+Shows, in colour and in this order: the current folder, the branch,
+how much of the context is used, the 5-hour limit, the weekly limit,
+and the model with its reasoning level. The same facts as the Claude
+Code line.
+
+A limit your plan does not have stays blank.
 
 ## Install
 
@@ -13,14 +17,16 @@ two keys and keep every other key in that table:
 
 ```toml
 [tui]
-status_line = ["current-dir", "git-branch", "model-with-reasoning", "used-tokens", "context-window-size"]
+status_line = ["current-dir", "git-branch", "context-used", "five-hour-limit", "weekly-limit", "model-with-reasoning"]
 status_line_use_colors = true
 ```
 
 If the file has no `[tui]` table, add one. If it has one already, add
 the keys inside it; a second `[tui]` header makes the file invalid.
 
-Tested with codex-cli 0.165.0.
+Item names were read from codex-cli 0.165.0. Other items it offers:
+`context-remaining`, `used-tokens`, `context-window-size`,
+`fast-mode`, `thread-title`, `codex-version`.
 
 ## Check
 
