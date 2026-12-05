@@ -1,12 +1,15 @@
 # Antigravity (agy) status line
 
 agy runs a custom shell command for its status line and passes it the
-same JSON fields as Claude Code (`workspace.current_dir`,
-`model.display_name`, `thinking`, `context_window.used_percentage`).
-So it uses the Claude Code script as it is.
+same core JSON fields as Claude Code (`workspace.current_dir`,
+`model.display_name`, `context_window.used_percentage`), plus
+`terminal_width` and `quota` (`gemini-5h` / `gemini-weekly` for Gemini
+models, `3p-5h` / `3p-weekly` for Claude and GPT models, each with
+`remaining_fraction`). The shared script reads both formats, converting
+`remaining_fraction` to percentage used.
 
 ```
-acme/web · main · clean                        ███░░░░░░░ 34%  Gemini 3 Pro
+acme/web · main · clean              ctx ███░░░░░░░ 34%  5h 8%  week 20%  Gemini 3 Pro
 ```
 
 What each part means: see [../claude-code/README.md](../claude-code/README.md).
@@ -47,13 +50,10 @@ Needs `bash`, `jq` and `git`.
 ## Check
 
 ```sh
-echo '{"workspace":{"current_dir":"'"$PWD"'"},"model":{"display_name":"Gemini"},"context_window":{"used_percentage":34}}' \
-  | COLUMNS=90 bash ~/.gemini/antigravity-cli/statusline.sh; echo
+echo '{"workspace":{"current_dir":"'"$PWD"'"},"model":{"display_name":"Gemini"},"context_window":{"used_percentage":34},"quota":{"gemini-5h":{"remaining_fraction":0.92},"gemini-weekly":{"remaining_fraction":0.80}}}' \
+  | COLUMNS=100 bash ~/.gemini/antigravity-cli/statusline.sh; echo
 ```
 
 Then start a new agy session; the line shows at the bottom. agy turns
 the status line off after several failures in a row, so if it vanishes,
 run the check above to see the error.
-
-Field names were read from agy 1.5.25; the line has not yet been seen
-inside a live agy session.
