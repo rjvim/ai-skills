@@ -1,12 +1,29 @@
 # ai-skills
 
-Agent skills following the open [Agent Skills](https://agentskills.io)
-standard (`SKILL.md`) — usable with Claude Code, OpenAI Codex, Cursor,
-and any agent that reads the format.
+> All the skills here are a side-effect of domain-expertise. AI doesn’t
+> replace such expertise, it amplifies what you can get out of it and
+> makes you way better relative to others.
+>
+> — Emil Kowalski, [Skills For Designers and Engineers](https://github.com/emilkowalski/skills)
 
-## Install
+An agent asked the same thing twice gives two different answers. A
+skill makes it walk the same process every time, so the work comes out
+the way you would have done it. Teaching an agent how you operate is
+how you make AI predictable.
 
-With the [skills CLI](https://skills.sh) — pick your agents:
+This repo is the way one engineer works, written down as skills you
+can install and read. They follow the open
+[Agent Skills](https://agentskills.io) standard (`SKILL.md`), so they
+work in Claude Code, OpenAI Codex, Cursor and any agent that reads the
+format. Everything here is MIT licensed: install it, copy it, change
+it.
+
+Read this page as a tutorial. Each step adds one set of skills, in the
+order you would use them.
+
+## Step 1. Install
+
+With the [skills CLI](https://skills.sh), pick your agents:
 
 ```sh
 # Claude Code + Codex, globally
@@ -26,26 +43,26 @@ Or as a Claude Code plugin:
 Or manually: copy `skills/<name>/` into `~/.claude/skills/` (Claude
 Code), `~/.codex/skills/` (Codex), or your agent's skills directory.
 
-## Skills
-
-Install one skill on its own with `--skill <name>`:
+To install one skill on its own, add `--skill <name>`:
 
 ```sh
 npx skills@latest add rjvim/ai-skills --skill rjv-writing-skills
 ```
 
-### How to write skills
+## Step 2. Learn to write skills
 
-Write the instructions agents read, then prove they work.
+Start here. Every other skill in this repo was written and tested with
+these two. Use them to turn your own habits into skills.
 
 | Skill | What it does |
 |---|---|
 | [`rjv-writing-skills`](./skills/rjv-writing-skills/SKILL.md) | Write, review (`REVIEW.md`) and prune instructions agents read (`SKILL.md`, `AGENTS.md`, `CLAUDE.md`) and prove them by running (`TESTING.md`). |
 | [`rjv-verify-skill`](./skills/rjv-verify-skill/SKILL.md) | Write or harden a repo's own `verify` skill: boot, drive, feature map, inspect, teardown. Done when a fresh session runs it cold three times in a row under five minutes each. |
 
-### Plan and build
+## Step 3. Plan and build
 
-Keep a branch's plan, specs and progress, and run high-stakes builds.
+Give each branch a plan the agent keeps up to date, write specs before
+code, and add an independent reviewer when the build is high stakes.
 
 | Skill | What it does |
 |---|---|
@@ -55,9 +72,10 @@ Keep a branch's plan, specs and progress, and run high-stakes builds.
 | [`rjv-gated-build`](./skills/rjv-gated-build/SKILL.md) | Adversarial multi-agent construction for high-stakes builds: independent reviewer grilling every slice to an explicit `APPROVED`, role casting (`CASTING.md`), spec-grilled-before-code, anchor doc (`ANCHOR-DOC.md`), and drop-safe runtime (`RUNTIME.md`). |
 | [`rjv-progress-ticks`](./skills/rjv-progress-ticks/SKILL.md) | Progress bars drawn from a job's markdown task table (stage read from each row's State words), shown on a schedule, every 10 minutes by default; the table is updated from each report before the bars are drawn. |
 
-### Test and review
+## Step 4. Test and review
 
-Prove a change works and catch regressions before it merges.
+Decide how a change proves it works before you write it, then catch
+regressions before it merges.
 
 | Skill | What it does |
 |---|---|
@@ -67,9 +85,10 @@ Prove a change works and catch regressions before it merges.
 | [`rjv-diff-checklist`](./skills/rjv-diff-checklist/SKILL.md) | A `REVIEW.md` checklist whose items fire on diff triggers (read from the base branch, findings tagged Important, Nit or Pre-existing), plus the stack-agnostic protected-files guard (`scripts/check-edits.sh`, `.protected-paths`, CI guard), pruning every three months, and reviewer recall evals. |
 | [`rjv-laravel-hooks`](./skills/rjv-laravel-hooks/SKILL.md) | Install the Laravel pre-push hook (`scripts/pre-push`, macOS bash 3.2) under 60 seconds: database-reset guard, Pint, PHPStan, ratchets and touched Pest files (invoking `check-edits.sh` from `rjv-diff-checklist`). |
 
-### Run other agents
+## Step 5. Run other agents
 
-Hand work to subagents, other sessions and local models.
+Keep the expensive model for judgment. Hand searching, reading and
+waiting to subagents, other sessions and local models.
 
 | Skill | What it does |
 |---|---|
@@ -82,9 +101,10 @@ Hand work to subagents, other sessions and local models.
 | [`rjv-agent-relay`](./skills/rjv-agent-relay/SKILL.md) | Lead a long job across agent sessions: split into parts, track them in `PLAN.md`, write each part's seven-line brief (one worktree and branch per worker), check every result yourself, and merge from the lead over `rjv-session-link`. |
 | [`rjv-session-link`](./skills/rjv-session-link/SKILL.md) | Shared append-only thread file (`watch-thread.sh` every 20 s) and session start rules: foreground by default, background only when asked (`dispatch.sh` for Claude workers, `agy -p` for Neon, and OpenAI Codex CLI runner rules with 15-minute cap, cancel-first and orphan cleanup). |
 
-### Pull requests and screenshots
+## Step 6. Show the work
 
-Describe a PR for its tester and show evidence from the browser.
+Write each PR for the person who tests it, with screenshots taken from
+the real app.
 
 | Skill | What it does |
 |---|---|
@@ -95,18 +115,18 @@ Describe a PR for its tester and show evidence from the browser.
 | [`rjv-page-crawl`](./skills/rjv-page-crawl/SKILL.md) | Crawl a signed-in web app's read-only pages (reports, tables, detail pages, tabs) into a named high-DPI screenshot catalogue using `rjv-hidpi-fullpage`, under absolute read-only rules. |
 | [`rjv-agent-browser-notes`](./skills/rjv-agent-browser-notes/SKILL.md) | Field notes layered on the vendor `agent-browser` skill: dead-session liveness probe, pointer sequence for Radix/shadcn triggers, native setter for react-hook-form, and read-state caveats. |
 
-### UI and code style
+## Step 7. Hold a style
 
-Rules for screen sizes and TypeScript code.
+Fix the screen sizes a UI must fit and the shape TypeScript code takes.
 
 | Skill | What it does |
 |---|---|
 | [`rjv-viewport-targets`](./skills/rjv-viewport-targets/SKILL.md) | Screen sizes a web UI must fit (including short laptop windows like 1351 × 625), two opt-in height variants (`fit-screen` and `fit-screen-tight`), non-shrinking reading type, `svh` height budget, and fully-visible checks. |
 | [`rjv-ts-code-style`](./skills/rjv-ts-code-style/SKILL.md) | Strict TypeScript and TSX conventions in a pnpm monorepo: package-name / `./` / `@/` / `#src/` imports (never `../`), kebab-case files, `exports`, shared tsconfig package, no `enum` or `any`. |
 
-### Diagrams
+## Step 8. Draw it
 
-Draw flows, systems and wireframes.
+When a system, flow or screen is easier to see than to read, draw it.
 
 | Skill | What it does |
 |---|---|
@@ -115,10 +135,11 @@ Draw flows, systems and wireframes.
 | [`rjv-excalidash-drawing`](./skills/rjv-excalidash-drawing/SKILL.md) | Draw free-form diagrams on the local ExcaliDash board through its MCP: grid plan, one zone per pass, sticky notes and callouts, geometry check; imports `.excalidraw` files. |
 | [`rjv-excalidash-wireframes`](./skills/rjv-excalidash-wireframes/SKILL.md) | Hand-drawn UI wireframes and journey boards on ExcaliDash: kit, web and mobile shells, every step a screen, sections and rows, numbering, draw only from the user's notes. |
 
-## Philosophy
+## How these skills are written
 
-Skills here are evidence-backed: each one records what was actually
-verified (and what failed) rather than aspirational instructions.
+Each skill records what was actually run and what failed. A rule that
+came from a real failure keeps its date and number. Nothing here is a
+wish about how an agent should behave.
 
 ## Notes
 
