@@ -1,6 +1,6 @@
 ---
 name: rjv-subagents-claude
-description: "Mechanism: launch and route subagents in Claude Code (Haiku, Sonnet, Opus, plus opencode and local Ollama). Claude Code only; in Codex use rjv-subagents-codex. Load rjv-delegate first for delegation policy."
+description: "Mechanism: launch and route subagents in Claude Code (Haiku, Sonnet, Opus). Claude Code only; in Codex use rjv-subagents-codex. Load rjv-delegate first for delegation policy."
 ---
 
 # Claude Code subagents
@@ -16,22 +16,18 @@ Big model on this host: **Opus** or **Fable**.
 | Job needs… | Ladder (cheap → dear) |
 |---|---|
 | **Repo tools** (recon, file reads, edits, commands) | Haiku → Sonnet → Opus |
-| **Self-contained text** (context fits in prompt) | opencode → Haiku → Sonnet |
+| **Self-contained text** (context fits in prompt) | Haiku → Sonnet |
 
 | Rung | Mechanical | Standard | Hard |
 |---|---|---|---|
 | Claude subagent | Haiku | Sonnet | Opus |
-| opencode (`rjv-opencode-agents`) | DeepSeek v4.1 Flash, one retry | not used | not used |
 
 ## Time boxes
 
 | Worker | Boxes to pick from |
 |---|---|
 | Claude subagent (Haiku, Sonnet, Opus) | 5 · 10 · 15 min |
-| opencode | 2 · 5 min |
 
-opencode gets only mechanical work and is fast, so a slow run means
-looping.
 
 ## Host mechanics
 
@@ -39,14 +35,7 @@ looping.
   not inherit the parent's model.
 - **Sensitive work stays on Claude** (Sonnet or higher). Never send
   secrets, credentials, customer data, approval/access-control logic,
-  migrations, harness edits or production-risk work to opencode.
-- **opencode** runs only through `rjv-opencode-agents`, which puts text
-  work in an empty directory and watches every run. `repo` mode (under
-  `--auto`) only when the user asks in this session; never start one on
-  your own. opencode's shell still reaches the account, so never put
-  secrets or customer data in its brief.
-- **Local Ollama** in Claude Code runs through `rjv-opencode-agents`
-  (see `rjv-codex-ollama-subagents` for local model rules).
+  migrations, harness edits or production-risk work below Sonnet.
 - **Codex reviews.** The user relays them by hand (`rjv-code-review`).
   Start Codex yourself only when the user asks or the plan's Cast names
   it (`rjv-session-link`); default model is `gpt-6.1-sol` at low effort

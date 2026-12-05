@@ -104,7 +104,7 @@ regressions before it merges.
 ## Step 5. Run other agents
 
 Keep the expensive model for judgment. Hand searching, reading and
-waiting to subagents, other sessions and local models.
+waiting to subagents and other sessions.
 
 | Skill | Stage | What it does |
 |---|---|---|
@@ -153,8 +153,6 @@ step's skill names the mechanism it needs, and the agent loads it.
 | [`rjv-session-link`](./skills/rjv-session-link/SKILL.md) | Incubating | Shared append-only thread file (`watch-thread.sh` every 20 s) and session start rules: foreground by default, background only when asked (`dispatch.sh` for Claude workers, `agy -p` for Neon, and OpenAI Codex CLI runner rules with 15-minute cap, cancel-first and orphan cleanup). |
 | [`rjv-subagents-claude`](./skills/rjv-subagents-claude/SKILL.md) | Graduated | Claude Code host mechanism: ladders, rung table (Haiku, Sonnet, Opus, plus opencode and local Ollama), time boxes and Claude-specific spawn rules. Loads `rjv-delegate` first. |
 | [`rjv-subagents-codex`](./skills/rjv-subagents-codex/SKILL.md) | Incubating | Codex host mechanism: ladders, rung table (Luna, Terra, Astra, opencode and local Ollama), time boxes and Codex-specific spawn rules (`fork_turns`). Loads `rjv-delegate` first. |
-| [`rjv-opencode-agents`](./skills/rjv-opencode-agents/SKILL.md) | Incubating | Launch and watch opencode runs (`scripts/opencode-watch.sh`, DeepSeek v4.1 Flash with one retry, liveness heartbeat, stall/cap kill, git-tree fingerprint, empty-dir text mode, optional local Ollama). |
-| [`rjv-codex-ollama-subagents`](./skills/rjv-codex-ollama-subagents/SKILL.md) | Graduated | Run local Ollama models as separate Codex or opencode processes with repo tools (`gemma-explorer`, `gemma-worker`, `local-codex-agent.sh`, `opencode-local.sh`) or as a one-shot text function (`ollama-chat.sh`), plus `SETUP.md`. |
 | [`rjv-advisor-fable`](./skills/rjv-advisor-fable/SKILL.md) | Incubating | Claude Code only: turn on and consult the Fable advisor server tool per session (`claude --advisor fable`) at four checkpoints, keeping legwork subagents from spending advisor tokens. |
 | [`rjv-agent-browser-notes`](./skills/rjv-agent-browser-notes/SKILL.md) | Graduated | Field notes layered on the vendor `agent-browser` skill: dead-session liveness probe, pointer sequence for Radix/shadcn triggers, native setter for react-hook-form, and read-state caveats. |
 | [`rjv-hidpi-fullpage`](./skills/rjv-hidpi-fullpage/SKILL.md) | Incubating | Full-page, full-width, real 2x screenshots with `agent-browser` and `capture.sh`: viewport-emulation density, lazy-load scroll, unclipping fixed inner panels, and visual verification. |
@@ -175,27 +173,14 @@ wish about how an agent should behave.
   money actually goes on long sessions, and the global config setup to keep
   it down (re-applyable on a fresh machine).
 
-## Local Ollama quick start
+## Retired
 
-If this machine has Codex and Ollama, set up the local Codex home once:
+Skills we stopped using live in [`retired/`](./retired/). They no longer
+install, and no other skill points to them.
 
-```sh
-skills/rjv-codex-ollama-subagents/scripts/install-codex-ollama-profile.sh
-```
-
-Run Ollama in a controlled terminal session when you want local agents:
-
-```sh
-OLLAMA_NUM_PARALLEL=2 OLLAMA_MAX_QUEUE=8 OLLAMA_CONTEXT_LENGTH=32768 OLLAMA_KEEP_ALIVE=30m ollama serve
-```
-
-Then run a local explorer or worker from the target repository, with a time
-budget of 10, 20 or 30 minutes:
-
-```sh
-LOCAL_AGENT_MINUTES=10 skills/rjv-codex-ollama-subagents/scripts/local-codex-agent.sh \
-  gemma-explorer "Read package.json and report its name."
-```
+- `rjv-opencode-agents`: watched opencode runs as a cheap delegation lane.
+- `rjv-codex-ollama-subagents`: local Ollama models as Codex or opencode
+  workers.
 
 ## License
 

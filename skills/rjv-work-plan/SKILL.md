@@ -135,7 +135,7 @@ creation. Every resume plays its role without renegotiating:
 ```
 ## Cast
 Orchestrator: claude-code @ fable        ← holds this plan, integrates
-Author:       claude (main session)      ← or: codex · qwen3.6:35b via rjv-codex-ollama-subagents
+Author:       claude (main session)      ← or: codex
 Reviewer:     codex via codex:rescue     ← explicit APPROVED gates each step (gated builds)
 Subagents:    haiku = sweeps/forwarders · sonnet = routine code   ← picked per task via rjv-delegate
 Human gates:  spec sign-off · USER-flagged decisions · live/prod switches

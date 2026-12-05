@@ -44,7 +44,7 @@ can read. Antigravity (Gemini) meters:
 | Start | When | How |
 |---|---|---|
 | **foreground**: the default | always, unless the user asks for background | the user opens the session and hands it the thread path once |
-| **background** | only when the user asks for it in this session | Claude worker: `scripts/dispatch.sh` (below). Neon: `agy -p "<read the thread at PATH and follow it>"` as a background command. Codex or opencode: their own skills (`codex:rescue`, `rjv-opencode-agents`) |
+| **background** | only when the user asks for it in this session | Claude worker: `scripts/dispatch.sh` (below). Neon: `agy -p "<read the thread at PATH and follow it>"` as a background command. Codex: `codex:rescue` |
 
 **Never start another session yourself unless the user asks for a
 background start in this session.**

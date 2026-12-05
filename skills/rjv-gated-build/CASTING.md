@@ -11,29 +11,21 @@ run, so the human picks the driver. Choose by run length and stakes:
 |---|---|---|
 | **Opus** (flagship) | short / interactive, or design-heavy where the driver's own judgment carries the loop | may self-review MECHANICAL steps only; high-stakes still gets an independent cross-vendor reviewer |
 | **Sonnet** (mid) | long autonomous / overnight: the all-night loop at ~1/5 Opus per-turn cost | never self-reviews non-trivial work → cast an **Opus** reviewer; live-money adds a **Codex** cross-grill |
-| **Codex** (external CLI) | repo-heavy mechanical drives; or when you want the **zero-cost cheap-lane only Codex has** (local-Ollama agents *with* repo tools) | casts its reviewer cross-vendor via a forwarder/bridge (execution bindings below); high-stakes → Claude/Opus reviewer |
+| **Codex** (external CLI) | repo-heavy mechanical drives | casts its reviewer cross-vendor via a forwarder/bridge (execution bindings below); high-stakes → Claude/Opus reviewer |
 
 **Reviewer floor: stakes first, orchestrator tier second.** The reviewer is at
 least as strong as the orchestrator. Above mechanical work, independence is
 mandatory: a separate agent, cross-vendor where available. Self-review ≠
 independent review, even at flagship.
 
-**The local lane is free.** Local Ollama explorers (read-only recon) and workers
-(scoped mechanical edits) are the Author lane at $0, runnable from any host through
-`rjv-codex-ollama-subagents`. High-stakes authoring never goes there
-(`rjv-delegate` §3).
-
 | Author | Reviewer | When |
 |---|---|---|
 | Frontier agent (full repo context) | Cross-vendor frontier agent | Design-heavy, high-stakes builds: the core pattern |
 | External CLI agent (e.g. Codex) | Orchestrator itself | Mechanical bulk typing; orchestrator has the context + judgment |
-| Local model (Ollama-class) | Orchestrator | Zero-cost function-level drafting from a tight spec |
 | Cheap-tier subagent | Flagship-tier | Intra-family economy: cheap hands, expensive judge |
 
 **Execution bindings.** Each cast needs a transport; use what exists:
 
-- Local Author → a runner from `rjv-codex-ollama-subagents`, never an
-  `Agent`/subagent `model:` (that field takes only cloud aliases).
 - External CLI Author/Reviewer (Codex-class) → its plugin or a thin Bash forwarder
   subagent (e.g. Codex rescue in Claude Code): one call in, stdout back.
 - Intra-family cheap Author → subagent spawn, model set explicitly.
