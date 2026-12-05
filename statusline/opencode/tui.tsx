@@ -151,7 +151,9 @@ export default Plugin.define({
 
       if (sessionID) {
         const messages = context.data.session.message.list(sessionID)
-        const last = [...messages].reverse().find((message) => message.type === "assistant")
+        const last = messages
+          .filter((message) => message.type === "assistant" && message.tokens)
+          .sort((left, right) => right.time.created - left.time.created)[0]
         if (last?.type === "assistant") {
           const info = context.data.location.model
             .list(location)
