@@ -51,8 +51,11 @@ npx skills@latest add rjvim/ai-skills --skill rjv-writing-skills
 
 ## Step 2. Learn to write skills
 
-Start here. Every other skill in this repo was written and tested with
-these two. Use them to turn your own habits into skills.
+The first step is a habit of mind: whenever you catch yourself telling
+an agent the same thing twice, write it down as a skill.
+`rjv-writing-skills` is where to start. It shows how to write a skill
+an agent actually follows, and how to test that it does. Every other
+skill in this repo was written and tested with it.
 
 | Skill | What it does |
 |---|---|
