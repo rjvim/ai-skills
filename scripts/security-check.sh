@@ -39,6 +39,7 @@ fi | awk -F '\t' '
     kind = ($1 ~ /\.(sh|bash|zsh)$/) ? "sh" : ($1 ~ /\.md$/) ? "md" : "other"
     for (i = 1; i <= n; i++) {
       if (k[i] != "any" && k[i] != kind) continue
+      if (i == 4 && text ~ /^[ \t]*\.[ \t]+as[ \t]/) continue  # jq "| . as $x", not a shell source
       if (text ~ x[i]) { printf "%-20s %s:%s  %s\n", r[i], $1, $2, substr(text, 1, 110); bad = 1 }
     }
   }
