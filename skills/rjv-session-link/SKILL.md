@@ -19,7 +19,7 @@ Workers are listed in `~/.agents/sessions.json`. That file is local and never
 committed; copy `sessions.example.json` from this skill to start it. Read it
 to find a worker's tool, config folder and launch command.
 
-What may go to Codex, opencode or Neon: `rjv-delegate` §3 and the host
+What may go to Codex or Neon: `rjv-delegate` §3 and the host
 mechanism skill (`rjv-subagents-claude` or `rjv-subagents-codex`).
 
 ## Reading a worker's usage
@@ -146,6 +146,10 @@ never sit in a wait.
   `THREAD-archive-NNN.md`, restart THREAD.md with the rules, a 5-line
   state block and the open entries. Replace a running watcher's script
   with `cp` to a temp name then `mv`, never in place.
+- **After a rotation, ask for re-posts.** The other side may have
+  appended while the file was rewritten, and that entry is gone. The
+  rotation entry ends: "Re-post anything you sent in the last minute."
+  Done when the other side has answered it.
 
 **Closing.** Post a closing entry, stop your watcher, and leave the files
 to the using skill's cleanup rule.
