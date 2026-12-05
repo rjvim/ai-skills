@@ -57,7 +57,9 @@ limits. `scripts/dispatch.sh` wraps it; `D=<topic folder>/dispatch`.
 1. `dispatch.sh start $D <name> <config-dir> <cwd> <brief> [model]`. `<cwd>`
    must be a folder that account already trusts. Done when it prints `started`.
 2. `dispatch.sh watch $D` under Monitor, 30-minute timeout, re-armed on
-   expiry. One watcher covers every worker in `$D`.
+   expiry. One watcher covers every worker in `$D`. A second `watch` on
+   `$D` replaces the first, and `start` refuses a name that is still
+   running, so a re-arm never doubles a worker.
 3. On each event: `QUESTION` ask the user in one line, then
    `dispatch.sh say $D <name> "The user says: …"`; `DONE` review the work,
    then `dispatch.sh end $D <name>`; `BLOCKED` give the user the attach
