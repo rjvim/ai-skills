@@ -4,7 +4,7 @@ One status line, the same facts in every agent CLI: where you are, which
 branch, whether it is clean, which model, and how full the context is.
 
 ```
-acme/web · main · clean                                   ctx 34%  Opus (Thinking)
+acme/web · main · clean                        ▰▰▰▱▱▱▱▱▱▱ 34%  Opus (Thinking)
 ```
 
 ## Set it up with one prompt

@@ -1,10 +1,10 @@
 #!/bin/bash
 # Claude Code status line.
 #
-#   acme/web · main · clean                                   ctx 34%  Opus (Thinking)
+#   acme/web · main · clean                        ▰▰▰▱▱▱▱▱▱▱ 34%  Opus (Thinking)
 #
 #   left: folder and parent / worktree / branch / clean or dirty
-#   right: context used, model, dimmed
+#   right: context bar coloured by how full it is, then the model
 #
 # Left is flush left, right is flush right against $COLUMNS (Claude Code sets
 # COLUMNS and LINES before running this script; tput cannot see the terminal
@@ -42,11 +42,14 @@ EOF
 
 # --- colours ----------------------------------------------------------------
 if [ -n "$NO_COLOR" ] || [ "$TERM" = "dumb" ]; then
-  CYAN= GREEN= YELLOW= DIM= GRAY= RESET=
+  CYAN= GREEN= YELLOW= ORANGE= RED= MAGENTA= DIM= GRAY= RESET=
 else
   CYAN=$'\033[36m'
   GREEN=$'\033[32m'
   YELLOW=$'\033[33m'
+  ORANGE=$'\033[38;5;208m'
+  RED=$'\033[31m'
+  MAGENTA=$'\033[35m'
   DIM=$'\033[2m'
   GRAY=$'\033[90m'
   RESET=$'\033[0m'
@@ -117,20 +120,40 @@ else
   left_plain="${left_plain} · —"
 fi
 
-# --- right: context, model --------------------------------------------------
-right_plain=""
-
+# --- right: context bar, model ---------------------------------------------
+# The context bar fills and changes colour as the window fills: green under
+# 50%, yellow to 65%, orange to 80%, red above. Models get worse as context
+# grows, so the colour is the warning to compact or start fresh.
 pct=$(printf '%.0f' "${used_pct:-0}" 2>/dev/null)
-[ -n "$pct" ] && right_plain="ctx ${pct}%"
+[ -z "$pct" ] && pct=0
+[ "$pct" -gt 100 ] && pct=100
 
+if   [ "$pct" -ge 80 ]; then BAR=$RED
+elif [ "$pct" -ge 65 ]; then BAR=$ORANGE
+elif [ "$pct" -ge 50 ]; then BAR=$YELLOW
+else BAR=$GREEN
+fi
+
+cells=10
+filled=$(( (pct * cells + 50) / 100 ))
+[ "$pct" -gt 0 ] && [ "$filled" -eq 0 ] && filled=1
+bar_on=""; bar_off=""
+i=0; while [ $i -lt $filled ]; do bar_on="${bar_on}▰"; i=$((i + 1)); done
+while [ $i -lt $cells ]; do bar_off="${bar_off}▱"; i=$((i + 1)); done
+
+ctx_plain="${bar_on}${bar_off} ${pct}%"
+ctx="${BAR}${bar_on}${GRAY}${bar_off}${RESET} ${BAR}${pct}%${RESET}"
+
+model_plain=""
 if [ -n "$model" ]; then
   params=""
   [ -n "$thinking" ] && params="Thinking"
   [ -n "$fast" ] && params="${params:+$params, }Fast"
-  right_plain="${right_plain:+$right_plain  }$model${params:+ ($params)}"
+  model_plain="$model${params:+ ($params)}"
 fi
 
-right="${GRAY}${right_plain}${RESET}"
+right_plain="$ctx_plain${model_plain:+  $model_plain}"
+right="$ctx${model_plain:+  ${MAGENTA}${model_plain}${RESET}}"
 
 # --- layout -----------------------------------------------------------------
 width=${COLUMNS:-80}
