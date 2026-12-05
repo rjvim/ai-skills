@@ -10,13 +10,14 @@
 #   active  only rows in progress, by name; one line when none
 # Stage from the State cell: todo/blocked 0, doing/coding 30, partial 45, coded 60, tested 80,
 # done/merged 100. Words in the cell decide, so the table must use them.
-# --commits fetches <repo> and lists commits on refs matching <ref-glob> (e.g. 'origin/crm-*')
+# --commits (repeatable) fetches <repo> and lists commits on refs matching <ref-glob> (e.g. 'origin/crm-*')
 # made in the last <minutes>, so work between stages shows even when no bar moves.
 T=""; C=""
 while :; do
   case "${1:-}" in
     --thread) T=$2; shift 2 ;;
-    --commits) C=$2; shift 2 ;;
+    --commits) C="$C
+$2"; shift 2 ;;
     *) break ;;
   esac
 done
@@ -63,11 +64,12 @@ if thread:
   heads=[l.strip() for l in open(thread) if l.startswith('## ')]
   if heads: print('last thread entry:',heads[-1][3:])
 PY
-if [ -n "$C" ]; then
-  repo=${C%%|*}; rest=${C#*|}; glob=${rest%%|*}; mins=${rest##*|}
+printf '%b\n' "$C" | while IFS= read -r spec; do
+  [ -n "$spec" ] || continue
+  repo=${spec%%|*}; rest=${spec#*|}; glob=${rest%%|*}; mins=${rest##*|}
   git -C "$repo" fetch -q 2>/dev/null
   lines=$(git -C "$repo" log --since="$mins minutes ago" --format='%ct|%cr|%s' $(git -C "$repo" for-each-ref --format='%(refname:short)' "refs/remotes/${glob#refs/remotes/}") 2>/dev/null | sort -t'|' -k1,1rn | awk -F'|' '!seen[$3]++')
   n=$(printf '%s' "$lines" | grep -c . )
-  echo; echo "commits in the last $mins min: $n"
+  echo; echo "commits in the last $mins min, $(basename "$repo"): $n"
   printf '%s\n' "$lines" | grep . | head -8 | awk -F'|' '{printf "  %-16s %s\n", $2, substr($3,1,70)}'
-fi
+done
