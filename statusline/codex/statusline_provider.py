@@ -22,12 +22,12 @@ TOOL = {
     },
 }
 
-CYAN = "#00aaaa"
-GREEN = "#008000"
-YELLOW = "#808000"
+CYAN = "cyan"
+GREEN = "green"
+YELLOW = "yellow"
 ORANGE = "#ff8700"
-RED = "#800000"
-MAGENTA = "#800080"
+RED = "red"
+MAGENTA = "magenta"
 GRAY = "#808080"
 TRACK = "#444444"
 
@@ -49,7 +49,10 @@ def color_for(percent: float) -> str:
 
 
 def text(value: str, color: str = GRAY) -> dict[str, Any]:
-    return {"type": "text", "props": {"color": color}, "children": [value]}
+    props: dict[str, Any] = {"color": color}
+    if value != value.strip():
+        props["preserveWhitespace"] = True
+    return {"type": "text", "props": props, "children": [value]}
 
 
 def meter(percent: float) -> dict[str, Any]:
@@ -74,7 +77,7 @@ def metric(label: str, percent: float, *, bar: bool = False) -> dict[str, Any]:
         children.extend([meter(percent), text(f"{rounded}%", value_color)])
     else:
         children.append(text(f"{rounded}%", value_color))
-    return {"type": "row", "props": {"gap": 1 if bar else 0}, "children": children}
+    return {"type": "row", "props": {"gap": 1}, "children": children}
 
 
 def folder_label(cwd: str) -> str:
@@ -164,7 +167,8 @@ def limit_metrics(account: dict[str, Any]) -> list[tuple[str, float]]:
                 candidates.setdefault(label, set()).add(used)
     # If account data has multiple different buckets for a window, avoid
     # presenting an arbitrary one as the active model's allowance.
-    return [(label, next(iter(values))) for label, values in candidates.items() if len(values) == 1]
+    unique = [(label, next(iter(values))) for label, values in candidates.items() if len(values) == 1]
+    return unique
 
 
 def reasoning_suffix(model: dict[str, Any]) -> str:
@@ -209,7 +213,7 @@ def render(state: dict[str, Any]) -> dict[str, Any] | None:
     right = {"type": "row", "props": {"gap": 2}, "children": right_children}
     return {
         "type": "row",
-        "props": {"gap": 0, "justify": "between", "wrap": "nowrap"},
+        "props": {"gap": 2, "justify": "between", "wrap": "nowrap"},
         "children": [left, right],
     }
 
