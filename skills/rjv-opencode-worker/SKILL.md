@@ -50,6 +50,27 @@ while the session works and `{"data":{}}` when idle. Check it before
 concluding a worker is stuck. Other operations are in
 `opencode api GET /openapi.json`.
 
+## Context and compaction
+
+Opencode compacts a session on its own by default (config `compaction.auto`;
+tuned by `compaction.buffer` and `compaction.keep.tokens`, see
+`Config.InfoEncoded.properties.compaction` in `opencode api GET /openapi.json`).
+Confirm `compaction.auto` is not `false` in the user's opencode config.
+
+The lead can force it: `opencode api session.compact --param sessionID=<id> -d '{}'`.
+The body is required; its optional keys are `id` (a `msg_...` idempotency id)
+and `delivery`. By default it steers: it runs before the worker's next model
+call. The call is from the spec; not run against a live session.
+
+Compact before handing a long new brief, or when the worker repeats itself
+or forgets the brief. The worker's context is not the durable state; the
+brief file and the thread are. So:
+
+- Put the brief in a file, never only in chat. Workers post progress entries
+  so a compacted or restarted worker resumes from the thread.
+- After a compaction the nudge says: "re-read the brief file and the last 3
+  thread entries, then continue."
+
 ## Rules
 
 - Nudge only an already-open session the user started. Never start an
