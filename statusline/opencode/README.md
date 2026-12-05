@@ -1,56 +1,101 @@
 # opencode status line
 
 opencode has no status line setting and cannot run a script for one.
-What it does have is TUI plugins: a plugin module can draw into named
-slots on the screen. So the opencode line is a small TUI plugin.
+What it does have is TUI plugins: a plugin can claim a row of the screen.
+The line is one file, `tui.tsx`, that opencode loads from its config
+plugins folder.
 
-This guide is a build brief: the opencode agent doing the setup writes
-the plugin, installs it, and adds it to this folder.
-
-## What the line shows
-
-The same facts as the Claude Code line, in this order:
+It matches [`../SPEC.md`](../SPEC.md):
 
 ```
-acme/web · main · clean     ctx ███░░░░░░░ 34%  5h 12%  week 4%  Claude Opus 5.5
+RJVIM/ai-skills · main · clean                ctx ██░░░░░░░░ 4%  DeepSeek V4.1 Flash 1017 (Thinking)
 ```
 
-- Folder and its parent, branch, `clean` (green) or `dirty` (yellow).
-- Context used as a 10-cell bar plus a percentage, coloured green under
-  50%, yellow to 65%, orange to 80%, red above.
-- `5h` and `week`: plan usage as a percentage used, same colours. Show
-  each only when opencode has the number for the current provider.
-  Leave it out otherwise; never guess or call a usage API with the
-  user's login token.
-- The model name, in magenta.
+| Spec | Here |
+| --- | --- |
+| L1 folder | current folder and parent, `~/name` directly in home, `~/` for home, `@<worktree>` inside a linked worktree; cyan |
+| L2 branch | `git rev-parse --abbrev-ref HEAD`, short hash when detached; cyan; omitted outside a git repo |
+| L3 state | `git status --porcelain`, `clean` green or `dirty` yellow; omitted outside a git repo |
+| R1 context | 10 cells as coloured spaces, then the rounded percent; green under 50, yellow to 65, orange to 80, red above; empty cells `#444444` |
+| R2 5h, R3 week | not available; see Gaps |
+| R4 model | display name in magenta, ` (Thinking)` when the selected variant reasons |
+| layout | left flush left, right flush right, spaces between; narrow terminals keep the right part and cut the start of L1 with `…` |
 
-## Build it
+## Install
 
-1. Read the TUI plugin types of the opencode you are running in:
-   `@opencode-ai/plugin/tui` (`dist/tui.d.ts`). Check the slot names
-   there; on plugin 1.14 they include `session_prompt_right`,
-   `sidebar_footer` and `home_footer`. Draw into `session_prompt_right`;
-   if it is too narrow for the whole line, put folder, branch and state
-   in `sidebar_footer` instead.
-2. Read context and model from the plugin API (session messages carry
-   token counts; the model's context limit comes from the provider
-   list). Read branch and clean/dirty with `git` in the session's
-   folder, at most once every few seconds.
-3. Write the plugin as one file, `statusline/opencode/statusline.tsx`
-   (or `.ts`), in the ai-skills repo. Copy it to
-   `~/.config/opencode/plugins/statusline.tsx`.
-4. Back up `~/.config/opencode/tui.json`, then add the plugin to its
-   `plugin` array and keep every other key.
-5. Start a new opencode session and check the line shows. Fix it until
-   it does.
-6. Update this README: replace "Build it" with install steps for the
-   finished plugin, and list which numbers showed for which provider.
-   Commit to main with a plain message and push.
+1. Put the plugin in its own folder:
 
-Done when the line shows in a live opencode session, the plugin is in
-this folder, and this README says how to install it.
+   ```sh
+   mkdir -p ~/.config/opencode/plugins/statusline
+   curl -fsSL https://raw.githubusercontent.com/rjvim/ai-skills/main/statusline/opencode/tui.tsx \
+     -o ~/.config/opencode/plugins/statusline/tui.tsx
+   ```
+
+2. Back up `~/.config/opencode/cli.json` to `cli.json.bak.<YYYYMMDD>`.
+
+3. Add the folder to `plugins` in `~/.config/opencode/cli.json` and keep
+   every other key:
+
+   ```json
+   {
+     "$schema": "https://opencode.ai/v2/cli.json",
+     "plugins": [
+       "/Users/you/.config/opencode/plugins/statusline"
+     ]
+   }
+   ```
+
+4. Open a new session. The line is the bottom row of the screen, below
+   the prompt and the health bar.
+
+There is no build step and no `npm install`: opencode resolves
+`@opencode/plugin/tui`, `@opentui/core` and `solid-js` at runtime and
+loads the `.tsx` directly.
+
+## Check
+
+```sh
+opencode plugin list
+```
+
+It prints `local  /Users/you/.config/opencode/plugins/statusline`. Open a
+session and the bottom row shows the line. On this machine the model name
+and its last character were checked at 140 and 70 columns.
+
+- Resize narrow: the right part stays whole and the start of the folder
+  becomes `…`.
+- Leave the git repo: only the folder is shown.
+
+## Gaps
+
+- **R2 `5h` and R3 `week` are left out.** The v2 TUI plugin context has no
+  plan-usage numbers. The only source is `client.experimental.usage.limits`,
+  which is a usage API; SPEC says the line must not call one. Both segments
+  are omitted rather than shown as zero or a guess.
+- **Placement is the bottom row.** v2 has no slot that is a separate row
+  directly below the prompt: `prompt.footer` is the row with the keybinds
+  and status, and a claim `after` it joins that row. The line claims the
+  `app` slot, the last row of the screen.
+- **`(Fast)` is never shown today.** Reasoning comes from the selected
+  model variant: a non-`default` variant that declares `reasoningEffort`
+  (low, high, max on OpenCode Go) renders `(Thinking)`. `(Fast)` requires a
+  variant id containing `fast`; no current provider exposes one.
+- **R1 is missing on home.** It needs the last assistant message; with no
+  session open, the segment is omitted. Inside a session it shows after the
+  first assistant reply.
+- **Right margin is 0.** The line is drawn inside the TUI, which clips at
+  the terminal edge; the model's last character was checked there.
+- **Worktree name** is the worktree folder's name, detected with
+  `git rev-parse --git-common-dir` against `--git-dir`.
+
+## Cost
+
+Every 3 seconds: two `git` calls (one `rev-parse`, one `status
+--porcelain`), one local session-message sync, and one redraw. No external
+network calls and no extra process for the session data.
 
 ## Remove
 
-Take the plugin out of the `plugin` array in
-`~/.config/opencode/tui.json`.
+Take the folder out of the `plugins` array in
+`~/.config/opencode/cli.json` and delete
+`~/.config/opencode/plugins/statusline`.
