@@ -30,7 +30,7 @@ The script scores each row from words in its State cell:
 | `partial` | partial | 45% |
 | `coded` | coded | 60% |
 | `tested` | tested | 80% |
-| `done`, `merged` | done | 100% |
+| starts with `done` or `merged` | done | 100% |
 | `dropped` | dropped | left out of the total |
 
 Keep the branch head and what it waits on in the same cell, after the
