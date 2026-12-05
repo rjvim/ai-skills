@@ -26,6 +26,20 @@ Or as a Claude Code plugin:
 Or manually: copy `skills/<name>/` into `~/.claude/skills/` (Claude
 Code), `~/.codex/skills/` (Codex), or your agent's skills directory.
 
+## How to write skills
+
+Start here before you write or change a skill.
+
+| Skill | What it does |
+|---|---|
+| [`rjv-writing-skills`](./skills/rjv-writing-skills/SKILL.md) | Write, review and prune instructions agents read (`SKILL.md`, `AGENTS.md`, `CLAUDE.md`), and prove them by running them. |
+
+Install only this one:
+
+```sh
+npx skills@latest add rjvim/ai-skills --skill rjv-writing-skills
+```
+
 ## Skills
 
 Each skill is either a **Mechanism** (how a tool, runner, hook or
