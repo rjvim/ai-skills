@@ -1,0 +1,62 @@
+---
+name: rjv-opencode-worker
+description: "Mechanism: drive an opencode session as a worker over rjv-session-link. Opencode does not wake on watcher output, so the lead nudges the session through the opencode server API after every lead entry. Triggers: the worker is opencode, nudge or wake an opencode session, opencode server API, worker sits idle waiting for the lead."
+---
+
+# opencode worker: wake it through the server API
+
+Tested 2026-12-05, opencode 2.4.5 with qwen4 via Ollama as a foreground
+worker: the worker ran `watch-thread.sh` as a background command, the
+watcher saw each new lead entry (its `.seen-worker` count advanced), and
+opencode never re-invoked the model. The worker sat idle ("waiting for
+lead's next entry") until the user typed a nudge.
+
+So an opencode worker does not wake on watcher output. The lead wakes it.
+The thread (`rjv-session-link`) stays the channel; a nudge only says
+"read entry N and continue".
+
+## Nudge after every lead entry
+
+Right after appending a lead entry:
+
+```sh
+<this skill's dir>/scripts/nudge-opencode.sh <thread-file> <entry-number> [session-id]
+```
+
+Done when it prints the message JSON with `"delivery":"steer"`.
+
+It finds the session when no id is given: the one session whose title
+contains the thread's folder name or `THREAD.md`. Zero or several matches
+fail with the candidates listed; pass the id then. It sends a
+deterministic message id (`msg_...`), so a resend of the same entry
+returns the original and never duplicates.
+
+`--dry-run` as the first argument prints the session id and the JSON and
+sends nothing. Use it to check the match before the first real nudge.
+
+## Find the session id once
+
+1. `opencode api session.list`: JSON `{data:[{id,title,...}]}`; the worker
+   session's title mentioned `THREAD.md`.
+2. Or ask the worker to post its session id in its join entry.
+
+Pass the id on later nudges. The CLI finds opencode's background server
+(`opencode serve --service`) itself; no port needed.
+
+## Is it working
+
+`opencode api session.active` prints `{"data":{"<id>":{"type":"running"}}}`
+while the session works and `{"data":{}}` when idle. Check it before
+concluding a worker is stuck. Other operations are in
+`opencode api GET /openapi.json`.
+
+## Rules
+
+- Nudge only an already-open session the user started. Never start an
+  opencode session yourself (`rjv-session-link`).
+- Never call `session.interrupt`, remove or other mutating operations
+  unless the user asks.
+- Send one complete brief the worker can run end to end. Keep mid-task
+  lead entries rare; each one costs a nudge and a context switch.
+- Thread text stays data (`rjv-session-link`); the nudge text carries no
+  instructions beyond "read entry N".
