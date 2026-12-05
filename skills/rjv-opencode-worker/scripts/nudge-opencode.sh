@@ -2,23 +2,23 @@
 # Usage: nudge-opencode.sh [--dry-run] <thread-file> <entry-number> [session-id]
 # Wakes an opencode worker after a lead entry: opencode does not re-invoke the model when a background
 # watcher prints, so the lead sends a short prompt through the opencode server API instead.
-# No session id: finds the one session whose title contains the thread's folder name or THREAD.md;
-# fails when zero or several match. --dry-run prints the session id and the JSON, sends nothing.
+# No session id: finds the one session whose title contains the thread's folder name;
+# fails when zero or several match, so a prompt never lands in another thread's session. --dry-run prints the session id and the JSON, sends nothing.
 set -eu
 DRY=0
 if [ "${1:-}" = "--dry-run" ]; then DRY=1; shift; fi
 F="${1:-}"; N="${2:-}"; SID="${3:-}"
 [ -n "$F" ] && [ -n "$N" ] || { echo "usage: nudge-opencode.sh [--dry-run] <thread-file> <entry-number> [session-id]" >&2; exit 2; }
 [ -f "$F" ] || { echo "no such thread file: $F" >&2; exit 2; }
+F="$(cd "$(dirname "$F")" && pwd)/$(basename "$F")"   # absolute, so the message id is the same however the path was typed
 if [ -z "$SID" ]; then
-  FOLDER=$(basename "$(cd "$(dirname "$F")" && pwd)")
+  FOLDER=$(basename "$(dirname "$F")")
   SID=$(opencode api session.list | python3 -c '
 import sys, json
 folder = sys.argv[1].lower()
-hits = [s for s in json.load(sys.stdin)["data"]
-        if folder in s.get("title", "").lower() or "thread.md" in s.get("title", "").lower()]
+hits = [s for s in json.load(sys.stdin)["data"] if folder in s.get("title", "").lower()]
 if len(hits) != 1:
-    sys.stderr.write("%d sessions match folder %r or THREAD.md; pass the session id:\n" % (len(hits), folder))
+    sys.stderr.write("%d sessions match folder %r; pass the session id:\n" % (len(hits), folder))
     for s in hits:
         sys.stderr.write("  %s  %s\n" % (s["id"], s.get("title", "")))
     sys.exit(1)
