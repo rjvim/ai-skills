@@ -27,7 +27,8 @@ import sys,re
 thread,sections=sys.argv[1],sys.argv[2:]
 def stage(st):
   s=st.lower()
-  if s.startswith(('done','dropped')) or re.search(r'\bmerged\b',s) and not re.search(r'part \d+ merged',s): return 100,'done'
+  if s.startswith('dropped'): return None,'dropped'
+  if s.startswith('done') or re.search(r'\bmerged\b',s) and not re.search(r'part \d+ merged',s): return 100,'done'
   if re.search(r'(?<!un)\btested\b',s): return 80,'tested'
   if s.startswith('blocked'): return 0,'blocked'
   if s.startswith('todo'): return 0,'todo'
@@ -49,16 +50,19 @@ for sec in sections:
   if not rows: print(f"{title}: no rows match {rx}\n"); continue
   scored=[(i,t,*stage(s)) for i,t,s in rows]
   if mode=='active':
-    live=[r for r in scored if r[3] not in ('todo','blocked','done')]
+    live=[r for r in scored if r[3] not in ('todo','blocked','done','dropped')]
     done=sum(1 for r in scored if r[3]=='done')
     if live:
       print(f"{title}  in progress:")
       for i,t,p,l in live: print(f"  {i:<9}{label(t):<29}{l}")
     else: print(f"{title}  nothing in progress ({done} of {len(scored)} done)")
     print(); continue
-  ov=sum(r[2] for r in scored)//len(scored)
+  live_rows=[r for r in scored if r[2] is not None]
+  ov=sum(r[2] for r in live_rows)//len(live_rows) if live_rows else 0
   print(f"{title}  {'█'*(ov//5)}{'░'*(20-ov//5)} {ov}%\n")
-  for i,t,p,l in scored: print(f"  {label(t):<29}{'█'*(p//10)}{'░'*(10-p//10)} {p:>3}%  {l}")
+  for i,t,p,l in scored:
+    if p is None: print(f"  {label(t):<29}{'·'*10}   -   dropped"); continue
+    print(f"  {label(t):<29}{'█'*(p//10)}{'░'*(10-p//10)} {p:>3}%  {l}")
   print()
 if thread:
   heads=[l.strip() for l in open(thread) if l.startswith('## ')]
