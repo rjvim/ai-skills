@@ -48,6 +48,10 @@ every row's cell starts with or contains one of these words.
 - `active`: only rows in progress, by id and name; one line when none.
   Use it for a later stage that should show only once something starts.
 - `--thread`: adds the last entry header of a relay thread.
+- `--commits "<repo>|<ref-glob>|<minutes>"`: fetches the repo and lists
+  commits on matching branches (for example `origin/crm-*`) in the last
+  `<minutes>`, newest first. Use it on every tick of coding work, so
+  movement between stages shows; set minutes to the tick interval.
 
 Show the output in a code block. Done when the bars match the table.
 
@@ -61,7 +65,7 @@ Progress tick. First, if a report arrived (relay thread, agent result)
 that the task table does not yet show, update those rows and commit.
 Then run: <the exact progress.sh command from step 3> and show its
 output in a code block, with one bold line on top saying what changed
-since the last tick (or "No change since the last update."), plus any
+since the last tick (bars that moved, or the count of commits) (or "No change since the last update."), plus any
 open N items waiting on the user. Nothing else.
 ```
 
