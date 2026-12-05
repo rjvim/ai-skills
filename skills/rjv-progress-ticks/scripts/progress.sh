@@ -28,7 +28,7 @@ thread,sections=sys.argv[1],sys.argv[2:]
 def stage(st):
   s=st.lower()
   if s.startswith('dropped'): return None,'dropped'
-  if s.startswith('done') or re.search(r'\bmerged\b',s) and not re.search(r'part \d+ merged',s): return 100,'done'
+  if s.startswith(('done','merged')): return 100,'done'
   if re.search(r'(?<!un)\btested\b',s): return 80,'tested'
   if s.startswith('blocked'): return 0,'blocked'
   if s.startswith('todo'): return 0,'todo'
