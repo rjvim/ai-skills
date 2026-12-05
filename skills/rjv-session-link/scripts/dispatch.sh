@@ -33,7 +33,15 @@ deliver() { # dir name text: the worker gets <text> as its next message, convers
 case "$cmd" in
 start)
   dir=$1 name=$2 cfg=$3 cwd=$4 brief=$5 model=${6:-}
-  w=$dir/$name; mkdir -p "$w"; : >> "$w/report.md"
+  w=$dir/$name
+  # One worker per name: a second start while the first lives would run two sessions on one brief.
+  if [ -f "$w/session.env" ]; then
+    . "$w/session.env"; r=$(row "$cfg" "$sid"); pid=${r%% *}
+    if [ "$pid" != 0 ] && [ "$pid" != '?' ] && kill -0 "$pid" 2>/dev/null; then
+      echo "refused: $name is already running ($sid); use say to give it more work, or end it first"; exit 1
+    fi
+  fi
+  mkdir -p "$w"; : >> "$w/report.md"
   prompt="You are a worker dispatched by the lead session. Your brief: $brief (read it in full first). Report by appending one line at a time to $w/report.md: 'PROGRESS: <what>' at each milestone, 'QUESTION: <one question for the user, answerable as it stands>' when you need a decision, then end your turn (the answer arrives as your next message), and 'DONE: <branch head, result path, one line>' when finished. Never wait in a loop, never poll a file for the answer."
   set -- --bg --name "$name" --permission-mode bypassPermissions
   [ -n "$model" ] && set -- "$@" --model "$model"
@@ -54,7 +62,14 @@ end)
   echo "ended $name" ;;
 status|watch)
   dir=$1; every=${DISPATCH_CHECK_SEC:-30}
+  # One watcher per folder: a re-armed watch replaces the old one, so a death is resumed once, never twice.
+  if [ "$cmd" = watch ]; then
+    lock=$dir/.watch.pid; old=$(cat "$lock" 2>/dev/null || true)
+    [ -n "$old" ] && [ "$old" != $$ ] && kill "$old" 2>/dev/null && echo "replaced the earlier watcher ($old)"
+    echo $$ > "$lock"
+  fi
   while :; do
+    [ "$cmd" = watch ] && [ "$(cat "$lock" 2>/dev/null)" != $$ ] && exit 0
     for f in "$dir"/*/session.env; do
       [ -f "$f" ] || continue
       w=$(dirname "$f"); name=$(basename "$w"); cfg='' cwd='' sid=''; . "$f"
@@ -75,6 +90,9 @@ status|watch)
       if [ "$alive" = no ]; then
         now=$(date +%s); n=$(awk -v t="$now" '$1>t-3600' "$w/.resumes" 2>/dev/null | wc -l | tr -d ' ')
         if [ "$n" -ge 3 ]; then [ "$prev" = gaveup ] || echo "GAVE-UP $name: died 3 times in an hour"; echo gaveup > "$w/.state"; continue; fi
+        # a resumed worker takes a while to show a pid: never resume it again within 2 minutes
+        last=$(tail -1 "$w/.resumes" 2>/dev/null || echo 0)
+        [ $((now - last)) -lt 120 ] && continue
         echo "DIED $name"
         (cd "$cwd" && CLAUDE_CONFIG_DIR=$cfg claude --bg --resume "$sid" "You were restarted after your process died. Your conversation is intact. Re-read $w/report.md and your brief's log, then carry on from where you stopped." >/dev/null 2>&1) && echo "$now" >> "$w/.resumes" && echo "RESUMED $name"
         echo resumed > "$w/.state"; continue
