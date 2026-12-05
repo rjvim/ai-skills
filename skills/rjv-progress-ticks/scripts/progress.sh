@@ -18,11 +18,11 @@ thread,sections=sys.argv[1],sys.argv[2:]
 def stage(st):
   s=st.lower()
   if s.startswith(('done','dropped')) or re.search(r'\bmerged\b',s) and not re.search(r'part \d+ merged',s): return 100,'done'
-  if 'tested' in s: return 80,'tested'
+  if re.search(r'(?<!un)\btested\b',s): return 80,'tested'
   if s.startswith('blocked'): return 0,'blocked'
   if s.startswith('todo'): return 0,'todo'
   if 'partial' in s: return 45,'partial'
-  if 'coded' in s: return 60,'coded'
+  if re.search(r'(?<!un)\bcoded\b',s): return 60,'coded'
   return 30,'doing'
 def label(task):
   t=re.sub(r'^(Group \d+:\s*)','',task); t=re.split(r'[;(]',t)[0].strip()
