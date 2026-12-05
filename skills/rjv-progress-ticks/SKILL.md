@@ -48,7 +48,7 @@ every row's cell starts with or contains one of these words.
 - `active`: only rows in progress, by id and name; one line when none.
   Use it for a later stage that should show only once something starts.
 - `--thread`: adds the last entry header of a relay thread.
-- `--commits "<repo>|<ref-glob>|<minutes>"`: fetches the repo and lists
+- `--commits "<repo>|<ref-glob>|<minutes>"` (repeat it per repo): fetches the repo and lists
   commits on matching branches (for example `origin/crm-*`) in the last
   `<minutes>`, newest first. Use it on every tick of coding work, so
   movement between stages shows; set minutes to the tick interval.
