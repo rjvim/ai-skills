@@ -100,7 +100,6 @@ regressions before it merges.
 | [`rjv-test-types`](./skills/rjv-test-types/SKILL.md) | Sandbox | Which test proves a change: a decision tree between end-to-end flows, property tests (round trip, invariant, idempotency, equivalence) and differential tests against the old system, with how to keep each from being fooled. |
 | [`rjv-code-review`](./skills/rjv-code-review/SKILL.md) | Graduated | Review a diff, fix or design for behavioral regressions against existing predicates, producers and preservation states, and run the round-numbered review loop under `~/.reviews/` over `rjv-session-link`. |
 | [`rjv-diff-checklist`](./skills/rjv-diff-checklist/SKILL.md) | Sandbox | A `REVIEW.md` checklist whose items fire on diff triggers (read from the base branch, findings tagged Important, Nit or Pre-existing), plus the stack-agnostic protected-files guard (`scripts/check-edits.sh`, `.protected-paths`, CI guard), pruning every three months, and reviewer recall evals. |
-| [`rjv-laravel-hooks`](./skills/rjv-laravel-hooks/SKILL.md) | Sandbox | Install the Laravel pre-push hook (`scripts/pre-push`, macOS bash 3.2) under 60 seconds: database-reset guard, Pint, PHPStan, ratchets and touched Pest files (invoking `check-edits.sh` from `rjv-diff-checklist`). |
 
 ## Step 5. Run other agents
 
@@ -110,13 +109,7 @@ waiting to subagents, other sessions and local models.
 | Skill | Stage | What it does |
 |---|---|---|
 | [`rjv-delegate`](./skills/rjv-delegate/SKILL.md) | Sandbox | Shared delegation policy so the big model is spent only on judgment: when to do it yourself, splitting, briefs, time boxes and the 2x hard limit, scripts over agents, machine hygiene, parallel limits, watching slow work off the main thread, unattended runs and checking results. |
-| [`rjv-subagents-claude`](./skills/rjv-subagents-claude/SKILL.md) | Graduated | Claude Code host mechanism: ladders, rung table (Haiku, Sonnet, Opus, plus opencode and local Ollama), time boxes and Claude-specific spawn rules. Loads `rjv-delegate` first. |
-| [`rjv-subagents-codex`](./skills/rjv-subagents-codex/SKILL.md) | Incubating | Codex host mechanism: ladders, rung table (Luna, Terra, Astra, opencode and local Ollama), time boxes and Codex-specific spawn rules (`fork_turns`). Loads `rjv-delegate` first. |
-| [`rjv-opencode-agents`](./skills/rjv-opencode-agents/SKILL.md) | Incubating | Launch and watch opencode runs (`scripts/opencode-watch.sh`, DeepSeek v4.1 Flash with one retry, liveness heartbeat, stall/cap kill, git-tree fingerprint, empty-dir text mode, optional local Ollama). |
-| [`rjv-codex-ollama-subagents`](./skills/rjv-codex-ollama-subagents/SKILL.md) | Graduated | Run local Ollama models as separate Codex or opencode processes with repo tools (`gemma-explorer`, `gemma-worker`, `local-codex-agent.sh`, `opencode-local.sh`) or as a one-shot text function (`ollama-chat.sh`), plus `SETUP.md`. |
-| [`rjv-advisor-fable`](./skills/rjv-advisor-fable/SKILL.md) | Incubating | Claude Code only: turn on and consult the Fable advisor server tool per session (`claude --advisor fable`) at four checkpoints, keeping legwork subagents from spending advisor tokens. |
 | [`rjv-agent-relay`](./skills/rjv-agent-relay/SKILL.md) | Incubating | Lead a long job across agent sessions: split into parts, track them in `PLAN.md`, write each part's seven-line brief (one worktree and branch per worker), check every result yourself, and merge from the lead over `rjv-session-link`. |
-| [`rjv-session-link`](./skills/rjv-session-link/SKILL.md) | Incubating | Shared append-only thread file (`watch-thread.sh` every 20 s) and session start rules: foreground by default, background only when asked (`dispatch.sh` for Claude workers, `agy -p` for Neon, and OpenAI Codex CLI runner rules with 15-minute cap, cancel-first and orphan cleanup). |
 
 ## Step 6. Show the work
 
@@ -126,11 +119,8 @@ the real app.
 | Skill | Stage | What it does |
 |---|---|---|
 | [`rjv-pr-descriptions`](./skills/rjv-pr-descriptions/SKILL.md) | Graduated | Write or update GitHub PR and GitLab MR descriptions for the tester: two sections (`Test in the UI` and `Needs code or environment setup`), grounded steps, evidence, honest ticks, hard caps, preserving checked boxes and author content, plus `pr-body-hook.sh`. |
-| [`rjv-github-image-upload`](./skills/rjv-github-image-upload/SKILL.md) | Graduated | Upload local images to GitHub via the `gh-image` CLI and embed canonical `user-attachments` URLs (private repos stay private), with SSO and cookie troubleshooting. |
 | [`rjv-replica-screenshot`](./skills/rjv-replica-screenshot/SKILL.md) | Incubating | Produce a labeled HTML replica PR screenshot from real dumped server payload strings when the real screen will not render locally, under a strict honesty contract. |
-| [`rjv-hidpi-fullpage`](./skills/rjv-hidpi-fullpage/SKILL.md) | Incubating | Full-page, full-width, real 2x screenshots with `agent-browser` and `capture.sh`: viewport-emulation density, lazy-load scroll, unclipping fixed inner panels, and visual verification. |
 | [`rjv-page-crawl`](./skills/rjv-page-crawl/SKILL.md) | Sandbox | Crawl a signed-in web app's read-only pages (reports, tables, detail pages, tabs) into a named high-DPI screenshot catalogue using `rjv-hidpi-fullpage`, under absolute read-only rules. |
-| [`rjv-agent-browser-notes`](./skills/rjv-agent-browser-notes/SKILL.md) | Graduated | Field notes layered on the vendor `agent-browser` skill: dead-session liveness probe, pointer sequence for Radix/shadcn triggers, native setter for react-hook-form, and read-state caveats. |
 
 ## Step 7. Hold a style
 
@@ -151,6 +141,25 @@ When a system, flow or screen is easier to see than to read, draw it.
 | [`rjv-decision-flowchart`](./skills/rjv-decision-flowchart/SKILL.md) | Sandbox | Draw a one-page PDF decision flowchart: a field's values, then a sub-field's values in labelled groups, each ending in one outcome; built from a JSON spec by `scripts/build.py`. |
 | [`rjv-excalidash-drawing`](./skills/rjv-excalidash-drawing/SKILL.md) | Incubating | Draw free-form diagrams on the local ExcaliDash board through its MCP: grid plan, one zone per pass, sticky notes and callouts, geometry check; imports `.excalidraw` files. |
 | [`rjv-excalidash-wireframes`](./skills/rjv-excalidash-wireframes/SKILL.md) | Sandbox | Hand-drawn UI wireframes and journey boards on ExcaliDash: kit, web and mobile shells, every step a screen, sections and rows, numbering, draw only from the user's notes. |
+
+## Mechanisms
+
+The steps above say what to do. Mechanism skills say how one tool,
+runner, hook or connection works. You rarely load them yourself: a
+step's skill names the mechanism it needs, and the agent loads it.
+
+| Skill | Stage | What it does |
+|---|---|---|
+| [`rjv-session-link`](./skills/rjv-session-link/SKILL.md) | Incubating | Shared append-only thread file (`watch-thread.sh` every 20 s) and session start rules: foreground by default, background only when asked (`dispatch.sh` for Claude workers, `agy -p` for Neon, and OpenAI Codex CLI runner rules with 15-minute cap, cancel-first and orphan cleanup). |
+| [`rjv-subagents-claude`](./skills/rjv-subagents-claude/SKILL.md) | Graduated | Claude Code host mechanism: ladders, rung table (Haiku, Sonnet, Opus, plus opencode and local Ollama), time boxes and Claude-specific spawn rules. Loads `rjv-delegate` first. |
+| [`rjv-subagents-codex`](./skills/rjv-subagents-codex/SKILL.md) | Incubating | Codex host mechanism: ladders, rung table (Luna, Terra, Astra, opencode and local Ollama), time boxes and Codex-specific spawn rules (`fork_turns`). Loads `rjv-delegate` first. |
+| [`rjv-opencode-agents`](./skills/rjv-opencode-agents/SKILL.md) | Incubating | Launch and watch opencode runs (`scripts/opencode-watch.sh`, DeepSeek v4.1 Flash with one retry, liveness heartbeat, stall/cap kill, git-tree fingerprint, empty-dir text mode, optional local Ollama). |
+| [`rjv-codex-ollama-subagents`](./skills/rjv-codex-ollama-subagents/SKILL.md) | Graduated | Run local Ollama models as separate Codex or opencode processes with repo tools (`gemma-explorer`, `gemma-worker`, `local-codex-agent.sh`, `opencode-local.sh`) or as a one-shot text function (`ollama-chat.sh`), plus `SETUP.md`. |
+| [`rjv-advisor-fable`](./skills/rjv-advisor-fable/SKILL.md) | Incubating | Claude Code only: turn on and consult the Fable advisor server tool per session (`claude --advisor fable`) at four checkpoints, keeping legwork subagents from spending advisor tokens. |
+| [`rjv-agent-browser-notes`](./skills/rjv-agent-browser-notes/SKILL.md) | Graduated | Field notes layered on the vendor `agent-browser` skill: dead-session liveness probe, pointer sequence for Radix/shadcn triggers, native setter for react-hook-form, and read-state caveats. |
+| [`rjv-hidpi-fullpage`](./skills/rjv-hidpi-fullpage/SKILL.md) | Incubating | Full-page, full-width, real 2x screenshots with `agent-browser` and `capture.sh`: viewport-emulation density, lazy-load scroll, unclipping fixed inner panels, and visual verification. |
+| [`rjv-github-image-upload`](./skills/rjv-github-image-upload/SKILL.md) | Graduated | Upload local images to GitHub via the `gh-image` CLI and embed canonical `user-attachments` URLs (private repos stay private), with SSO and cookie troubleshooting. |
+| [`rjv-laravel-hooks`](./skills/rjv-laravel-hooks/SKILL.md) | Sandbox | Install the Laravel pre-push hook (`scripts/pre-push`, macOS bash 3.2) under 60 seconds: database-reset guard, Pint, PHPStan, ratchets and touched Pest files (invoking `check-edits.sh` from `rjv-diff-checklist`). |
 
 ## How these skills are written
 
