@@ -1,7 +1,7 @@
 # Claude Code status line
 
 ```
-acme/web · main · clean                        ███░░░░░░░ 34%  Opus (Thinking)
+acme/web · main · clean                        ctx ███░░░░░░░ 34%  5h 12%  week 4%  Opus (Thinking)
 ```
 
 - **Left:** the folder and its parent, the worktree name if any, the
@@ -12,6 +12,10 @@ acme/web · main · clean                        ███░░░░░░░ 
   80%, red above. Models get worse as context grows, so red means
   compact or start a fresh session. The bar is coloured spaces, so
   Claude Code measures its width right and never cuts the model name.
+- **Plan usage:** `5h` is the 5-hour limit and `week` the weekly
+  limit, each as a percentage used, coloured the same way as the bar.
+  Claude Code sends them only on subscription plans, and `5h` only when
+  the plan has a 5-hour window, so a part with no number is left out.
 - **Narrow terminal:** the right side stays whole and the start of the
   path is cut, since the repo, branch and state are the parts worth
   reading.

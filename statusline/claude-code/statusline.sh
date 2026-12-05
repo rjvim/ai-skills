@@ -30,7 +30,7 @@ input=$(cat)
 # One jq call, so a render costs a single subprocess. The separator is US
 # (0x1f) rather than a tab: tab counts as IFS whitespace, so bash would collapse
 # a run of them and silently shift every field past an empty one.
-IFS=$'\x1f' read -r cwd worktree model thinking fast used_pct <<EOF
+IFS=$'\x1f' read -r cwd worktree model thinking fast used_pct five_pct week_pct <<EOF
 $(printf '%s' "$input" | jq -j '
   [ (.workspace.current_dir // .cwd // "")
   , (.worktree.name // .workspace.git_worktree // "")
@@ -38,6 +38,8 @@ $(printf '%s' "$input" | jq -j '
   , (if .thinking.enabled then "1" else "" end)
   , (if .fast_mode then "1" else "" end)
   , ((.context_window.used_percentage // 0) | tostring)
+  , ((.rate_limits.five_hour.used_percentage // "") | tostring)
+  , ((.rate_limits.seven_day.used_percentage // "") | tostring)
   ] | join("\u001f")' 2>/dev/null)
 EOF
 
@@ -63,6 +65,15 @@ else
   GRAY=$'\033[90m'
   RESET=$'\033[0m'
 fi
+
+# Colour for a percentage: green under 50, yellow to 65, orange to 80, red.
+level_colour() {
+  if   [ "$1" -ge 80 ]; then printf '%s' "$RED"
+  elif [ "$1" -ge 65 ]; then printf '%s' "$ORANGE"
+  elif [ "$1" -ge 50 ]; then printf '%s' "$YELLOW"
+  else printf '%s' "$GREEN"
+  fi
+}
 
 # --- left: path -------------------------------------------------------------
 # The current folder and its parent, nothing above that. A full path pushes the
@@ -169,8 +180,22 @@ if [ -n "$model" ]; then
   model_plain="$model${params:+ ($params)}"
 fi
 
-right_plain="$ctx_plain${model_plain:+  $model_plain}"
-right="$ctx${model_plain:+  ${MAGENTA}${model_plain}${RESET}}"
+# Plan usage. Claude Code sends rate_limits only for subscription plans,
+# and five_hour only when the plan has a 5-hour window, so each part shows
+# only when its number arrives.
+usage_plain=""; usage=""
+for pair in "5h:$five_pct" "week:$week_pct"; do
+  label=${pair%%:*}; val=${pair#*:}
+  [ -z "$val" ] && continue
+  val=$(printf '%.0f' "$val" 2>/dev/null) || continue
+  usage_plain="${usage_plain:+$usage_plain  }$label $val%"
+  usage="${usage:+$usage  }${GRAY}$label${RESET} $(level_colour "$val")$val%${RESET}"
+done
+
+ctx_plain="ctx $ctx_plain"
+ctx="${GRAY}ctx${RESET} $ctx"
+right_plain="$ctx_plain${usage_plain:+  $usage_plain}${model_plain:+  $model_plain}"
+right="$ctx${usage:+  $usage}${model_plain:+  ${MAGENTA}${model_plain}${RESET}}"
 
 # --- layout -----------------------------------------------------------------
 width=${COLUMNS:-80}
