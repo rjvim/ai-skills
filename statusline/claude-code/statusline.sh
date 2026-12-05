@@ -1,7 +1,7 @@
 #!/bin/bash
 # Claude Code status line.
 #
-#   acme/web · main · clean                        ▰▰▰▱▱▱▱▱▱▱ 34%  Opus (Thinking)
+#   acme/web · main · clean                        ███░░░░░░░ 34%  Opus (Thinking)
 #
 #   left: folder and parent / worktree / branch / clean or dirty
 #   right: context bar coloured by how full it is, then the model
@@ -43,6 +43,7 @@ EOF
 # --- colours ----------------------------------------------------------------
 if [ -n "$NO_COLOR" ] || [ "$TERM" = "dumb" ]; then
   CYAN= GREEN= YELLOW= ORANGE= RED= MAGENTA= DIM= GRAY= RESET=
+  GREEN_BG= YELLOW_BG= ORANGE_BG= RED_BG= TRACK_BG=
 else
   CYAN=$'\033[36m'
   GREEN=$'\033[32m'
@@ -50,6 +51,11 @@ else
   ORANGE=$'\033[38;5;208m'
   RED=$'\033[31m'
   MAGENTA=$'\033[35m'
+  GREEN_BG=$'\033[42m'
+  YELLOW_BG=$'\033[43m'
+  ORANGE_BG=$'\033[48;5;208m'
+  RED_BG=$'\033[41m'
+  TRACK_BG=$'\033[48;5;238m'
   DIM=$'\033[2m'
   GRAY=$'\033[90m'
   RESET=$'\033[0m'
@@ -128,21 +134,29 @@ pct=$(printf '%.0f' "${used_pct:-0}" 2>/dev/null)
 [ -z "$pct" ] && pct=0
 [ "$pct" -gt 100 ] && pct=100
 
-if   [ "$pct" -ge 80 ]; then BAR=$RED
-elif [ "$pct" -ge 65 ]; then BAR=$ORANGE
-elif [ "$pct" -ge 50 ]; then BAR=$YELLOW
-else BAR=$GREEN
+if   [ "$pct" -ge 80 ]; then BAR=$RED;    BAR_BG=$RED_BG
+elif [ "$pct" -ge 65 ]; then BAR=$ORANGE; BAR_BG=$ORANGE_BG
+elif [ "$pct" -ge 50 ]; then BAR=$YELLOW; BAR_BG=$YELLOW_BG
+else                         BAR=$GREEN;  BAR_BG=$GREEN_BG
 fi
 
+# The bar is drawn with coloured spaces. Glyphs such as ▰ or █ are
+# "ambiguous width" in Unicode: the terminal draws them one column wide,
+# but Claude Code may count them as two, think the line is too long and
+# cut the model name off the end. A space is always one column.
 cells=10
 filled=$(( (pct * cells + 50) / 100 ))
 [ "$pct" -gt 0 ] && [ "$filled" -eq 0 ] && filled=1
-bar_on=""; bar_off=""
-i=0; while [ $i -lt $filled ]; do bar_on="${bar_on}▰"; i=$((i + 1)); done
-while [ $i -lt $cells ]; do bar_off="${bar_off}▱"; i=$((i + 1)); done
+on=""; off=""
+i=0; while [ $i -lt $filled ]; do on="${on} "; i=$((i + 1)); done
+while [ $i -lt $cells ]; do off="${off} "; i=$((i + 1)); done
 
-ctx_plain="${bar_on}${bar_off} ${pct}%"
-ctx="${BAR}${bar_on}${GRAY}${bar_off}${RESET} ${BAR}${pct}%${RESET}"
+ctx_plain="${on}${off} ${pct}%"
+if [ -n "$RESET" ]; then
+  ctx="${BAR_BG}${on}${TRACK_BG}${off}${RESET} ${BAR}${pct}%${RESET}"
+else
+  ctx="$(printf '%s' "$on" | tr ' ' '#')$(printf '%s' "$off" | tr ' ' '-') ${pct}%"
+fi
 
 model_plain=""
 if [ -n "$model" ]; then

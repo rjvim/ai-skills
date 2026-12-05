@@ -1,7 +1,7 @@
 # Claude Code status line
 
 ```
-acme/web · main · clean                        ▰▰▰▱▱▱▱▱▱▱ 34%  Opus (Thinking)
+acme/web · main · clean                        ███░░░░░░░ 34%  Opus (Thinking)
 ```
 
 - **Left:** the folder and its parent, the worktree name if any, the
@@ -10,7 +10,8 @@ acme/web · main · clean                        ▰▰▰▱▱▱▱▱▱▱ 
   in magenta, with `Thinking` or `Fast` when they are on.
 - **Context bar colour:** green under 50%, yellow to 65%, orange to
   80%, red above. Models get worse as context grows, so red means
-  compact or start a fresh session.
+  compact or start a fresh session. The bar is coloured spaces, so
+  Claude Code measures its width right and never cuts the model name.
 - **Narrow terminal:** the right side stays whole and the start of the
   path is cut, since the repo, branch and state are the parts worth
   reading.
