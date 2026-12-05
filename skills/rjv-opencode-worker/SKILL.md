@@ -26,18 +26,22 @@ Right after appending a lead entry:
 Done when it prints the message JSON with `"delivery":"steer"`.
 
 It finds the session when no id is given: the one session whose title
-contains the thread's folder name or `THREAD.md`. Zero or several matches
-fail with the candidates listed; pass the id then. It sends a
-deterministic message id (`msg_...`), so a resend of the same entry
-returns the original and never duplicates.
+contains the thread's folder name. Zero or several matches fail with the
+candidates listed; pass the id then. A title that only says `THREAD.md`
+does not count, because it could be another thread's session.
+
+It sends a message id (`msg_...`) built from the thread's absolute path,
+the entry number and the session, so the same nudge always carries the
+same id. The API is meant to return the original message for a repeated
+id; that path has not been run yet.
 
 `--dry-run` as the first argument prints the session id and the JSON and
 sends nothing. Use it to check the match before the first real nudge.
 
 ## Find the session id once
 
-1. `opencode api session.list`: JSON `{data:[{id,title,...}]}`; the worker
-   session's title mentioned `THREAD.md`.
+1. `opencode api session.list`: JSON `{data:[{id,title,...}]}`; pick the
+   worker session by its title.
 2. Or ask the worker to post its session id in its join entry.
 
 Pass the id on later nudges. The CLI finds opencode's background server
