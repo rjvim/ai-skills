@@ -25,7 +25,7 @@ backs up any setting it replaces, and shows you the line.
 |---|---|---|
 | Claude Code | [claude-code/README.md](./claude-code/README.md) | A bash script, `statusline.sh`, reads the session JSON and draws the line. |
 | OpenAI Codex | [codex/README.md](./codex/README.md) | Built-in status line items, set in `~/.codex/config.toml`. |
-| Antigravity (agy) | [antigravity/README.md](./antigravity/README.md) | The Claude Code script, run by agy's custom status line command. |
+| Antigravity (agy) | [antigravity/README.md](./antigravity/README.md) | A bash script, `statusline.sh`, run by agy's custom status line command. |
 
 opencode has no guide yet.
 

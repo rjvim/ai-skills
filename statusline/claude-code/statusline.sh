@@ -30,26 +30,17 @@ input=$(cat)
 # One jq call, so a render costs a single subprocess. The separator is US
 # (0x1f) rather than a tab: tab counts as IFS whitespace, so bash would collapse
 # a run of them and silently shift every field past an empty one.
-IFS=$'\x1f' read -r cwd worktree model thinking fast used_pct five_pct week_pct term_width <<EOF
+IFS=$'\x1f' read -r cwd worktree model thinking fast used_pct five_pct week_pct <<EOF
 $(printf '%s' "$input" | jq -j '
-  def quota_used($k):
-    (.quota[$k].remaining_fraction) as $r
-    | if $r == null then null else ((1 - $r) * 100) end;
-  ((.model.id // .model.display_name // "") | ascii_downcase) as $m
-  | (if ($m | contains("gemini")) then "gemini"
-     elif $m != "" then "3p"
-     elif (.quota["gemini-5h"] // .quota["gemini-weekly"]) then "gemini"
-     else "3p" end) as $q
-  | [ (.workspace.current_dir // .cwd // "")
-    , (.worktree.name // .workspace.git_worktree // "")
-    , (.model.display_name // "")
-    , (if .thinking.enabled then "1" else "" end)
-    , (if .fast_mode then "1" else "" end)
-    , ((.context_window.used_percentage // 0) | tostring)
-    , ((.rate_limits.five_hour.used_percentage // quota_used("\($q)-5h") // "") | tostring)
-    , ((.rate_limits.seven_day.used_percentage // quota_used("\($q)-weekly") // "") | tostring)
-    , ((.terminal_width // "") | tostring)
-    ] | join("\u001f")' 2>/dev/null)
+  [ (.workspace.current_dir // .cwd // "")
+  , (.worktree.name // .workspace.git_worktree // "")
+  , (.model.display_name // "")
+  , (if .thinking.enabled then "1" else "" end)
+  , (if .fast_mode then "1" else "" end)
+  , ((.context_window.used_percentage // 0) | tostring)
+  , ((.rate_limits.five_hour.used_percentage // "") | tostring)
+  , ((.rate_limits.seven_day.used_percentage // "") | tostring)
+  ] | join("\u001f")' 2>/dev/null)
 EOF
 
 [ -z "$cwd" ] && cwd="$PWD"
@@ -189,17 +180,14 @@ if [ -n "$model" ]; then
   model_plain="$model${params:+ ($params)}"
 fi
 
-# Plan usage. Claude Code sends rate_limits.five_hour / seven_day
-# (used_percentage); Antigravity sends quota.{gemini,3p}-{5h,weekly}
-# (remaining_fraction, converted to used%). Each part shows only when
-# its number arrives.
+# Plan usage. Claude Code sends rate_limits only for subscription plans,
+# and five_hour only when the plan has a 5-hour window, so each part shows
+# only when its number arrives.
 usage_plain=""; usage=""
 for pair in "5h:$five_pct" "week:$week_pct"; do
   label=${pair%%:*}; val=${pair#*:}
   [ -z "$val" ] && continue
   val=$(printf '%.0f' "$val" 2>/dev/null) || continue
-  [ "$val" -lt 0 ] && val=0
-  [ "$val" -gt 100 ] && val=100
   usage_plain="${usage_plain:+$usage_plain  }$label $val%"
   usage="${usage:+$usage  }${GRAY}$label${RESET} $(level_colour "$val")$val%${RESET}"
 done
@@ -210,7 +198,7 @@ right_plain="$ctx_plain${usage_plain:+  $usage_plain}${model_plain:+  $model_pla
 right="$ctx${usage:+  $usage}${model_plain:+  ${MAGENTA}${model_plain}${RESET}}"
 
 # --- layout -----------------------------------------------------------------
-width=${COLUMNS:-${term_width:-80}}
+width=${COLUMNS:-80}
 margin=${CLAUDE_STATUSLINE_MARGIN:-6}
 width=$((width - margin))
 [ "$width" -lt 20 ] && width=20
