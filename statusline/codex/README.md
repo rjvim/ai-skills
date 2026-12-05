@@ -28,6 +28,19 @@ Item names were read from codex-cli 0.165.0. Other items it offers:
 `context-remaining`, `used-tokens`, `context-window-size`,
 `fast-mode`, `thread-title`, `codex-version`.
 
+## Gaps against SPEC.md
+
+Built-in items cannot draw the bar, right-align the right part, or use
+the spec's colours and labels. On a plan with a monthly limit, Codex
+shows `monthly 99% left` where the spec wants `month 1%`.
+
+Before settling for built-ins, check whether this Codex can run a
+custom command for its status line: its config has a
+`status_line_provider` key. Read `codex --help`, the config docs for
+your version, and the `/statusline` command in the TUI. If a command
+can be set, write `statusline/codex/statusline.sh` to match SPEC.md,
+install it, and replace this section with its install steps.
+
 ## Check
 
 ```sh

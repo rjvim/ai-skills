@@ -30,12 +30,18 @@ backs up any setting it replaces, and shows you the line.
 
 ## Steps for the agent doing the setup
 
-1. Work out which CLI you are running in. Open only that CLI's guide.
-2. Back up the config file before you change it: copy it to
+1. Read [SPEC.md](./SPEC.md): what goes on the left, what goes on the
+   right, the colours, and what to do when a number is missing. The
+   line must match it.
+2. Work out which CLI you are running in. Open only that CLI's guide.
+3. Back up the config file before you change it: copy it to
    `<file>.bak.<YYYYMMDD>`.
-3. Keep every other setting in the file as it is. Change only the
+4. Keep every other setting in the file as it is. Change only the
    status line.
-4. Run the check at the end of the guide and show the user its output.
+5. Run the check at the end of the guide and show the user its output.
 
-Done when the check prints the status line and the user can see the
-backup path.
+6. Compare the live line with SPEC.md row by row. Fix what differs.
+   What the CLI cannot do goes in its README, under "Gaps".
+
+Done when the live line matches SPEC.md except for the listed gaps, and
+the user can see the backup path.
