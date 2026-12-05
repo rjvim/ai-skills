@@ -1,13 +1,16 @@
 # Claude Code status line
 
 ```
-acme/web · main · clean                                   ctx 34%  Opus (Thinking)
+acme/web · main · clean                        ▰▰▰▱▱▱▱▱▱▱ 34%  Opus (Thinking)
 ```
 
 - **Left:** the folder and its parent, the worktree name if any, the
   branch, and `clean` (green) or `dirty` (yellow).
-- **Right, dimmed, flush to the right edge:** context used, then the
-  model, with `Thinking` or `Fast` when they are on.
+- **Right, flush to the right edge:** a context bar, then the model
+  in magenta, with `Thinking` or `Fast` when they are on.
+- **Context bar colour:** green under 50%, yellow to 65%, orange to
+  80%, red above. Models get worse as context grows, so red means
+  compact or start a fresh session.
 - **Narrow terminal:** the right side stays whole and the start of the
   path is cut, since the repo, branch and state are the parts worth
   reading.
