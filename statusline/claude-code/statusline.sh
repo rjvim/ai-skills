@@ -15,7 +15,10 @@
 #
 # Knobs:
 #   NO_COLOR / TERM=dumb           disable ANSI
-#   CLAUDE_STATUSLINE_MARGIN       columns to hold back from the right edge (default 0)
+#   CLAUDE_STATUSLINE_MARGIN       columns to hold back from the right edge (default 8).
+#                                  COLUMNS is the full terminal width, but Claude Code
+#                                  draws the line inside padding, so a line that fills
+#                                  COLUMNS gets its end cut off with an ellipsis.
 
 # Character-accurate width measurement needs a UTF-8 locale: the separator is a
 # multibyte middle dot, and ${#s} counts bytes under the C locale.
@@ -171,7 +174,7 @@ right="$ctx${model_plain:+  ${MAGENTA}${model_plain}${RESET}}"
 
 # --- layout -----------------------------------------------------------------
 width=${COLUMNS:-80}
-margin=${CLAUDE_STATUSLINE_MARGIN:-0}
+margin=${CLAUDE_STATUSLINE_MARGIN:-8}
 width=$((width - margin))
 [ "$width" -lt 20 ] && width=20
 
