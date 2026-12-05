@@ -49,7 +49,7 @@ Needs `bash`, `jq` and `git`.
 | Variable | Effect |
 |---|---|
 | `NO_COLOR` or `TERM=dumb` | No colours. |
-| `CLAUDE_STATUSLINE_MARGIN` | Columns to keep free at the right edge. Default 8, because Claude Code draws the line inside padding and cuts off anything that fills the full width. |
+| `CLAUDE_STATUSLINE_MARGIN` | Columns to keep free at the right edge. Default 6, because Claude Code draws the line inside padding and cuts off anything that fills the full width. |
 | `CLAUDE_STATUSLINE_LOCALE` | Locale used to measure width. Default `en_US.UTF-8`. |
 
 ## Check
