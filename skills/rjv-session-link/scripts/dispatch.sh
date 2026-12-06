@@ -19,11 +19,11 @@
 #   STALLED <name>            idle 5 min with no QUESTION or DONE since its last message: nudged once to carry on
 #
 # Permission mode: workers start in acceptEdits (edits allowed, shell commands still ask, which shows as BLOCKED).
-# DISPATCH_PERMISSION_MODE=bypassPermissions only when the user asked for an unattended worker in this session. security-ok: opt-in, off by default
+# DISPATCH_PERMISSION_MODE may be default, acceptEdits or plan. A mode that skips permission prompts is not offered.
 set -u
 cmd=${1:-}; [ $# -gt 0 ] && shift
 mode=${DISPATCH_PERMISSION_MODE:-acceptEdits}
-case "$mode" in default|acceptEdits|plan|bypassPermissions) ;; *) echo "bad DISPATCH_PERMISSION_MODE: $mode"; exit 2 ;; esac  # security-ok: allow-list; bypass only when set explicitly
+case "$mode" in default|acceptEdits|plan) ;; *) echo "bad DISPATCH_PERMISSION_MODE: $mode (use default, acceptEdits or plan)"; exit 2 ;; esac
 load() { # read cfg, cwd and sid from a session.env as plain data, never run it as shell code
   cfg='' cwd='' sid=''
   while IFS='=' read -r k v; do

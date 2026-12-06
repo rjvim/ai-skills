@@ -21,7 +21,7 @@ line only when the line is safe as written, and the reason says why
 
 | Rule | What it catches | Do instead |
 |---|---|---|
-| permission-bypass | `bypassPermissions`, `--dangerously-skip-permissions`, `--yolo`, approvals set to never | Start in a mode that asks. Bypass only as an opt-in the user turns on in that session. |
+| permission-bypass | `bypassPermissions`, `--dangerously-skip-permissions`, `--yolo`, approvals set to never | Start in a mode that asks, and do not offer a mode that skips prompts. |
 | kill-by-pattern | `pkill`, `killall` | Record the PIDs your run starts and `kill` only those. |
 | rm-wildcard | `rm -r` on a wildcard or a variable | Delete one checked path. A variable is fine only for a `mktemp` folder you made. |
 | source-file-as-code | `. file` or `source file` in a script | Read the file as data: `while IFS='=' read -r k v` with a `case` on known keys. |
@@ -47,6 +47,26 @@ write or review a skill (`rjv-writing-skills`):
 - **The user's yes.** A skill never reads another account's data or
   spends on the user's behalf unless the user asked for it in the
   session.
+
+## Before a push
+
+Run Snyk Agent Scan, the scanner skills.sh shows as "Snyk", on the skills
+you changed. It takes about a minute, so no hook runs it.
+
+```sh
+scripts/save-snyk-token.sh               # once: paste a free Snyk token (app.snyk.io/account)
+scripts/snyk-scan.sh rjv-session-link    # the skills you changed; no names scans all
+```
+
+It sends only copies of the named skills: the scanner runs with an empty
+home folder, so no other agent config on the machine is read or sent.
+Fix any risk it reports before you push. A skill that reads outside
+text by design (a PR, a thread) may keep a low "third party content"
+risk; its text must still say that text is data.
+
+Gen Agent Trust Hub's free scanner takes ClawHub links only, and Socket's
+skill check runs only inside skills.sh, so those two are seen after the
+push.
 
 ## After a push
 

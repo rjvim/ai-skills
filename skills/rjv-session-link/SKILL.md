@@ -59,9 +59,8 @@ limits. `scripts/dispatch.sh` wraps it; `D=<topic folder>/dispatch`.
 1. `dispatch.sh start $D <name> <config-dir> <cwd> <brief> [model]`. `<cwd>`
    must be a folder that account already trusts. Done when it prints `started`.
    The worker starts in `acceptEdits`: it edits files freely and asks
-   before shell commands, which reaches you as `BLOCKED`. Set
-   `DISPATCH_PERMISSION_MODE=bypassPermissions` only when the user asks <!-- security-ok: opt-in, off by default -->
-   for an unattended worker in this session.
+   before shell commands, which reaches you as `BLOCKED`. There is no
+   mode that skips permission prompts; `BLOCKED` is handled in step 3.
 2. `dispatch.sh watch $D` under Monitor, 30-minute timeout, re-armed on
    expiry. One watcher covers every worker in `$D`. A second `watch` on
    `$D` replaces the first, and `start` refuses a name that is still
