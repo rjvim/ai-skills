@@ -37,7 +37,14 @@ alone, for a lead entry written by hand. Done when it prints the message
 JSON with `"delivery":"steer"`. `--dry-run` as the first argument prints the
 session id and the JSON and sends nothing.
 
-It owns the session matching: the one session whose title contains the
+Re-nudge a stalled worker (still idle, same entry) with `nudge-opencode.sh
+--again <thread-file> <entry-number>`; the same id is deduplicated, so a plain
+second nudge does nothing.
+
+**Thread rule:** the opencode worker's join entry includes a line
+`session: <ses_id>` (its id is in `opencode api session.list` and the TUI).
+`find` and the nudge use the latest such line in the thread first. It owns
+the title matching as the fallback: the one session whose title contains the
 thread's folder name. Zero or several matches fail with the candidates
 listed; pass the id then. A title that only says `THREAD.md` does not
 count, because it could be another thread's session. The message id
