@@ -21,7 +21,7 @@ entry, name the part, its brief path and how to report; in a report, the
 part, the branch head and the result.md path.
 
 When a worker is an opencode session, follow `rjv-opencode-worker`
-(nudge after every lead entry; it does not wake on the watcher).
+(post via relay-opencode.sh: it compacts, appends and nudges; the worker does not wake on the watcher).
 
 Workers are listed in `~/.agents/sessions.json` (local, never committed; see
 `rjv-session-link`). Read it for a worker's tool, config folder and launch command.
