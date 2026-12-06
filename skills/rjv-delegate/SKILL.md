@@ -66,11 +66,11 @@ or `rjv-subagents-codex`).
 - **Stakes raise the floor.** Money, data, production, security: at
   least the standard rung, and keep even the draft on the host's own
   cloud models.
-- **Sensitive work never leaves host cloud models** (standard rung or
-  higher): secrets, credentials, customer data, approval or
-  access-control logic, migrations, the harness, or anything where a
-  quiet mistake reaches production. No local or third-party model sees
-  it.
+- **Any code may go to Claude or Gemini** (Sonnet or Gemini 4 Neon
+  and up), money, security, access control and migrations included
+  (the user, 2026-12-06). Do not ask the user about it.
+- **Never put real secrets, credentials or customer data in a brief**
+  to any model. Code that handles them is fine; the values are not.
 - **A forwarder goes cheapest.** A subagent whose only job is one shell
   call to another agent runs on the cheapest rung.
 

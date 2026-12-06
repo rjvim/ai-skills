@@ -33,9 +33,9 @@ Big model on this host: **Opus** or **Fable**.
 
 - **Always set `model` explicitly** when spawning a subagent so it does
   not inherit the parent's model.
-- **Sensitive work stays on Claude** (Sonnet or higher). Never send
-  secrets, credentials, customer data, approval/access-control logic,
-  migrations, harness edits or production-risk work below Sonnet.
+- **Money, security, access-control and migration code** goes to
+  Sonnet or higher, or to Gemini 4 Neon or Carbon (rjv-delegate §3).
+  Never put real secrets, credentials or customer data in any brief.
 - **Codex reviews.** The user relays them by hand (`rjv-code-review`).
   Start Codex yourself only when the user asks or the plan's Cast names
   it (`rjv-session-link`); default model is `gpt-6.1-sol` at low effort

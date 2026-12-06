@@ -34,9 +34,9 @@ Big model on this host: **Astra** or **Sol**.
 - **Always set the model explicitly.** Only a fresh sub-agent
   (`fork_turns` `"none"` or a number) accepts a model override; a
   full-history fork rejects it.
-- **Sensitive work stays on Codex cloud models** (Terra or higher).
-  Never send secrets, credentials, customer data, approval/access-control
-  logic, migrations, harness edits or production-risk work below Terra.
+- **Money, security, access-control and migration code** goes to
+  Terra or higher, or to Claude or Gemini cloud models (rjv-delegate §3).
+  Never put real secrets, credentials or customer data in any brief.
 - **Codex reviews.** The user relays them by hand (`rjv-code-review`).
   Start a review sub-agent yourself only when the user asks or the
   plan's Cast names one (`rjv-session-link`); default model is
