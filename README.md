@@ -173,6 +173,11 @@ wish about how an agent should behave.
   once per clone with `git config core.hooksPath .githooks`.
 - [Status line setup for AI CLIs](./statusline/README.md): the same
   status line in Claude Code, Codex, Antigravity and opencode, set up by pasting one prompt.
+- Extra Claude Code profiles (`CLAUDE_CONFIG_DIR`):
+  `scripts/claude-profile.sh <name>` gives `~/.claude-<name>` the same
+  settings, hooks, status line, skills and plugins as `~/.claude`. The
+  profile's own settings win, the old file is backed up, and
+  `--dry-run` shows what it would change. Safe to run again.
 - [Cost discipline for Claude Code](./docs/cost-discipline.md) — where the
   money actually goes on long sessions, and the global config setup to keep
   it down (re-applyable on a fresh machine).
