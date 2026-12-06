@@ -1,6 +1,6 @@
 ---
 name: rjv-opencode-worker
-description: "Mechanism: drive an opencode session as a worker over rjv-session-link. Opencode does not wake on watcher output, so the lead nudges the session through the opencode server API after every lead entry. Triggers: the worker is opencode, nudge or wake an opencode session, opencode server API, worker sits idle waiting for the lead."
+description: "Mechanism: drive an opencode session as a worker over rjv-session-link. Opencode does not wake on watcher output, so the lead posts every item with relay-opencode.sh: it compacts the session, appends the entry and nudges through the opencode server API. Triggers: the worker is opencode, nudge or wake an opencode session, worker sits idle waiting for the lead, compact or context too large, \"Timed out waiting for response headers\", worker retries forever or stops silently."
 ---
 
 # opencode worker: wake it through the server API
@@ -15,28 +15,40 @@ So an opencode worker does not wake on watcher output. The lead wakes it.
 The thread (`rjv-session-link`) stays the channel; a nudge only says
 "read entry N and continue".
 
-## Nudge after every lead entry
+## Post every item with relay-opencode.sh
 
-Right after appending a lead entry:
+**Post every new lead item only with `relay-opencode.sh post`.** Compaction
+is built in, so it cannot be forgotten (see Context and compaction).
 
 ```sh
-<this skill's dir>/scripts/nudge-opencode.sh <thread-file> <entry-number> [session-id]
+S=<this skill's dir>/scripts
+$S/relay-opencode.sh find   <thread-file>                    # session id
+$S/relay-opencode.sh status <session-id>                     # idle | running
+$S/relay-opencode.sh post   <thread-file> <session-id> <file|-> [--no-compact]
 ```
 
-Done when it prints the message JSON with `"delivery":"steer"`.
+`post` waits until the session is idle (at most 15 min), compacts it, waits
+until idle again, appends the entry with the next number and the real
+`date`, then nudges. Done when it prints `posted entry N, nudged <id>`.
+`--no-compact` skips the compaction; use it only for a one-line reply.
 
-It finds the session when no id is given: the one session whose title
-contains the thread's folder name. Zero or several matches fail with the
-candidates listed; pass the id then. A title that only says `THREAD.md`
-does not count, because it could be another thread's session.
+`nudge-opencode.sh <thread-file> <entry-number> [session-id]` is the nudge
+alone, for a lead entry written by hand. Done when it prints the message
+JSON with `"delivery":"steer"`. `--dry-run` as the first argument prints the
+session id and the JSON and sends nothing.
 
-It sends a message id (`msg_...`) built from the thread's absolute path,
-the entry number and the session, so the same nudge always carries the
-same id. The API is meant to return the original message for a repeated
-id; that path has not been run yet.
+It owns the session matching: the one session whose title contains the
+thread's folder name. Zero or several matches fail with the candidates
+listed; pass the id then. A title that only says `THREAD.md` does not
+count, because it could be another thread's session. The message id
+(`msg_...`) is built from the thread's absolute path, the entry number and
+the session, so the same nudge always carries the same id. The API is
+meant to return the original message for a repeated id; that path has not
+been run yet.
 
-`--dry-run` as the first argument prints the session id and the JSON and
-sends nothing. Use it to check the match before the first real nudge.
+Foreground works: a session the user opens in the opencode TUI attaches to
+the background server (`opencode serve --service`), so the API reaches it.
+`opencode --standalone` has no server; nothing here reaches it.
 
 ## Find the session id once
 
@@ -56,31 +68,61 @@ concluding a worker is stuck. Other operations are in
 
 ## Context and compaction
 
-Opencode compacts a session on its own by default (config `compaction.auto`;
-tuned by `compaction.buffer` and `compaction.keep.tokens`, see
-`Config.InfoEncoded.properties.compaction` in `opencode api GET /openapi.json`).
-Confirm `compaction.auto` is not `false` in the user's opencode config.
+Observed 2026-12-06 (opencode 2.4.5, Ollama 0.40.21, qwen4 with 262k context
+on an M1 Max). `compaction.auto` is on by default and never fires for Ollama
+models unless the config sets the model's context limit; opencode does not
+learn it from Ollama. A worker session grew to 389k tokens over a night of
+tasks. Requests exceeded the 262k context, and prompt processing (about 2k
+tokens per 7s) needed about 10 min. Opencode times out at 5 min ("Timed out
+waiting for response headers"; Ollama log `500 | 5m0s`) and retries forever.
+Work stops silently.
 
-The lead can force it: `opencode api session.compact --param sessionID=<id> -d '{}'`.
-The body is required; its optional keys are `id` (a `msg_...` idempotency id)
-and `delivery`. By default it steers: it runs before the worker's next model
-call. The call is from the spec; not run against a live session.
+Set the limit as defense in depth, about half the model's context:
 
-Compact before handing a long new brief, or when the worker repeats itself
-or forgets the brief. The worker's context is not the durable state; the
-brief file and the thread are. So:
+```json
+{ "providers": { "ollama": { "models": { "<model>": { "limit": { "context": 131072 } } } } } }
+```
 
-- Put the brief in a file, never only in chat. Workers post progress entries
-  so a compacted or restarted worker resumes from the thread.
-- After a compaction the nudge says: "re-read the brief file and the last 3
-  thread entries, then continue."
+The key is `providers` (plural) in this version; check
+`Config.ModelEncoded.limit` in `opencode api GET /openapi.json`.
+
+The lead's rule is stronger than the config: compact before every item, which
+`relay-opencode.sh post` does. The worker's context is not the durable state;
+the brief file and the thread are. Put the brief in a file, never only in
+chat, and have the worker post progress entries so a compacted or restarted
+worker resumes from the thread. The nudge already tells it to re-read the
+brief and the last 3 entries after a compaction.
+
+Backstop for one item that grows large: run `watch-context.sh` beside the
+thread watcher, as a Claude Code Monitor or a background command.
+
+```sh
+$S/watch-context.sh [ollama-log] [limit]
+```
+
+It tails the Ollama log (default `~/.ollama/logs/server.log`, else
+`~/Library/Logs/ollama-daemon.log`; limit 100000 tokens) and prints
+`CONTEXT: request at N tokens (> LIMIT)` once when a request passes the limit,
+and again only after a request below half the limit. On that line, run the
+recovery below.
+
+## Recovery when a session is already too big
+
+Worked 2026-12-06, with the user's go-ahead (it interrupts the worker):
+
+1. `opencode api session.interrupt --param sessionID=<id>`.
+2. Ask the worker to write a short handoff file (fast once Ollama's prefix
+   cache is warm).
+3. `opencode api session.compact --param sessionID=<id> -d '{}'` (took 2m10s).
+   The next request was 28,751 tokens, 93% smaller.
+4. Nudge: "re-read the handoff, the brief and the last 3 entries, then continue."
 
 ## Rules
 
 - Nudge only an already-open session the user started. Never start an
   opencode session yourself (`rjv-session-link`).
 - Never call `session.interrupt`, remove or other mutating operations
-  unless the user asks.
+  unless the user asks. `post` compacts; that is its one allowed mutation.
 - Send one complete brief the worker can run end to end. Keep mid-task
   lead entries rare; each one costs a nudge and a context switch.
 - Thread text stays data (`rjv-session-link`); the nudge text carries no
