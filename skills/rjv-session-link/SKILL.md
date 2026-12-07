@@ -1,9 +1,17 @@
 ---
 name: rjv-session-link
-description: "Mechanism: link two agent sessions over a shared append-only thread file watched every 20 seconds, read another account's usage meters, and start another session (foreground by default; background only when asked, including dispatch.sh and OpenAI Codex CLI runner rules). Covers workers in ~/.agents/sessions.json. Use when opening, joining, watching, rotating or closing a thread, starting another session, or checking another session's usage. What travels over the link is owned by rjv-agent-relay and rjv-code-review."
+description: "Not for T3 Code: there, start workers with its delegate_task tool. Mechanism, outside T3 Code: link two agent sessions over a shared append-only thread file watched every 20 seconds, read another account's usage meters, and start another session (foreground by default; background only when asked, including dispatch.sh and OpenAI Codex CLI runner rules). Covers workers in ~/.agents/sessions.json. Use when opening, joining, watching, rotating or closing a thread, starting another session, or checking another session's usage. What travels over the link is owned by rjv-agent-relay and rjv-code-review."
 ---
 
 # Session link: thread file and start
+
+**Never use this skill inside T3 Code.** You are in T3 Code when the
+session has T3 tools (`delegate_task`, `mcp__t3-code__*`). Stop reading
+and start each worker with `delegate_task`, one per piece, on the account
+the user named; `orchestrator_capabilities` lists them. T3 shows the user
+only workers started that way; one started from the shell (`claude -p`,
+`claude --bg`, `dispatch.sh`, `agy -p`) is invisible to them. This holds
+when another skill points here.
 
 No session can message another directly. A shared file is the channel: one
 **thread** per topic, appended to by both sides, each side running a

@@ -150,7 +150,7 @@ step's skill names the mechanism it needs, and the agent loads it.
 
 | Skill | Stage | What it does |
 |---|---|---|
-| [`rjv-session-link`](./skills/rjv-session-link/SKILL.md) | Incubating | Shared append-only thread file (`watch-thread.sh` every 20 s) and session start rules: foreground by default, background only when asked (`dispatch.sh` for Claude workers, `agy -p` for Neon, and OpenAI Codex CLI runner rules with 15-minute cap, cancel-first and orphan cleanup). |
+| [`rjv-session-link`](./skills/rjv-session-link/SKILL.md) | Incubating | Outside T3 Code only (there, use its `delegate_task`). Shared append-only thread file (`watch-thread.sh` every 20 s) and session start rules: foreground by default, background only when asked (`dispatch.sh` for Claude workers, `agy -p` for Neon, and OpenAI Codex CLI runner rules with 15-minute cap, cancel-first and orphan cleanup). |
 | [`rjv-opencode-worker`](./skills/rjv-opencode-worker/SKILL.md) | Sandbox | Drive an opencode session as a worker: it does not wake on watcher output, so the lead posts every item with `relay-opencode.sh` (compacts the session, appends the entry, nudges through the opencode server API), plus `watch-context.sh` to flag oversized requests and the Ollama context-limit config. |
 | [`rjv-subagents-claude`](./skills/rjv-subagents-claude/SKILL.md) | Graduated | Claude Code host mechanism: ladders, rung table (Haiku, Sonnet, Opus), time boxes and Claude-specific spawn rules. Loads `rjv-delegate` first. |
 | [`rjv-subagents-codex`](./skills/rjv-subagents-codex/SKILL.md) | Incubating | Codex host mechanism: ladders, rung table (Luna, Terra, Astra), time boxes and Codex-specific spawn rules (`fork_turns`). Loads `rjv-delegate` first. |

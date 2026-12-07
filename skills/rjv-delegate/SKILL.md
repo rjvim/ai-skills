@@ -22,7 +22,8 @@ stall on difficulty.
 
 - **Claude subagents**: `rjv-subagents-claude` (Haiku, Sonnet, Opus).
 - **Codex subagents**: `rjv-subagents-codex` (Luna, Terra, Astra).
-- **Other sessions**: `rjv-session-link` (shared thread file, dispatch).
+- **Other sessions or accounts**: inside T3 Code, its `delegate_task`
+  tool. Anywhere else, `rjv-session-link` (shared thread file, dispatch).
 
 ## 1. Do it yourself, or delegate
 
