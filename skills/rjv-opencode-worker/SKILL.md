@@ -23,14 +23,18 @@ is built in, so it cannot be forgotten (see Context and compaction).
 ```sh
 S=<this skill's dir>/scripts
 $S/relay-opencode.sh find   <thread-file>                    # session id
-$S/relay-opencode.sh status <session-id>                     # idle | running
+$S/relay-opencode.sh status <session-id>                     # idle | running, or an error
 $S/relay-opencode.sh post   <thread-file> <session-id> <file|-> [--no-compact]
 ```
 
 `post` waits until the session is idle (at most 15 min), compacts it, waits
 until idle again, appends the entry with the next number and the real
 `date`, then nudges. Done when it prints `posted entry N, nudged <id>`.
-`--no-compact` skips the compaction; use it only for a one-line reply.
+**Run `post` as a background command**: it can take 30 minutes, and a
+foreground command is cut off before that. A worker still busy after 15
+minutes, or an opencode that cannot be reached, ends it with an error and
+nothing posted; run the same `post` again later. `--no-compact` skips the
+compaction and posts even to a busy worker; use it only for a one-line reply.
 
 `nudge-opencode.sh <thread-file> <entry-number> [session-id]` is the nudge
 alone, for a lead entry written by hand. Done when it prints the message
@@ -38,13 +42,13 @@ JSON with `"delivery":"steer"`. `--dry-run` as the first argument prints the
 session id and the JSON and sends nothing.
 
 Re-nudge a stalled worker (still idle, same entry) with `nudge-opencode.sh
---again <thread-file> <entry-number>`; the same id is deduplicated, so a plain
-second nudge does nothing.
+--again <thread-file> <entry-number>`. It sends a fresh message id; a plain
+second nudge repeats the old id, which the API is meant to ignore.
 
 **Thread rule:** the opencode worker's join entry includes a line
 `session: <ses_id>` (its id is in `opencode api session.list` and the TUI).
-`find` and the nudge use the latest such line in the thread first. It owns
-the title matching as the fallback: the one session whose title contains the
+`find` and the nudge use the latest such line in the thread first. The
+fallback is title matching: the one session whose title contains the
 thread's folder name. Zero or several matches fail with the candidates
 listed; pass the id then. A title that only says `THREAD.md` does not
 count, because it could be another thread's session. The message id
@@ -110,8 +114,8 @@ $S/watch-context.sh [ollama-log] [limit]
 It tails the Ollama log (default `~/.ollama/logs/server.log`, else
 `~/Library/Logs/ollama-daemon.log`; limit 100000 tokens) and prints
 `CONTEXT: request at N tokens (> LIMIT)` once when a request passes the limit,
-and again only after a request below half the limit. On that line, run the
-recovery below.
+and again only after a request below half the limit. On that line, tell the
+user and ask to run the recovery below; it interrupts the worker.
 
 ## Recovery when a session is already too big
 

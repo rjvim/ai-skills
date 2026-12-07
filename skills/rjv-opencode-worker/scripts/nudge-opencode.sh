@@ -18,7 +18,7 @@ while :; do
 done
 F="${1:-}"; N="${2:-}"; SID="${3:-}"
 if [ "$FIND" = 1 ]; then N=find; fi
-[ -n "$F" ] && [ -n "$N" ] || { echo "usage: nudge-opencode.sh [--dry-run] <thread-file> <entry-number> [session-id]" >&2; exit 2; }
+[ -n "$F" ] && [ -n "$N" ] || { echo "usage: nudge-opencode.sh [--dry-run] [--again] <thread-file> <entry-number> [session-id]" >&2; exit 2; }
 [ -f "$F" ] || { echo "no such thread file: $F" >&2; exit 2; }
 F="$(cd "$(dirname "$F")" && pwd)/$(basename "$F")"   # absolute, so the message id is the same however the path was typed
 if [ -z "$SID" ]; then
