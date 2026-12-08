@@ -1,6 +1,6 @@
 ---
 name: rjv-progress-ticks
-description: "How-to: progress bars for a multi-task job, drawn from its markdown task table and shown on a schedule (default every 10 minutes). Use when the user asks for a progress bar, progress updates every N minutes, a regular status tick, or diligent tracking of work another session or agent is doing. The tracking table rules belong to the repo's own project skill; relay threads to rjv-session-link."
+description: "How-to: progress picture or bars for a multi-task job, drawn from its markdown task table and shown on a schedule (default every 10 minutes). Use when the user asks for a progress bar, progress updates every N minutes, a regular status tick, or diligent tracking of work another session or agent is doing. The tracking table rules belong to the repo's own project skill; relay threads to rjv-session-link."
 ---
 
 # Progress ticks
@@ -39,6 +39,37 @@ every row's cell starts with or contains one of these words.
 
 ## 3. Draw once
 
+| Where the user reads you | Draw |
+|---|---|
+| T3 Code (the `html_render` tool exists) | the picture, 3a |
+| a terminal or any other chat | the text bars, 3b |
+
+### 3a. The picture (T3 Code)
+
+A big count, one bar split by stage, a key with the numbers, and under
+"Working now" one line per worker with a chip for each piece: a tick for
+done, a dot for ready to check, a dashed edge for being worked on.
+
+```sh
+<this skill's dir>/scripts/picture.py <tasks.md> "<id-regex>" <out.html> \
+  --noun "components checked" --note "71 gaps found so far"
+```
+
+Two more table columns make it useful, both optional: `Who` (the worker
+or model) and `Items` (the row's pieces, with commas). Put `+` before an
+item that is done and `~` before one that is ready to check. `--note`
+carries one live number the job is about.
+
+Then pass the file to `html_preview` and give its `contentHeight` to
+`html_render`. The picture says the numbers, so the reply is one bold
+line with what changed. Done when the picture shows in the chat.
+
+When the states can be read from the repo (a file exists, a commit has
+it), write a small script in the job's folder that updates the table
+first, and run it before `picture.py`.
+
+### 3b. The text bars
+
 ```sh
 <this skill's dir>/scripts/progress.sh [--thread <THREAD.md>] \
   "<title>|<tasks.md>|<id-regex>|all" \
@@ -64,8 +95,9 @@ names another interval. Its prompt:
 ```text
 Progress tick. First, if a report arrived (relay thread, agent result)
 that the task table does not yet show, update those rows and commit.
-Then run: <the exact progress.sh command from step 3> and show its
-output in a code block, with one bold line on top saying what changed
+Then run: <the exact command from step 3>. Picture: html_preview, then
+html_render with its contentHeight. Text bars: show the output in a code
+block. Either way, with one bold line on top saying what changed
 since the last tick (bars that moved, or the count of commits) (or "No change since the last update."), plus any
 open N items waiting on the user. Nothing else.
 ```

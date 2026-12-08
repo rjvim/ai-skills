@@ -87,7 +87,7 @@ code, and add an independent reviewer when the build is high stakes.
 | [`rjv-fast-code`](./skills/rjv-fast-code/SKILL.md) | Incubating | User-invoked (`/rjv-fast-code`) shortcut for `rjv-work-plan`'s `simple` lane (`SIMPLE-LANE.md`): one scoped change, smoke checks only, shipped and seen live. |
 | [`rjv-spec-driven`](./skills/rjv-spec-driven/SKILL.md) | Graduated | The durable-truth layer on top of `rjv-work-plan`: acceptance-criteria specs (`_docs/features/<area>/spec.md`) with test-backed status, glossaries (`CONTEXT.md`), immutable ADRs, two-axis (Spec + Standards) diff review, and `check_spec_coverage.py`. |
 | [`rjv-gated-build`](./skills/rjv-gated-build/SKILL.md) | Graduated | Adversarial multi-agent construction for high-stakes builds: independent reviewer grilling every slice to an explicit `APPROVED`, role casting (`CASTING.md`), spec-grilled-before-code, anchor doc (`ANCHOR-DOC.md`), and drop-safe runtime (`RUNTIME.md`). |
-| [`rjv-progress-ticks`](./skills/rjv-progress-ticks/SKILL.md) | Sandbox | Progress bars drawn from a job's markdown task table (stage read from each row's State words), shown on a schedule, every 10 minutes by default; the table is updated from each report before the bars are drawn. |
+| [`rjv-progress-ticks`](./skills/rjv-progress-ticks/SKILL.md) | Sandbox | A progress picture (T3 Code) or text bars (terminal) drawn from a job's markdown task table (stage read from each row's State words), shown on a schedule, every 10 minutes by default; the table is updated from each report before it is drawn. |
 
 ## Step 4. Test and review
 
