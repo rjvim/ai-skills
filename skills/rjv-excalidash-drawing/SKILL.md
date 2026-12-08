@@ -23,7 +23,8 @@ Rules for Plus, measured 2026-12-08:
 
 - **Change a board with PATCH on its content, sending only the changed
   elements.** Raise each one's `version`, set a new `versionNonce` and
-  `updated`. The higher version wins and unsent elements stay.
+  `updated`. The higher version wins and unsent elements stay. The change
+  shows up in the user's open tab without a refresh.
 - **Never PUT content to a board the user has drawn on.** PUT replaces
   the whole board and drops what it does not list. Use it only to fill a
   board you just created.
@@ -37,8 +38,9 @@ Rules for Plus, measured 2026-12-08:
   session. Plus has no documented restore endpoint.
 - Where the rest of this skill says `excalidash` MCP, `live.mjs`,
   `excalidash.test`, `start.sh`, `board_history` or `import-excalidraw.sh`,
-  that is the paused local setup. The README says whether the kit's
-  scripts save to Plus yet; until it does, do not run a board script's push.
+  that is the paused local setup. The kit's board scripts and `kit.py
+  changes|sync|patch|undo|restore` save to Plus; the README lists the few
+  that do not yet.
 
 The drawing rules below (grid, arrows, notes, colours, checks, keeping
 the user's edits) apply on Plus unchanged.
