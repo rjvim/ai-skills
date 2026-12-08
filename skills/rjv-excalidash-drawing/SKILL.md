@@ -163,12 +163,12 @@ One `draw_scene` call per zone, `mode=append`. Element ids are
 | Sticky note | kit `sticky(x, y, text, kind)`, library `Note / <Kind>`: a 200 px square, no outline, slight tilt, text bound inside |
 | Annotation | kit `annotate(x, y, text, target_x, target_y, kind)`, library `Annotation / <Kind>`: loose text plus a bent arrow, both in the kind's colour |
 | Flow between screens or steps | kit `arrow(...)`, library `Arrow / Straight`: straight |
-| Decision branch | kit `elbow_arrow(...)`, library `Arrow / Decision`: straight segments with sharp right-angle corners (never smoothed into a curve); label `yes` / `no` or 1 to 3 words |
+| Decision branch | kit `elbow_arrow(...)`, library `Arrow / Decision`: straight segments with right-angle bends and soft, rounded corners (never sharp, never one long curve); label `yes` / `no` or 1 to 3 words |
 | Annotation pointer | kit `bent_arrow(...)`, library `Arrow / Curved`: curved, in the note kind's colour; the only curved arrow, used only from a sticky note |
 | Zone frame | a large `rect`, then `update_element` with `{"strokeStyle":"dashed","backgroundColor":"transparent"}` |
 | Title | `text title 80,40 size=28 color=black '...'` |
 
-**Pick the arrow by its job:** straight for flow, a bent (right-angled, not curved) elbow for a
+**Pick the arrow by its job:** straight for flow, a bent elbow (right angles with rounded corners) for a
 decision branch, curved only for annotations (an arrow tying a sticky
 note to what it is about). Every flowchart, journey board and UX flow
 uses straight and bent arrows only; a curved arrow anywhere else is a
@@ -188,6 +188,14 @@ Note kinds, one colour each, never mixed on one note:
 | risk | pink `#ffc9c9` | red `#e03131` |
 | decision | green `#b2f2bb` | green `#2f9e44` |
 | info | blue `#a5d8ff` | blue `#1971c2` |
+
+**Rounded bends on Plus** (Rajiv, 2026-12-08: "rounded and softer.. not
+sharp"): set `elbowed: true` on the arrow. Plus then picks its own route,
+which can cross notes, so in a second update send `x`, `y`, `points` and
+`fixedSegments` (`{index, start, end}` for each middle segment, where
+`index` is the segment's end point) to hold it in the gaps between boxes.
+The kit's `elbow_arrow` still draws sharp corners; change it there before
+the next kit board is drawn.
 
 **Never use `mode=wipe` unless the user asks for an empty board.** It
 deletes the user's hand-drawn work with yours.
