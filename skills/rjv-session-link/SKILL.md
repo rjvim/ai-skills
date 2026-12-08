@@ -8,10 +8,11 @@ description: "Not for T3 Code: there, start workers with its delegate_task tool.
 **Never use this skill inside T3 Code.** You are in T3 Code when the
 session has T3 tools (`delegate_task`, `mcp__t3-code__*`). Stop reading
 and start each worker with `delegate_task`, one per piece, on the account
-the user named; `orchestrator_capabilities` lists them. T3 shows the user
-only workers started that way; one started from the shell (`claude -p`,
-`claude --bg`, `dispatch.sh`, `agy -p`) is invisible to them. This holds
-when another skill points here.
+the user named; `orchestrator_capabilities` lists them. The user must be
+able to see every worker: T3's side window lists the ones `delegate_task`
+starts, and leaves out any started from the shell (`claude -p`,
+`claude --bg`, `dispatch.sh`, `agy -p`). This holds when another skill
+points here.
 
 No session can message another directly. A shared file is the channel: one
 **thread** per topic, appended to by both sides, each side running a
@@ -66,9 +67,12 @@ limits. `scripts/dispatch.sh` wraps it; `D=<topic folder>/dispatch`.
 
 1. `dispatch.sh start $D <name> <config-dir> <cwd> <brief> [model]`. `<cwd>`
    must be a folder that account already trusts. Done when it prints `started`.
-   The worker starts in `acceptEdits`: it edits files freely and asks
-   before shell commands, which reaches you as `BLOCKED`. There is no
-   mode that skips permission prompts; `BLOCKED` is handled in step 3.
+   The worker follows its account's own permission setting. Where that
+   setting asks, the prompt reaches you as `BLOCKED`, handled in step 3.
+   **Warning:** on an account the user has set to skip prompts, the worker
+   runs commands with no prompt. Tell the user so before the first start
+   on that account. To make one start ask, whatever the account says, set
+   `DISPATCH_PERMISSION_MODE=acceptEdits` (or `default`, `plan`).
 2. `dispatch.sh watch $D` under Monitor, 30-minute timeout, re-armed on
    expiry. One watcher covers every worker in `$D`. A second `watch` on
    `$D` replaces the first, and `start` refuses a name that is still

@@ -76,8 +76,11 @@ state. Leave the boxes empty and say in one line that nothing was run.
 
 **Journeys get a screenshot**, immediately under the checkboxes, captioned
 with the journey label. Take it with your browser-automation tool
-(`agent-browser screenshot` against the running app; the project's docs
-give the local login), or use one the user provides. When the real screen
+(`agent-browser screenshot` against the running app), or use one the user
+provides. Sign in without reading a password: reuse a signed-in browser
+session, a saved login (`agent-browser auth login <name>`) or the project's
+own dev sign-in. With none of these, ask the user to sign in once in that
+browser. When the real screen
 will not render locally, follow `rjv-replica-screenshot`; it owns the
 honesty rules and the label for a replica.
 

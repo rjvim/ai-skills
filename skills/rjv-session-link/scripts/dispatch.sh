@@ -18,12 +18,13 @@
 #                             options), at most 3 times an hour, then GAVE-UP
 #   STALLED <name>            idle 5 min with no QUESTION or DONE since its last message: nudged once to carry on
 #
-# Permission mode: workers start in acceptEdits (edits allowed, shell commands still ask, which shows as BLOCKED).
-# DISPATCH_PERMISSION_MODE may be default, acceptEdits or plan. A mode that skips permission prompts is not offered.
+# Permission mode: a worker follows its account's own setting (permissions.defaultMode in <config-dir>/settings.json).
+# On an account the user set to skip prompts, the worker does not ask. This script never turns that on itself.
+# DISPATCH_PERMISSION_MODE may be account, default, acceptEdits or plan; the last three override the account for one start.
 set -u
 cmd=${1:-}; [ $# -gt 0 ] && shift
-mode=${DISPATCH_PERMISSION_MODE:-acceptEdits}
-case "$mode" in default|acceptEdits|plan) ;; *) echo "bad DISPATCH_PERMISSION_MODE: $mode (use default, acceptEdits or plan)"; exit 2 ;; esac
+mode=${DISPATCH_PERMISSION_MODE:-account}
+case "$mode" in account|default|acceptEdits|plan) ;; *) echo "bad DISPATCH_PERMISSION_MODE: $mode (use account, default, acceptEdits or plan)"; exit 2 ;; esac
 load() { # read cfg, cwd and sid from a session.env as plain data, never run it as shell code
   cfg='' cwd='' sid=''
   while IFS='=' read -r k v; do
@@ -32,7 +33,7 @@ load() { # read cfg, cwd and sid from a session.env as plain data, never run it 
 }
 agents() { CLAUDE_CONFIG_DIR=$1 claude agents --json --all 2>/dev/null; }
 row() { # cfg sid -> "pid status"
-  agents "$1" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{const a=JSON.parse(s).find(x=>x.sessionId===process.argv[1]);console.log(a?`${a.pid||0} ${a.status||"gone"}`:"0 gone")}catch{console.log("? ?")}})' "$2"
+  agents "$1" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{const a=JSON.parse(s).find(x=>x.sessionId===process.argv[1]);console.log(a?`${a.pid||0} ${a.state==="blocked"?"blocked":a.status||"gone"}`:"0 gone")}catch{console.log("? ?")}})' "$2"
 }
 deliver() { # dir name text: the worker gets <text> as its next message, conversation intact
   w=$1/$2; load "$w/session.env"
@@ -54,7 +55,8 @@ start)
   fi
   mkdir -p "$w"; : >> "$w/report.md"
   prompt="You are a worker dispatched by the lead session. Your brief: $brief (read it in full first). Report by appending one line at a time to $w/report.md: 'PROGRESS: <what>' at each milestone, 'QUESTION: <one question for the user, answerable as it stands>' when you need a decision, then end your turn (the answer arrives as your next message), and 'DONE: <branch head, result path, one line>' when finished. Never wait in a loop, never poll a file for the answer."
-  set -- --bg --name "$name" --permission-mode "$mode"
+  set -- --bg --name "$name"
+  [ "$mode" = account ] || set -- "$@" --permission-mode "$mode"
   [ -n "$model" ] && set -- "$@" --model "$model"
   out=$(cd "$cwd" && CLAUDE_CONFIG_DIR=$cfg claude "$@" "$prompt" 2>&1)
   short=$(printf '%s\n' "$out" | sed -n 's/^backgrounded · \([0-9a-f]*\).*/\1/p' | head -1)
@@ -123,5 +125,5 @@ status|watch)
     [ "$cmd" = status ] && exit 0
     sleep "$every"
   done ;;
-*) sed -n '2,22p' "$0"; exit 2 ;;
+*) sed -n '2,23p' "$0"; exit 2 ;;
 esac

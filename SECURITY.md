@@ -21,7 +21,7 @@ line only when the line is safe as written, and the reason says why
 
 | Rule | What it catches | Do instead |
 |---|---|---|
-| permission-bypass | `bypassPermissions`, `--dangerously-skip-permissions`, `--yolo`, approvals set to never | Start in a mode that asks, and do not offer a mode that skips prompts. |
+| permission-bypass | `bypassPermissions`, `--dangerously-skip-permissions`, `--yolo`, approvals set to never | Start in a mode that asks, or pass no mode so the account's own setting applies, with a warning in the skill. Never pass or offer a mode that skips prompts. |
 | kill-by-pattern | `pkill`, `killall` | Record the PIDs your run starts and `kill` only those. |
 | rm-wildcard | `rm -r` on a wildcard or a variable | Delete one checked path. A variable is fine only for a `mktemp` folder you made. |
 | source-file-as-code | `. file` or `source file` in a script | Read the file as data: `while IFS='=' read -r k v` with a `case` on known keys. |
