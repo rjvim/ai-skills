@@ -109,6 +109,7 @@ waiting to subagents and other sessions.
 | Skill | Stage | What it does |
 |---|---|---|
 | [`rjv-delegate`](./skills/rjv-delegate/SKILL.md) | Sandbox | Shared delegation policy so the big model is spent only on judgment: when to do it yourself, splitting, briefs, time boxes and the 2x hard limit, scripts over agents, machine hygiene, parallel limits, watching slow work off the main thread, unattended runs and checking results. |
+| [`rjv-task-list`](./skills/rjv-task-list/SKILL.md) | Sandbox | One durable task list per repo ([Beads](https://github.com/gastownhall/beads)) shared by the lead, its workers and later sessions in any agent: private setup, one named worker per task, claim, check, close, and a picture of the list in T3 Code (`scripts/picture.py`). |
 | [`rjv-agent-relay`](./skills/rjv-agent-relay/SKILL.md) | Incubating | Lead a long job across agent sessions: split into parts, track them in `PLAN.md`, write each part's seven-line brief (one worktree and branch per worker), check every result yourself, and merge from the lead over `rjv-session-link`. |
 
 ## Step 6. Show the work
