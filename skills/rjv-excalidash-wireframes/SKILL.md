@@ -141,7 +141,9 @@ login" board). Build every journey board the same way:
    or the same type and size within 40 px (duplicates). Push only when
    the check passes and print its result. Never read the whole board
    back to verify; the merge reports what it changed.
-7. **Make a big board navigable from far out.** Each section zone is a
+7. **Make a big board navigable from far out.** Every section background is
+   locked and behind everything else, so the user can click, select and
+   drag what is inside it. Each section zone is a
    plain rectangle at opacity 30, first in the element list, one colour
    per section, neighbours never the same colour. Never use a frame:
    frames clip the arrows that cross sections. A small board map at the
