@@ -1,9 +1,49 @@
 ---
 name: rjv-excalidash-drawing
-description: "How-to: draw free-form diagrams on the local ExcaliDash board (excalidash.test) through the excalidash MCP: placed boxes, sticky notes, callouts, annotations and arrows, checked by geometry. Triggers: excalidash, excalidraw, whiteboard, draw it on the board, sketch this, sticky notes, annotate the diagram, open or import an .excalidraw file. Screens, wireframes and journey boards belong to rjv-excalidash-wireframes; status or code decision charts to rjv-decision-flowchart; text diagrams for a terminal, README or chat to rjv-monochart."
+description: "How-to: draw free-form diagrams on the user's Excalidraw Plus boards (the local ExcaliDash board is paused): placed boxes, sticky notes, callouts, annotations and arrows, checked by geometry. Triggers: excalidash, excalidraw, Excalidraw Plus, whiteboard, draw it on the board, sketch this, sticky notes, annotate the diagram, open or import an .excalidraw file. Screens, wireframes and journey boards belong to rjv-excalidash-wireframes; status or code decision charts to rjv-decision-flowchart; text diagrams for a terminal, README or chat to rjv-monochart."
 ---
 
-# Free drawing on ExcaliDash
+# Free drawing on Excalidraw
+
+## Where the boards are: Excalidraw Plus, for the trial
+
+From 2026-12-08 until the trial ends (about 2026-12-22), every board is on
+Excalidraw Plus. **Never start local ExcaliDash, push to it or edit its
+boards until the user says so.** When the trial ends, ask the user
+whether to stay on Plus before drawing anything.
+
+| Thing | Where |
+|---|---|
+| Board links | the table in `~/Projects/RJVIM/excalidash-kit/notes/README.md` |
+| MCP server | `excalidraw` (`https://api.excalidraw.com/api/v1/mcp`) |
+| REST API | `https://api.excalidraw.com/api/v1`, bearer key |
+| Key | `~/.excalidraw-plus-key`; never print it, commit it or pass it as a command argument |
+
+Rules for Plus, measured 2026-12-08:
+
+- **Change a board with PATCH on its content, sending only the changed
+  elements.** Raise each one's `version`, set a new `versionNonce` and
+  `updated`. The higher version wins and unsent elements stay.
+- **Never PUT content to a board the user has drawn on.** PUT replaces
+  the whole board and drops what it does not list. Use it only to fill a
+  board you just created.
+- Delete by sending the element with `isDeleted: true` and a higher version.
+- Plus replaces ids that are not its own 21-character kind, so a kit id
+  lives in `customData.kitId`. Match on that.
+- Every element needs an `index` string. Bound text and bound arrows must
+  point back at their box, or the whole write is refused with a 400.
+- A write takes about 3 s on a 900-element board. Batch a change into one PATCH.
+- Save the board's content to a local file before the first write of a
+  session. Plus has no documented restore endpoint.
+- Where the rest of this skill says `excalidash` MCP, `live.mjs`,
+  `excalidash.test`, `start.sh`, `board_history` or `import-excalidraw.sh`,
+  that is the paused local setup. The README says whether the kit's
+  scripts save to Plus yet; until it does, do not run a board script's push.
+
+The drawing rules below (grid, arrows, notes, colours, checks, keeping
+the user's edits) apply on Plus unchanged.
+
+## How we draw
 
 The user draws with you on one live board. You place every shape
 yourself with `draw_scene`, so the drawing can hold sticky notes,
@@ -16,7 +56,7 @@ to draw; a Sonnet subagent (layout and screens) or Haiku subagent
 (restyles, bulk kit edits) does the drawing, briefed with this skill.
 The lead edits directly only for a one-element fix.
 
-The board is ExcaliDash, self-hosted on the user's Mac:
+The paused local setup is ExcaliDash, self-hosted on the user's Mac:
 
 | Thing | Where |
 |---|---|
@@ -60,7 +100,10 @@ have no script.
 
 ## 1. Board up
 
-Run `curl -sk -o /dev/null -w '%{http_code}' https://excalidash.test/api/health`.
+On Plus: list the `excalidraw` MCP's scenes, or GET `/scenes` with the
+key. Done when the board is in the list.
+
+Local ExcaliDash, only after the user un-pauses it: run `curl -sk -o /dev/null -w '%{http_code}' https://excalidash.test/api/health`.
 Anything but 200: ask the user to run `./start.sh` in the app folder
 (there is no login service; it stops on reboot).
 
@@ -68,6 +111,8 @@ Done when health returns 200.
 
 ## 2. Pick the board
 
+- On Plus: a new drawing is `create_scene` with a name in the user's words;
+  an existing one is in the README's table. The rest of this list is local.
 - New drawing: `create_board` with a name in the user's words.
 - Existing drawing: `list_boards` for its id, then `kit.py changes`.
 - A `.excalidraw` file from disk: run `scripts/import-excalidraw.sh <file> '<name>'`.

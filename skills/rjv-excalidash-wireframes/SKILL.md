@@ -1,9 +1,14 @@
 ---
 name: rjv-excalidash-wireframes
-description: "How-to: draw hand-drawn UI wireframes and journey boards on the local ExcaliDash board: web and mobile screens in shells from the kit, and product flows where every user-facing step is a screen, laid out as sections and rows. Triggers: wireframe, mockup, screens, mobile screen, web page layout, journey flow, user journey, onboarding flow, sign-up flow, UI kit. Board mechanics (start, push live, never close the tab) belong to rjv-excalidash-drawing; status or code decision charts belong to rjv-decision-flowchart."
+description: "How-to: draw hand-drawn UI wireframes and journey boards on the user's Excalidraw Plus boards: web and mobile screens in shells from the kit, and product flows where every user-facing step is a screen, laid out as sections and rows. Triggers: wireframe, mockup, screens, mobile screen, web page layout, journey flow, user journey, onboarding flow, sign-up flow, UI kit. Board mechanics (start, push live, never close the tab) belong to rjv-excalidash-drawing; status or code decision charts belong to rjv-decision-flowchart."
 ---
 
-# Wireframes and journey boards on ExcaliDash
+# Wireframes and journey boards
+
+**Boards are on Excalidraw Plus until the trial ends (about 2026-12-22);
+local ExcaliDash is paused.** `rjv-excalidash-drawing` opens with where the
+boards are and how to write to them safely. Where this skill says
+"push live", follow those rules.
 
 Screens drawn the way the user sketches by hand, and product flows
 built from those screens. Board mechanics (health check, picking a

@@ -139,8 +139,8 @@ When a system, flow or screen is easier to see than to read, draw it.
 |---|---|---|
 | [`rjv-monochart`](./skills/rjv-monochart/SKILL.md) | Graduated | Draw a system as a terminal-native text diagram (topology or flow) using box-drawing rails, `▼` arrows and leaf state markers via `PLAN -> DRAW -> VERIFY`. |
 | [`rjv-decision-flowchart`](./skills/rjv-decision-flowchart/SKILL.md) | Sandbox | Draw a one-page PDF decision flowchart: a field's values, then a sub-field's values in labelled groups, each ending in one outcome; built from a JSON spec by `scripts/build.py`. |
-| [`rjv-excalidash-drawing`](./skills/rjv-excalidash-drawing/SKILL.md) | Incubating | Draw free-form diagrams on the local ExcaliDash board through its MCP: grid plan, one zone per pass, sticky notes and callouts, geometry check; imports `.excalidraw` files. |
-| [`rjv-excalidash-wireframes`](./skills/rjv-excalidash-wireframes/SKILL.md) | Sandbox | Hand-drawn UI wireframes and journey boards on ExcaliDash: kit, web and mobile shells, every step a screen, sections and rows, numbering, draw only from the user's notes. |
+| [`rjv-excalidash-drawing`](./skills/rjv-excalidash-drawing/SKILL.md) | Incubating | Draw free-form diagrams on Excalidraw Plus (local ExcaliDash paused during the trial): grid plan, one zone per pass, sticky notes and callouts, geometry check; imports `.excalidraw` files. |
+| [`rjv-excalidash-wireframes`](./skills/rjv-excalidash-wireframes/SKILL.md) | Sandbox | Hand-drawn UI wireframes and journey boards on Excalidraw Plus: kit, web and mobile shells, every step a screen, sections and rows, numbering, draw only from the user's notes. |
 
 ## Mechanisms
 

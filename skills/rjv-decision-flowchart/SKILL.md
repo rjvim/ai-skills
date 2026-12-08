@@ -79,5 +79,5 @@ Done when every box is ticked.
 
 ## Same chart on the whiteboard
 
-Plan with step 1, then draw it on ExcaliDash with rjv-excalidash-drawing,
+Plan with step 1, then draw it on Excalidraw Plus with rjv-excalidash-drawing,
 keeping the same top-to-bottom shape.
