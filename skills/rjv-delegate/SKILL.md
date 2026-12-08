@@ -1,6 +1,6 @@
 ---
 name: rjv-delegate
-description: "How-to: delegate work so the big model is spent only on judgment. Use at the start of any task with legwork (recon, edits, logs, reviews, QA, screenshots, waiting on builds) and before launching any subagent or other session. Owns when to do it yourself, splitting, the brief, time boxes and the 2x stop, scripts over agents, parallel limits, watching slow work off the main thread, unattended runs and checking results. Triggers: delegate, subagent, fan out, which model, save tokens, time budget, waiting on a build or deploy, blocked main thread, overnight run."
+description: "How-to: delegate work so the big model is spent only on judgment. Use at the start of any task with legwork (recon, edits, logs, reviews, QA, screenshots, waiting on builds) and before launching any subagent or other session. Owns when to do it yourself, which agy (Gemini) model to use and checking its usage first, splitting, the brief, time boxes and the 2x stop, scripts over agents, parallel limits, watching slow work off the main thread, unattended runs and checking results. Triggers: delegate, subagent, fan out, which model, save tokens, time budget, waiting on a build or deploy, blocked main thread, overnight run, agy, Gemini, Neon, Argon, Carbon, Hydrogen, usage limits."
 ---
 
 # Delegate: spend the big model on judgment
@@ -74,6 +74,40 @@ or `rjv-subagents-codex`).
   to any model. Code that handles them is fine; the values are not.
 - **A forwarder goes cheapest.** A subagent whose only job is one shell
   call to another agent runs on the cheapest rung.
+
+### Gemini workers through agy (Antigravity CLI)
+
+Starting an agy run follows `rjv-session-link` (only when the user asks
+in this session, or the plan's Cast names it). This table picks the
+model once you do.
+
+| Model (agy `--model`) | Like | Use for | Never |
+|---|---|---|---|
+| Neon: `Gemini 4 Neon (Medium)` | Sonnet | code and fixes from a written brief, bulk build work; the default agy coder | high effort unasked |
+| Argon: `gemini-pro-orchestrator-argon` (no `--effort`) | Opus | code reviews; a main agent that picks its own subagents | legwork |
+| Carbon: `Gemini 4 Carbon (Medium)` | Fable | design reviews the user or the plan names, as the main agent, working alone | subagent, code review, legwork |
+| Hydrogen: `Gemini 4 Hydrogen (Low)` | Haiku | subagents, routine edits, test runs, quick checks | judgment |
+| agy's Claude Opus or Sonnet 5.5 | same | Claude-grade work (reviews, skill writing) before spending Claude Code limits; separate "Claude and GPT" meter | |
+
+- **Medium effort** unless the user asks for more. Every brief says its
+  subagents use Hydrogen.
+- **One agy run at a time per lead session.** Parallel only for build
+  work the user authorised, on Neon or Hydrogen.
+- Run: `agy -p "Read <brief.md> in full and follow it exactly." --model
+  "<model>" --add-dir <brief dir>` as a background command from the
+  target repo (flags per `rjv-session-link`). Name the model in the report.
+
+**Check usage before every agy run.** Read the meters with
+`agy -p /usage --model "Gemini 4 Hydrogen (Low)"` (it costs almost
+nothing), then:
+
+1. Gemini 5-hour meter under 25% left: wait for its reset, or use
+   agy's Claude models on their own meter.
+2. Gemini weekly meter behind pace (percent left below the share of the
+   week left): start nothing without the user's yes, and say the numbers.
+3. Read the meters again when the run ends. Report the change with the
+   result, so cost per model builds up.
+4. The user questions a running job's cost: stop it at once, rerun smaller.
 
 ## 4. Write the brief
 
