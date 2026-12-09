@@ -34,8 +34,11 @@ One folder per repo, every path absolute:
 RELAYS.md row:
 
 ```
-| PR | Author | Channel | Thread ts | SHA reviewed | Last read ts | Waiting on | State |
+| PR | Author | Channel | Thread ts | SHA reviewed | Last read ts | Waiting on | ETA | Next check | Step | State |
 ```
+
+`ETA` is the time the author gave, or `-`. `Next check` is when the
+watch next reads this row. `Step` is the backoff step, 0 to 4.
 
 State is one of `waiting-author`, `waiting-user`, `re-review`, `ready`,
 `closed`. Closed rows move to a `## Closed` list. Never keep a second
@@ -75,17 +78,40 @@ Did: <what you did about it, or "nothing needed">
    RELAYS.md.
    Done when the row, the state block and Slack agree.
 
-4. **Watch.** While any row is open, re-read every open thread every
-   15 minutes from its last read ts, plus the PR's head SHA and state.
-   In Claude Code, schedule it with a recurring job (cron or `/loop`);
-   in Codex, a background loop. One watch job covers every open row.
-   Done when the job is scheduled and RELAYS.md says when it last ran.
+4. **Watch with backoff.** One recurring job runs every 15 minutes
+   (Claude Code: cron or `/loop`; Codex: a background loop) and reads
+   only the rows whose `Next check` has passed: the Slack thread from
+   its last read ts, plus the PR's head SHA and state.
+   - **Ask for an ETA.** Every post that leaves the author something to
+     do ends with one question: when they expect to do it. Ask once
+     per piece of work; never ask again while an ETA stands.
+   - **An ETA sets the clock.** Set `Next check` to the ETA plus 15
+     minutes, and post nothing in the thread before it.
+   - **No ETA: back off.** After each check with nothing new, step up:
+
+     | Step | Next check after |
+     |---|---|
+     | 0 | 15 min |
+     | 1 | 30 min |
+     | 2 | 1 hour |
+     | 3 | 2 hours |
+     | 4 | 4 hours, the cap |
+
+   - **Any new reply or push resets** the row to step 0.
+   - **Nudge at most once.** An ETA passed with nothing new, or step 4
+     reached with no reply: post one short nudge that asks for a new
+     ETA. After that, no more posts until the author replies; tell the
+     user the row is stuck.
+   - Checks run 9 am to 9 pm in the author's time zone; a `Next check`
+     outside that moves to 9 am.
+   Done when the job is scheduled and every open row has a `Next check`.
 
 5. **Act on each new reply.** Append an `in` entry first, then walk
    this table, top row first. Append an `out` entry for what you post.
 
    | The reply says | Do |
    |---|---|
+   | Gives an ETA | Set `ETA` and `Next check`. Post nothing. |
    | New commits pushed | Re-review from the last SHA (`rjv-code-review`, follow-up rounds). Post the result in the same thread. |
    | A question the code answers | Answer it in the thread, with the file or behaviour named. |
    | A question only the user can answer | Ask the user as an N item. Post the answer once you have it. |
@@ -119,6 +145,8 @@ Checked:
 • <what is wrong, where, why it matters>
 
 Not tried on screen: <what was not run>.
+
+When do you expect to <the next thing they owe>?
 ```
 
 A follow-up round names the old findings as fixed, open or withdrawn,
