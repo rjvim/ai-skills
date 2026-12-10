@@ -1,6 +1,6 @@
 ---
 name: rjv-gated-build
-description: "How-to: run an adversarial multi-agent gated build where an independent reviewer approves each slice. Use automatically for financial/money, production-safety, security, destructive, high-blast-radius, zero-debt, multi-agent, or phase-reviewed builds—even when the user never says 'gated build'. Composes with rjv-work-plan, rjv-spec-driven and rjv-delegate. Triggers: gated build, grill each step, adversarial review, overnight run, high-stakes build, human QA gate, repeated review rejections."
+description: "How-to: run an adversarial multi-agent gated build where an independent reviewer approves each slice. Use automatically for financial/money, production-safety, security, destructive, high-blast-radius, zero-debt, multi-agent, or phase-reviewed builds—even when the user never says 'gated build'. Not for experiments, prototypes or study pages: those get one review round and no APPROVED. Composes with rjv-work-plan, rjv-spec-driven and rjv-delegate. Triggers: gated build, grill each step, adversarial review, overnight run, high-stakes build, human QA gate, repeated review rejections."
 ---
 
 # Gated build: adversarial multi-agent construction
@@ -9,6 +9,10 @@ For work where being *plausibly wrong* is expensive. One agent cannot reliably
 catch its own errors, because the blind spot that produced the bug also reviews
 it. Quality comes from **independence**: a second agent whose job is NO-AGREE,
 grilling every step to an explicit APPROVED.
+
+**Not for experiments.** An experiment, prototype or study page gets one review
+round: fix the must-fix findings (accessibility, a defect a user sees), put the
+rest in a backlog file, and close. No APPROVED, no second round.
 
 Economics: compress everything agents read (specs, notes, grill prompts) so you
 can afford a second agent to disagree. Efficiency funds redundancy.
