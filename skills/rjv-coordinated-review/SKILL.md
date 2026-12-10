@@ -68,14 +68,19 @@ Did: <what you did about it, or "nothing needed">
    own review skills). Note the head SHA you reviewed.
    Done when every finding has a severity and you have a SHA.
 
-2. **Open the thread.** One Slack thread per PR, in the channel where
-   the author asked for the review (or the channel RELAYS.md names for
-   that repo). Reuse the PR's thread when RELAYS.md has one.
+2. **Open the thread.** One new Slack thread per PR, in the review
+   channel RELAYS.md names for the repo, even when the request came
+   inside another thread. Reuse the PR's thread when RELAYS.md has one.
    - Channel message: one bold line with the PR number, its title and
      the verdict, then the author's @-tag.
    - Everything else goes as replies inside the thread, in the format
      below.
-   Done when the thread exists.
+   - In the thread where the review was asked for, reply with one line:
+     the link to the PR's thread.
+   Done when the PR's thread exists and the request thread links to it.
+
+   Run review checks in a worktree kept for reviews; never borrow the
+   worktree of another task, whose branch the user is watching.
 
 3. **Open the relay.** Create `pr-<n>.md` with its state block, append
    an `out` entry for each message you posted, and add the PR's row to
