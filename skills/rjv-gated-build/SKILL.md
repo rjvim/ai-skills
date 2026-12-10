@@ -43,7 +43,8 @@ have cost the build.
   active criterion IDs plus the compressed grill trail.
 - Prompt: "ATTACK this design and criteria. Ranked failure scenarios. Verdict: AGREE /
   NO-AGREE with blockers."
-- Iterate spec → attack → amend until AGREE. Record each round in the anchor doc
+- Iterate spec → attack → amend, at most 2 rounds. Still NO-AGREE after round 2:
+  the human decides. Record each round in the anchor doc
   (v1 → v2 → v2.1…), noting objections accepted *on merit* and those rejected,
   with reasons.
 - A reviewer that never says NO-AGREE is not reviewing. Instant approvals every
@@ -73,10 +74,15 @@ stop after [success cond] OR [N iters] OR [$/token budget], verifier = [test/bui
 - **Self-review + throwaway smoke** before handoff. It catches the dumb bugs
   cheaply, so the reviewer's rounds go to subtle ones.
 - **Author-side stop.** A check still failing after three fix attempts stops the
-  author and goes to the human (`rjv-verify` phase 3). The ~6-round cap below is
+  author and goes to the human (`rjv-verify` phase 3). The 2-round cap below is
   for reviewer rounds.
 - **Grill to an explicit APPROVED.** One round-trip is not review.
-- **Park instead of rubber-stamping.** Cap rounds per step (~6). Still blocked →
+- **Done line before round 1.** Name the checks that must be green to close the
+  step. Each reviewer finding is triaged: must-fix (a defect a user or the money
+  path hits, an accessibility failure, a broken criterion) or backlog. Backlog
+  findings go to a file for the human; they never open another round. A round
+  that widens the checks finds new defects, so the loop must not chase them.
+- **Park instead of rubber-stamping.** Cap rounds per step at 2. Still blocked →
   write the open blockers to the anchor doc and STOP that step. "Parked, here's
   why" beats a faked approval. This is non-negotiable when money or safety is at
   stake.
@@ -189,3 +195,7 @@ compaction.
 6+ grill rounds, real NO-AGREEs, a human-caught design hole, losses studied at tick
 level) + a verified local-model delegation spike. Register + spec-section ideas
 credited to the caveman/cavekit family (github.com/juliusbrussee).*
+
+*The 2-round cap and the triage rule come from a 2026-12 UI build whose review
+loop ran 13 hours: each round widened the checks, the wider checks found new
+defects, and every one was fixed instead of triaged.*
