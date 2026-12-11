@@ -72,7 +72,9 @@ Did: <what you did about it, or "nothing needed">
    channel RELAYS.md names for the repo (for power-in-react:
    `#pr-reviews`, from 11 Dec 2026), even when the request came inside
    another thread or channel. Reuse the PR's thread when RELAYS.md has
-   one. The whole discussion of that PR then lives in its thread.
+   one. The whole discussion of that PR then lives in its thread,
+   QA included: QA requests, QA results and bugs QA finds go in the
+   same thread, tagging the QA person (Rajiv, 11 Dec 2026).
    - Channel message: one line in this exact format, only the PR
      number in bold, then the @-tags of the author and of QA when known:
 
