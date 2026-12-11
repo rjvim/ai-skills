@@ -97,6 +97,11 @@ Did: <what you did about it, or "nothing needed">
      review channel, open a thread there for every open RELAYS.md row,
      post its status as the first reply, link it from the old thread,
      and point the row and the relay's state block at the new thread.
+   - **Keep reading the old thread.** People keep replying where they
+     started. Record the old thread's ts on the row and read it on every
+     watch until the PR closes; answer in the new thread and link it
+     from the old one. On 11 Dec 2026 a QA pass and two "can we merge?"
+     questions sat unread in an old thread for two hours.
    Done when the PR's thread exists, its title follows the format, and
    the request thread links to it.
 
