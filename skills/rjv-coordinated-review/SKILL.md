@@ -73,12 +73,12 @@ Did: <what you did about it, or "nothing needed">
    `#pr-reviews`, from 11 Dec 2026), even when the request came inside
    another thread or channel. Reuse the PR's thread when RELAYS.md has
    one. The whole discussion of that PR then lives in its thread.
-   - Channel message: one bold line in this exact format, then the
-     @-tags of the author and of QA when known:
+   - Channel message: one line in this exact format, only the PR
+     number in bold, then the @-tags of the author and of QA when known:
 
      ```
-     *PR <n> · <the PR's GitHub title>*
-     *PR <n> · <the PR's GitHub title> (fixes #<issue>)*   for a bug fix
+     *PR <n>* · <the PR's GitHub title>
+     *PR <n>* · <the PR's GitHub title> (fixes #<issue>)   for a bug fix
      ```
 
      Never put a verdict or a state in the title: a posted title cannot
