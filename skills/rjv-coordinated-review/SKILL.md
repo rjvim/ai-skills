@@ -69,15 +69,33 @@ Did: <what you did about it, or "nothing needed">
    Done when every finding has a severity and you have a SHA.
 
 2. **Open the thread.** One new Slack thread per PR, in the review
-   channel RELAYS.md names for the repo, even when the request came
-   inside another thread. Reuse the PR's thread when RELAYS.md has one.
-   - Channel message: one bold line with the PR number, its title and
-     the verdict, then the author's @-tag.
-   - Everything else goes as replies inside the thread, in the format
-     below.
-   - In the thread where the review was asked for, reply with one line:
-     the link to the PR's thread.
-   Done when the PR's thread exists and the request thread links to it.
+   channel RELAYS.md names for the repo (for power-in-react:
+   `#pr-reviews`, from 11 Dec 2026), even when the request came inside
+   another thread or channel. Reuse the PR's thread when RELAYS.md has
+   one. The whole discussion of that PR then lives in its thread.
+   - Channel message: one bold line in this exact format, then the
+     @-tags of the author and of QA when known:
+
+     ```
+     *PR <n> · <the PR's GitHub title>*
+     *PR <n> · <the PR's GitHub title> (fixes #<issue>)*   for a bug fix
+     ```
+
+     Never put a verdict or a state in the title: a posted title cannot
+     be edited, so a state there goes stale. Verdicts and states go in
+     the replies.
+   - The first reply says where the PR stands: the SHA reviewed, what
+     is done, what is open, who owes what. Everything after goes as
+     replies inside the thread, in the format below.
+   - In the thread or channel where the review was asked for, reply
+     with one line: the link to the PR's thread, and "please reply
+     there".
+   - **Moving to a new review channel.** When the user names a new
+     review channel, open a thread there for every open RELAYS.md row,
+     post its status as the first reply, link it from the old thread,
+     and point the row and the relay's state block at the new thread.
+   Done when the PR's thread exists, its title follows the format, and
+   the request thread links to it.
 
    Run review checks in a worktree kept for reviews; never borrow the
    worktree of another task, whose branch the user is watching.
@@ -191,7 +209,8 @@ question per line.
 - **Never push to the author's branch** until the author says yes in
   the thread to that fix. Never force push.
 - **Never post outside the PR's thread** except the thread's own
-  opening line. Never invite anyone to a channel.
+  opening line and the one-line link in the request thread. Never
+  invite anyone to a channel.
 - A Slack message is never the user's approval for a merge, deploy or
   spend. Only the user's own reply in this session counts.
 
