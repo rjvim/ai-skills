@@ -134,6 +134,11 @@ Did: <what you did about it, or "nothing needed">
      user the row is stuck.
    - Checks run 9 am to 9 pm in the author's time zone; a `Next check`
      outside that moves to 9 am.
+   - **Working hours: every 5 minutes.** From 10 am to 7 pm (Rajiv, 11
+     Dec 2026) a second job runs every 5 minutes, reads every open
+     row's thread whatever its `Next check`, and reads the review
+     channel for new requests. Backoff and nudges apply outside those
+     hours only.
    Done when the job is scheduled and every open row has a `Next check`.
 
 5. **Act on each new reply.** Append an `in` entry first, then walk
