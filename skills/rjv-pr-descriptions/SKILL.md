@@ -10,6 +10,10 @@ tester deciding what to check. Write for the tester and the reviewer is
 served too. In client product work the tester clicks through the product and does
 not read code.
 
+**Telling Rajiv about the PR in chat:** one minichart (what changed, what to test,
+where it stands), the bold answer line and NEXT. Never paste the PR body into chat.
+The rule lives in the global AGENTS.md, section B.
+
 Treat length as a defect. An invented test step is worse than no test
 step: it sends a human to check something that does not exist.
 
