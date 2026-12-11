@@ -1,6 +1,6 @@
 ---
 name: rjv-code-review
-description: "How-to: review a code change, proposed fix or design for behavioral regressions, and run the round-numbered review loop under ~/.reviews/ using rjv-session-link. Use for PR reviews, design reviews, follow-up review rounds, writing a review brief, reading a review result, and claims that a fix is clean. Works in Claude Code and Codex."
+description: "How-to: review a code change, proposed fix or design for behavioral regressions, and run the round-numbered review loop under ~/Projects/agent-files/reviews/ using rjv-session-link. Use for PR reviews, design reviews, follow-up review rounds, writing a review brief, reading a review result, and claims that a fix is clean. Works in Claude Code and Codex."
 ---
 
 # Code review: prove the neighboring behavior
@@ -11,7 +11,7 @@ Review the behavior users can reach. A passing test and a plausible diff do not 
 
 A stated scope limits what you report on. It does not limit what you read. When an existing rule, producer or feature the change depends on sits outside the scope, read it anyway and report the gap as a finding: "the brief put X out of scope, and the change depends on it". **Base a clean verdict only on code you read**, never on code the scope told you to skip.
 
-When you run the review loop with Codex or Neon (writing a round brief, opening the review thread, reading a round result, or cleaning up the round files under `~/.reviews/`), read [`ROUNDS.md`](ROUNDS.md). Starting a reviewer yourself follows `rjv-session-link`; the plan's Cast (`rjv-gated-build`) may name a self-started reviewer. Otherwise the user starts it and hands it the thread path, or relays each file by hand.
+When you run the review loop with Codex or Neon (writing a round brief, opening the review thread, reading a round result, or cleaning up the round files under `~/Projects/agent-files/reviews/`), read [`ROUNDS.md`](ROUNDS.md). Starting a reviewer yourself follows `rjv-session-link`; the plan's Cast (`rjv-gated-build`) may name a self-started reviewer. Otherwise the user starts it and hands it the thread path, or relays each file by hand.
 
 ## Before judging the diff
 

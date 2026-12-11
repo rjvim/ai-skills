@@ -31,7 +31,7 @@ Workers are listed in `~/.agents/sessions.json` (local, never committed; see
 One folder per initiative, every path absolute:
 
 ```
-~/.relay/<project>/<initiative>/
+~/Projects/agent-files/relay/<project>/<initiative>/
   THREAD.md          the conversation: lead <-> one worker, append-only
   PLAN.md            the ledger: | Part | What | Owner | Status | Folder |
   <part>/brief.md    what the worker must do (brief-2.md for a follow-up round)

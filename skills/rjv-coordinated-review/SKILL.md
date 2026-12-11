@@ -30,7 +30,7 @@ Slack from the start.
 One folder per repo, every path absolute:
 
 ```
-~/.relay/slack/<repo>/
+~/Projects/agent-files/relay/slack/<repo>/
   RELAYS.md        the ledger: one row per PR, open rows first
   pr-<n>.md        the relay for one PR: state block, then entries
 ```

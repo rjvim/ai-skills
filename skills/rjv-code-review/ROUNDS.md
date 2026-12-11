@@ -15,9 +15,9 @@ weight. Pick how the files travel:
 Starting a reviewer session yourself: `rjv-session-link` owns the rule and how.
 
 ```
-~/.reviews/<project>/<topic>/round-1-brief.md    Claude writes
-~/.reviews/<project>/<topic>/round-1-result.md   the reviewer writes
-~/.reviews/<project>/<topic>/round-2-brief.md    Claude writes after fixing
+~/Projects/agent-files/reviews/<project>/<topic>/round-1-brief.md    Claude writes
+~/Projects/agent-files/reviews/<project>/<topic>/round-1-result.md   the reviewer writes
+~/Projects/agent-files/reviews/<project>/<topic>/round-2-brief.md    Claude writes after fixing
 ...
 ```
 
@@ -124,11 +124,11 @@ project asks for none, write none.
 ## Cleaning up
 
 - As soon as the review is done and its summary is written, delete
-  `~/.reviews/<project>/<topic>/` and say so in one line. The summary is
+  `~/Projects/agent-files/reviews/<project>/<topic>/` and say so in one line. The summary is
   the record; the round files are not kept.
 - Also delete the folder when the PR merges or closes.
 - When you start a new loop, delete the topic folders under
-  `~/.reviews/<project>/` whose PR has merged or closed, and only those:
+  `~/Projects/agent-files/reviews/<project>/` whose PR has merged or closed, and only those:
   check each PR's state first, and delete with `rm -r` on that one
   folder path, never a wildcard. A folder for a still-open
   PR that sat 14 days is a stalled review: keep it and say so.
