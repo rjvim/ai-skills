@@ -70,7 +70,8 @@ Did: <what you did about it, or "nothing needed">
 
 2. **Open the thread.** One new Slack thread per PR, in the review
    channel RELAYS.md names for the repo (for power-in-react:
-   `#pr-reviews`, from 11 Dec 2026), even when the request came inside
+   `#reviews-pr-qa`, id C0CREKZATFV, from 11 Dec 2026; go by the id,
+   names change), even when the request came inside
    another thread or channel. Reuse the PR's thread when RELAYS.md has
    one. The whole discussion of that PR then lives in its thread,
    QA included: QA requests, QA results and bugs QA finds go in the
