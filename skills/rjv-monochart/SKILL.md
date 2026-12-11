@@ -103,7 +103,7 @@ cache it🟦 cached🟩
 ## mini-monochart: compact, no boxes
 
 user's name for the small form. ask: "mini-monochart". default in chat when the flow fits in 6 lines.
-- no boxes. node = plain words. rails `─ ┬ ┴ ├ └ ┄` + arrows `─>` only.
+- no boxes. node = plain words. rails `─ ┬ ┴ ├ └ ┄` + arrows `─>` only. glyph and layout rules: style card below.
 - one row per path. branches hang off a `┐ ┘ ├ └` join. dashed `┄┄` = loop back.
 - label conditions on the rail: `yes ─>`, `no ─>`.
 - at most 6 lines, at most 65 wide. bigger → full monochart.
@@ -118,6 +118,31 @@ two straight paths to compare: one row each, aligned.
 compliant       … 5.6 Bank → 5.7 Nominees → done
 not compliant   … 5.6 Bank → 5.7 Nominees → 5.8 Signature → …
 ```
+
+## minichart style card (chat charts)
+
+Rajiv reads charts, not prose. One chart per reply, under the bold answer line.
+
+- SET, nothing else: rails `─ │ ├ └ ┬ ┴ ┐ ┘` · arrow `─>` · loop `┄>` · marks 🟩 ok · 🟦 write · 🟥 fail · 🟨 wait
+- BANNED in charts: `→ ▶ -> ──> ✓ ✗ ✅ ❌`. One arrow, one mark set. Mixed glyphs read as noise.
+- MARKS: one per terminal leaf, at line END only. Emoji are 2 cells wide, so mid-line they push columns.
+- LAYOUT, pick one:
+  - tree: parent line, children `├─` and last `└─`, indent 2.
+  - branches: question, children indent 2 under it, `yes ─>` / `no  ─>`.
+  - ledger: `thing  state`, two columns, state last.
+  - before/after: header row, one row per thing, columns aligned.
+- ALIGN: pad labels with spaces so every `─>` shares one column. Spaces only, never tabs.
+- LABEL: subject first, plain words, at most 6 words, no jargon, no prose. Longer? Put the detail under the chart.
+- WIDTH: at most 65 columns, at most 6 lines (same as above). More? Chart the coarse shape, offer the zoom.
+- A straight sequence with no branch is a line: `A ─> B ─> C`. Never a tree.
+- A set of items with no flow is a list, not a chart.
+- Same word for the same thing on every line. No synonyms.
+- ASCII fallback: `-` for `─`, `|` for `│`, `+` for joins, `->` for `─>`, `[ok] [write] [fail] [wait]` for marks. Say so.
+
+do:    `no contacts found  ─> order fails 🟥`
+don't: `no contacts → fails ✗ (and logs the reason for later)`
+do:    one `─>` column, marks last
+don't: marks first, ragged arrows
 
 ## rules (this is the "one-shot with best practice")
 
@@ -138,3 +163,4 @@ not compliant   … 5.6 Bank → 5.7 Nominees → 5.8 Signature → …
 - [ ] emoji only at terminal leaves; legend if >1 kind
 - [ ] every loop draws its return arrow as rails, in addition to any words
 - [ ] at most 25 lines, else split into 2 charts
+- [ ] minichart: one arrow `─>`, one mark set, marks at line end, one `─>` column, one chart per reply
