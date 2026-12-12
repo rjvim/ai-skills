@@ -102,7 +102,7 @@ cache it🟦 cached🟩
 
 ## mini-monochart: compact, no boxes
 
-user's name for the small form. ask: "mini-monochart". default in chat when the flow fits in 6 lines.
+user's name for the small form. ask: "mini-monochart". use when asked for it, or for a branching flow that fits in 6 lines. chat replies otherwise follow the layout table in the global instructions ("How a diagram is laid out").
 - no boxes. node = plain words. rails `─ ┬ ┴ ├ └ ┄` + arrows `─>` only. glyph and layout rules: style card below.
 - one row per path. branches hang off a `┐ ┘ ├ └` join. dashed `┄┄` = loop back.
 - label conditions on the rail: `yes ─>`, `no ─>`.
@@ -119,9 +119,9 @@ compliant       … 5.6 Bank → 5.7 Nominees → done
 not compliant   … 5.6 Bank → 5.7 Nominees → 5.8 Signature → …
 ```
 
-## minichart style card (chat charts)
+## mini-monochart style card
 
-Rajiv reads charts, not prose. One chart per reply, under the bold answer line.
+This card governs the mini form only. Which layout a chat reply uses (boxes across, boxes down, tree, sections) is set by the global instructions, "How a diagram is laid out". Rajiv, 2026-12-12: one shape for every reply was unreadable.
 
 - SET, nothing else: rails `─ │ ├ └ ┬ ┴ ┐ ┘` · arrow `─>` · loop `┄>` · marks 🟩 ok · 🟦 write · 🟥 fail · 🟨 wait
 - BANNED in charts: `→ ▶ -> ──> ✓ ✗ ✅ ❌`. One arrow, one mark set. Mixed glyphs read as noise.
@@ -163,4 +163,4 @@ don't: marks first, ragged arrows
 - [ ] emoji only at terminal leaves; legend if >1 kind
 - [ ] every loop draws its return arrow as rails, in addition to any words
 - [ ] at most 25 lines, else split into 2 charts
-- [ ] minichart: one arrow `─>`, one mark set, marks at line end, one `─>` column, one chart per reply
+- [ ] mini-monochart: one arrow `─>`, one mark set, marks at line end, one `─>` column, one chart per reply
