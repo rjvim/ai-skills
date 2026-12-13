@@ -1,0 +1,26 @@
+# Evidence: rjv-writing-skills
+
+13 December 2026. We wrote a replacement for this skill and tested the two against Emil Kowalski's and against no skill. The replacement did not win, so this one stayed. "Replacement" below is the version we dropped.
+
+Changed after the test, and not tested again: wording points to `rjv-language`, proof points to `rjv-test-skill`, and `PARTS.md` was added from the replacement.
+
+Sonnet 5.5 wrote skills from rough notes, with each guide, twice per job. Haiku 5.5 used the results. Neon and Fable picked blind.
+
+| Blind picks | Round 1 | Round 2 | Total of 24 |
+|---|---|---|---|
+| rjv-writing-skills | 7 | 1 | 8 |
+| replacement | 3 | 5 | 8 |
+| emil-writing-skills | 1 | 6 | 7 |
+| no skill | 1 | 0 | 1 |
+
+In round 2 the judges disagreed: Neon picked Emil's 6 times of 6, Fable picked the replacement 5 times of 6.
+
+| Counted checks | replacement | this skill | Emil's | no skill |
+|---|---|---|---|---|
+| Round 1: refund cases, of 144 | 131 | 141 | 133 | 143 |
+| Round 1: CSV script and push guard, per writer, of 66 | 66 | 66 | 66 | 66 |
+| Round 2: bug reports, of 112 | 91 | 98 | 103 | 96 |
+| Round 2: client update, of 184 | 180 | 182 | 156 | 168 |
+| Round 2: settings check script, of 36 | 36 | 36 | 36 | 36 |
+
+The replacement's rule skills scored lowest when used. Emil's results were the shortest and used decision trees.
