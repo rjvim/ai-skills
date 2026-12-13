@@ -19,6 +19,7 @@ Done when someone else could say the claim is false.
 
 - Use at least 3 inputs of different kinds. Take them from real work where you can.
 - Include one input where the skill may not help, such as a very short one. This shows where the skill does harm.
+- Don't put the skill's own advice in the request. If the request already holds every rule, the skill has nothing left to add.
 - Put traps in them: an exception, a "should" next to a "must", a number at its exact limit.
 - Write the right answers now. Answers written after the run bend towards the result.
 
@@ -32,15 +33,19 @@ First pick how, by what the skill leaves behind:
 |---|---|
 | text | the script below, with tools off |
 | a script or a hook | run that script or hook yourself on cases the writer never saw: good, bad, empty, strange names. Count what passes. Judges come after. |
+| instructions, such as a skill, a playbook or a brief | one step further: a second agent does a real job with them, and you test that agent's work. The job goes to a new agent that sees only the instructions. Reading them proves nothing. |
 | changes in a repo | one throwaway repo for each run, with tools on. Check the files, not what the agent says it did. |
 
 Then, for every kind:
 
 - Give the same inputs to three writers: no skill, this skill, the rival. Without the "no skill" run you can't tell what the skill added.
+- Check what help "no skill" still has: global instructions, a built-in skill for the same job, other skills. Remove it or write it down.
 - Run each one at least twice. One run can be luck.
 - Use the same model for all three. Start each run fresh, with no memory or personal rules.
 
 `scripts/blind-test.py run` does this and shuffles the results. Read its `--help` for the folders it needs.
+
+If you start the agents another way, save each result in `out/` and run `scripts/blind-test.py sets`. It stops when a run is missing. Never make the judge folders by hand.
 
 Done when every writer has a result for every input and run.
 
@@ -82,3 +87,5 @@ A good skill that never opens does nothing. In a new throwaway repo, give a fres
 ## 9. Write it down
 
 Keep the date, models, inputs, counts and verdict in `EVIDENCE.md` beside the skill. Report a tie as a tie.
+
+In your report to the user, name every rule of this skill you did not follow, and why. If you skipped one of steps 2, 3 or 5, the result is "not tested", and you give no winner.
