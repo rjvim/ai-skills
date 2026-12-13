@@ -1,13 +1,13 @@
 ---
 name: rjv-test-skill
-description: "How-to: prove that a skill makes the work better. Compares work done with the skill, without it, and with a rival, judged blind. Use when a skill is new or changed, when two skills do the same job, or when someone claims a skill works."
+description: "How-to: prove that a skill makes the work better. Compares work done with the skill, without it, and with a rival, judged blind. Use when two skills do the same job, when someone claims a skill works, or when the user asks for proof."
 ---
 
 # Test a skill
 
 A skill is a guess until you run it. The person who wrote it, and the model that praised it, can't judge it, because they already believe in it.
 
-Test every new skill and every change that alters what an agent does. Run the test on your own, then report the result.
+Use this to choose between two skills that do the same job, or when the user asks for proof. For any other new or changed skill, one real job is the test: an agent does the job with the skill, and you look at the job. Run either one on your own, then report the result.
 
 ## 1. Write the claim
 

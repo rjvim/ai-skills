@@ -27,13 +27,13 @@ Beside SKILL.md, or in `references/`. SKILL.md says when to read it: "If the cha
 
 ## Config example
 
-Ship `config.example.json` with made-up values, and say where the real file goes. Keep the real file out of git. Write what happens when a setting is missing.
+A few lines of settings go in SKILL.md itself. For a longer file, ship `config.example.json` with made-up values, and say where the real file goes. Keep the real file out of git. Write what happens when a setting is missing.
 
 ## Connection
 
 For a tool skill.
 
-- Write which account, server or program it uses, and one command that checks the login first.
+- Write which account, server or program it uses. Let the main command report a failed login. Add a separate login check only when the main command can't.
 - Write the name of each key and where it is kept. Never write its value, and never print it.
 - Write what it may change there, and what needs the user's yes first.
 - Write what to do when the login is missing or the service is down.
@@ -42,12 +42,12 @@ For a tool skill.
 
 For a guard skill.
 
-In `hooks/`. It runs by itself, so a mistake in it stops all work.
+In `hooks/`, or where the program that runs it expects it. It runs by itself, so a mistake in it stops all work.
 
 - Write which event starts it, how to install it, how to turn it off, and how to check that it is on.
 - It blocks every form of what it names: short and long flags, aliases, another folder, several commands on one line. Everything else passes quickly and silently.
 - When it blocks, it says why, and what to do instead.
-- Decide what happens if the hook itself fails: block or let pass. Write it down.
+- Decide what happens if the hook itself fails, and write it down. A guard against something that can't be undone blocks.
 
 Done when you saw it block one bad case and let one good case pass.
 

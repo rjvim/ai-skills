@@ -22,7 +22,7 @@ Done when every repeated rule has one named owner.
 ## 2. Check each skill against SKILL.md steps 1 to 5
 
 For each skill, record findings under the five headings: trigger,
-structure, steering, prune, prose. A finding names the line and what
+structure, steering, prune, wording. A finding names the line and what
 an agent does wrong because of it. "Could be clearer" is not a
 finding.
 
@@ -33,7 +33,7 @@ cheapest worker. Deciding what to cut is judgment.
 ## 3. Edit
 
 Order: fix conflicts, then structure (move branch-only reference to
-sibling files), then steering, then prune, then prose.
+sibling files), then steering, then prune, then wording.
 
 Keep without exception:
 

@@ -31,14 +31,25 @@ def norm(s):
     s = re.sub(r"[`*_>|]", "", s.lower())
     return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9\s]", "", s)).strip()
 
+def git(*args):
+    r = subprocess.run(["git", *args], capture_output=True, text=True)
+    if r.returncode:
+        sys.exit(f"git {args[0]} failed: {r.stderr.strip()}")
+    return r.stdout
+
+if "--help" in sys.argv or "-h" in sys.argv:
+    print(__doc__.strip()); sys.exit(0)
+if len(sys.argv) < 3:
+    sys.exit("Give a base ref and at least one path. See --help.")
 base, paths = sys.argv[1], sys.argv[2:]
-files = subprocess.run(["git", "ls-tree", "-r", "--name-only", base, "--", *paths],
-                       capture_output=True, text=True, check=True).stdout.split()
+files = [f for f in git("ls-tree", "-r", "-z", "--name-only", base, "--", *paths).split("\0") if f]
+if not files:
+    sys.exit(f"Nothing at {base} under: {' '.join(paths)}")
 missing = 0
 for f in files:
     if not f.endswith(".md"):
         continue
-    old = subprocess.run(["git", "show", f"{base}:{f}"], capture_output=True, text=True).stdout
+    old = git("show", f"{base}:./{f}")
     p = pathlib.Path(f)
     new = p.read_text() if p.exists() else ""
     # a sentence moved to a sibling file still counts
