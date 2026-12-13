@@ -45,3 +45,7 @@ Gemini 4 Neon, Codex (GPT-6 Luna) and OpenCode (DeepSeek V4.1 Flash) each made t
 - Hidden cases on the scripts and hooks: close to full marks with and without it. One guard could not start. Its agent had never opened this skill.
 - Opening: Codex opened it in 1 of 3 jobs, because Codex hides skill descriptions by default (`omit_skill_descriptions`). With descriptions shown, 2 of 3. With a line in the global instructions as well, 1 of 1.
 - Limits: one run per pair. Codex's guard in the judged pair came from before step 6 said "run every script and hook yourself".
+
+## Closed, 13 December 2026
+
+Gemini 4 Carbon reviewed it and found five faults: two in the scripts, and three lines that made agents add steps, files and tests nobody asked for. All five were fixed, and Carbon's recheck said done. From here, real work shows the faults, and each fault gets one fix.
