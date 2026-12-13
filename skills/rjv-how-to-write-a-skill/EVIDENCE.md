@@ -28,3 +28,18 @@ In round 2 the judges disagreed: Neon picked Emil's 6 times of 6, Fable picked t
 The replacement's rule skills scored lowest when used. Emil's results were the shortest and used decision trees.
 
 Added later the same day: skill types in step 2. Gemini 4 Neon picked the type and parts for 8 new requests. All 8 matched what we expected. We have not tested whether the finished skills are better for it.
+
+## Round 3: on coding agents, 13 December 2026
+
+**It did not help.** Gemini 4 Neon, Codex (GPT-6 Luna) and OpenCode (DeepSeek V4.1 Flash) each made three skills, once without this skill and once with it. GLM 5.4 and Kimi K3.1 Pro picked blind from the 9 pairs.
+
+| Picks | with this skill | without |
+|---|---|---|
+| GLM | 4 | 5 |
+| Kimi | 2 | 7 |
+| Total of 18 | 6 | 12 |
+
+- Marked down by both judges: steps and files nobody asked for, and more text to read.
+- Hidden cases on the scripts and hooks: close to full marks with and without it. One guard could not start. Its agent had never opened this skill.
+- Opening: Codex opened it in 1 of 3 jobs, because Codex hides skill descriptions by default (`omit_skill_descriptions`). With descriptions shown, 2 of 3. With a line in the global instructions as well, 1 of 1.
+- Limits: one run per pair. Codex's guard in the judged pair came from before step 6 said "run every script and hook yourself".
