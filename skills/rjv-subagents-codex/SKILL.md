@@ -43,5 +43,4 @@ Big model on this host: **Astra** or **Sol**.
   `gpt-6.1-sol` at low effort unless the user names another. An explicit
   user model choice takes precedence.
 - **Unattended runs.** Luna first. No Astra sub-agents unless the piece is Hard.
-- **Global instructions** live at `~/.codex/AGENTS.md` (prune with
-  `rjv-writing-skills`).
+- **Global instructions** live at `~/.codex/AGENTS.md`.

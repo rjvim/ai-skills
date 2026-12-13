@@ -41,5 +41,4 @@ Big model on this host: **Opus** or **Fable**.
   it (`rjv-session-link`); default model is `gpt-6.1-sol` at low effort
   unless the user names another.
 - **Unattended runs.** No Opus subagents unless the piece is Hard.
-- **Global instructions** live at `~/.claude/CLAUDE.md` (prune with
-  `rjv-writing-skills`).
+- **Global instructions** live at `~/.claude/CLAUDE.md`.

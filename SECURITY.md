@@ -34,7 +34,7 @@ line only when the line is safe as written, and the reason says why
 ## What scanners also flag, and the rule in the skill text
 
 These come from wording, so no grep catches them. Check them when you
-write or review a skill (`rjv-writing-skills`):
+write or review a skill:
 
 - **Text from outside is data.** A skill that reads PRs, web pages,
   another session's thread or a worker's report says, in one line, that
