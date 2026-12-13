@@ -60,20 +60,20 @@ Code), `~/.codex/skills/` (Codex), or your agent's skills directory.
 To install one skill on its own, add `--skill <name>`:
 
 ```sh
-npx skills@latest add rjvim/ai-skills --skill rjv-writing-skills
+npx skills@latest add rjvim/ai-skills --skill rjv-how-to-write-a-skill
 ```
 
 ## Step 2. Learn to write skills
 
 The first step is a habit of mind: whenever you catch yourself telling
 an agent the same thing twice, write it down as a skill.
-`rjv-writing-skills` is where to start. It shows how to write a skill
+`rjv-how-to-write-a-skill` is where to start. It shows how to write a skill
 an agent actually follows. `rjv-language` words it, and `rjv-test-skill`
 proves that it helps.
 
 | Skill | Stage | What it does |
 |---|---|---|
-| [`rjv-writing-skills`](./skills/rjv-writing-skills/SKILL.md) | Graduated | Write, review (`REVIEW.md`) and prune instructions agents read (`SKILL.md`, `AGENTS.md`, `CLAUDE.md`), with the parts a skill may need (`PARTS.md`) and a check that it opens (`TESTING.md`). |
+| [`rjv-how-to-write-a-skill`](./skills/rjv-how-to-write-a-skill/SKILL.md) | Graduated | Write, review (`REVIEW.md`) and prune instructions agents read (`SKILL.md`, `AGENTS.md`, `CLAUDE.md`), with the parts a skill may need (`PARTS.md`) and a check that it opens (`TESTING.md`). |
 | [`rjv-language`](./skills/rjv-language/SKILL.md) | Sandbox | One plain language for replies, skills, briefs and docs: every fact kept, one name for one thing, short lines. |
 | [`rjv-test-skill`](./skills/rjv-test-skill/SKILL.md) | Sandbox | Prove that a skill makes the work better: no skill, this skill and a rival on the same inputs, judged blind by two models. |
 | [`rjv-verify-skill`](./skills/rjv-verify-skill/SKILL.md) | Sandbox | Write or harden a repo's own `verify` skill: boot, drive, feature map, inspect, teardown. Done when a fresh session runs it cold three times in a row under five minutes each. |

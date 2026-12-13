@@ -1,6 +1,6 @@
 # Testing a skill by running it
 
-The testing branch of [`rjv-writing-skills`](SKILL.md). A skill is
+The testing branch of [`rjv-how-to-write-a-skill`](SKILL.md). A skill is
 instructions to other agents, so the only proof is observed
 behaviour.
 

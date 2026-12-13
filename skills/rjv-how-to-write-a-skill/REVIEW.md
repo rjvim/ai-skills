@@ -1,6 +1,6 @@
 # Reviewing and improving existing skills
 
-The review branch of [`rjv-writing-skills`](SKILL.md). Use it on this
+The review branch of [`rjv-how-to-write-a-skill`](SKILL.md). Use it on this
 repo's `rjv-*` skills or on any project's internal skills
 (`.claude/skills/`, `.agents/skills/`, `skills/`, `AGENTS.md`,
 `CLAUDE.md`).

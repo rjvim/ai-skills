@@ -1,5 +1,5 @@
 ---
-name: rjv-writing-skills
+name: rjv-how-to-write-a-skill
 description: "How-to: write, review or prune instructions agents read (SKILL.md and sibling files, AGENTS.md, CLAUDE.md). Owns the skill's type, trigger choice, steps and reference layout, leading words, completion criteria, pruning, and the scripts, hooks and templates a skill needs. Use when creating, editing or auditing skills or fixing ignored instructions. Wording is owned by rjv-language, proof by rjv-test-skill."
 ---
 

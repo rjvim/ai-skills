@@ -1,4 +1,6 @@
-# Evidence: rjv-writing-skills
+# Evidence: rjv-how-to-write-a-skill
+
+Called `rjv-writing-skills` until 13 December 2026.
 
 13 December 2026. We wrote a replacement for this skill and tested the two against Emil Kowalski's and against no skill. The replacement did not win, so this one stayed. "Replacement" below is the version we dropped.
 
@@ -8,7 +10,7 @@ Sonnet 5.5 wrote skills from rough notes, with each guide, twice per job. Haiku 
 
 | Blind picks | Round 1 | Round 2 | Total of 24 |
 |---|---|---|---|
-| rjv-writing-skills | 7 | 1 | 8 |
+| rjv-how-to-write-a-skill | 7 | 1 | 8 |
 | replacement | 3 | 5 | 8 |
 | emil-writing-skills | 1 | 6 | 7 |
 | no skill | 1 | 0 | 1 |
