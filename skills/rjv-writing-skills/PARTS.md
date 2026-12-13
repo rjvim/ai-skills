@@ -25,15 +25,22 @@ In `templates/`. A file to copy, with `<placeholders>` and one filled-in example
 
 Beside SKILL.md, or in `references/`. SKILL.md says when to read it: "If the change touches money, read MONEY.md." A file with no such line is never read.
 
+## Config example
+
+Ship `config.example.json` with made-up values, and say where the real file goes. Keep the real file out of git. Write what happens when a setting is missing.
+
 ## Connection
+
+For a tool skill.
 
 - Write which account, server or program it uses, and one command that checks the login first.
 - Write the name of each key and where it is kept. Never write its value, and never print it.
-- If it needs settings, ship `config.example.json` with no real values. Keep the real file out of git.
 - Write what it may change there, and what needs the user's yes first.
 - Write what to do when the login is missing or the service is down.
 
 ## Hook
+
+For a guard skill.
 
 In `hooks/`. It runs by itself, so a mistake in it stops all work.
 

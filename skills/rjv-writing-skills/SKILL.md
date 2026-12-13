@@ -1,6 +1,6 @@
 ---
 name: rjv-writing-skills
-description: "How-to: write, review or prune instructions agents read (SKILL.md and sibling files, AGENTS.md, CLAUDE.md). Owns trigger choice, steps and reference layout, leading words, completion criteria, pruning, and the scripts, hooks and templates a skill needs. Use when creating, editing or auditing skills or fixing ignored instructions. Wording is owned by rjv-language, proof by rjv-test-skill."
+description: "How-to: write, review or prune instructions agents read (SKILL.md and sibling files, AGENTS.md, CLAUDE.md). Owns the skill's type, trigger choice, steps and reference layout, leading words, completion criteria, pruning, and the scripts, hooks and templates a skill needs. Use when creating, editing or auditing skills or fixing ignored instructions. Wording is owned by rjv-language, proof by rjv-test-skill."
 ---
 
 # Writing skills agents obey
@@ -50,7 +50,32 @@ only if a test run still misses it.
 
 Done when each trigger case appears once and the sibling that owns the neighbouring case is named.
 
-## 2. Structure: steps and reference
+## 2. Structure: type, steps and reference
+
+First pick the skill's type by its main job. The type says what the
+skill must have.
+
+| Type | Its main job | It must have | Example |
+|---|---|---|---|
+| Step skill | do a job in order | numbered steps, each with a "done when"; what to do when a step fails | `rjv-verify-skill` |
+| Rule skill | decide, or look something up | a table or decision tree, the reason for each rule that isn't obvious, one real example | `rjv-ts-code-style` |
+| Tool skill | work through a program, an account or a server | the exact commands, a login check, what needs the user's yes | `rjv-github-image-upload` |
+| Guard skill | run or block by itself, even when the agent forgets | the hook, and how to install it, check it and turn it off | `rjv-laravel-hooks` |
+
+If two types fit, pick the one the skill can't work without. Then add
+what it needs from the other.
+
+Then add a part only when the skill fails without it:
+
+| If | Add |
+|---|---|
+| the same commands get typed again each run, or the result must be exact | a script |
+| the output must always have the same shape | a template |
+| settings differ between users or projects | a config example |
+| the next run needs something from this run | saved state |
+
+For a tool skill, a guard skill and every part you add, read its section
+in [`PARTS.md`](PARTS.md).
 
 Every skill is made of **steps** (what the agent does, in order) and
 **reference** (rules, definitions, templates consulted while doing
@@ -67,14 +92,11 @@ file and the condition: "When the change touches money, read
 `CASTING.md`." Keep a concept's definition, rules and caveats under one
 heading so reading one part brings its neighbours.
 
-A skill can be more than text. When it needs a script, a template, a
-connection, a hook or saved state, read that part's section in
-[`PARTS.md`](PARTS.md).
-
 SKILL.md stays under about 250 lines. Past that, find the branch that
 should move out.
 
-Done when every sibling file has a pointer line with its condition.
+Done when you can name the type, it has everything its row asks for, and
+every sibling file has a pointer line with its condition.
 
 ## 3. Steering
 

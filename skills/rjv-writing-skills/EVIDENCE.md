@@ -24,3 +24,5 @@ In round 2 the judges disagreed: Neon picked Emil's 6 times of 6, Fable picked t
 | Round 2: settings check script, of 36 | 36 | 36 | 36 | 36 |
 
 The replacement's rule skills scored lowest when used. Emil's results were the shortest and used decision trees.
+
+Added later the same day: skill types in step 2. Gemini 4 Neon picked the type and parts for 8 new requests. All 8 matched what we expected. We have not tested whether the finished skills are better for it.
