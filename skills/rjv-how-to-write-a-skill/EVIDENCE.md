@@ -31,7 +31,9 @@ Added later the same day: skill types in step 2. Gemini 4 Neon picked the type a
 
 ## Round 3: on coding agents, 13 December 2026
 
-**It did not help.** Gemini 4 Neon, Codex (GPT-6 Luna) and OpenCode (DeepSeek V4.1 Flash) each made three skills, once without this skill and once with it. GLM 5.4 and Kimi K3.1 Pro picked blind from the 9 pairs.
+**This test can't say whether the skill helps.** The requests already held every rule, so there was little left for it to add. The runs without it still had the owner's global instructions, and Codex had its built-in skill-creator. The judges compared the text with the request, and did not see how the finished skills work in use.
+
+Gemini 4 Neon, Codex (GPT-6 Luna) and OpenCode (DeepSeek V4.1 Flash) each made three skills, once without this skill and once with it. GLM 5.4 and Kimi K3.1 Pro picked blind from the 9 pairs.
 
 | Picks | with this skill | without |
 |---|---|---|
