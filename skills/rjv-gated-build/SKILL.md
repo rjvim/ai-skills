@@ -1,6 +1,6 @@
 ---
 name: rjv-gated-build
-description: "How-to: run an adversarial multi-agent gated build where an independent reviewer approves each slice. Use automatically for financial/money, production-safety, security, destructive, high-blast-radius, zero-debt, multi-agent, or phase-reviewed builds—even when the user never says 'gated build'. Not for experiments, prototypes or study pages: those get one review round and no APPROVED. Composes with rjv-work-plan, rjv-spec-driven and rjv-delegate. Triggers: gated build, grill each step, adversarial review, overnight run, high-stakes build, human QA gate, repeated review rejections."
+description: "How-to: run an adversarial multi-agent gated build where an independent reviewer approves each slice. Use automatically for financial/money, production-safety, security, destructive, high-blast-radius, zero-debt, multi-agent, or phase-reviewed builds—even when the user never says 'gated build'. Not for experiments, prototypes or study pages: those get one review round and no APPROVED. Composes with rjv-work-plan, rjv-spec-driven and the host mechanism skills (rjv-subagents-claude, rjv-subagents-codex). Triggers: gated build, grill each step, adversarial review, overnight run, high-stakes build, human QA gate, repeated review rejections."
 ---
 
 # Gated build: adversarial multi-agent construction
@@ -165,16 +165,16 @@ mandate that says what collapses to where.
 **Keep all state on disk; the live conversation can drop at any time.** Rewrite
 `>>> RESUME HERE <<<` at the END of every step; commit each approved step
 immediately; hand the grill to a background command or a watcher subagent
-(`rjv-delegate` §8); the host wakes you when it exits. Never sleep or
+(host mechanism skill, "Run and watch"); the host wakes you when it exits. Never sleep or
 poll for it. Keep steps idempotent so a mid-step re-entry is replay-safe.
 
 Read [`RUNTIME.md`](./RUNTIME.md) after a drop, compaction or wake, or
 before a long or overnight run. Driving an OpenAI Codex CLI reviewer
 lives in `rjv-session-link`.
 
-## 7. Model economy → `rjv-delegate`
+## 7. Model economy → host mechanism
 
-Load `rjv-delegate` (and your host mechanism, `rjv-subagents-claude` or
+Load your host mechanism (`rjv-subagents-claude` or
 `rjv-subagents-codex`) before delegating anything: who does the work,
 which model, the brief and the time budget. Self-started Codex CLI
 reviewer caps live in `rjv-session-link`. Who may author and who must

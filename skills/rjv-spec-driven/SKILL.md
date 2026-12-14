@@ -166,7 +166,7 @@ Reviewer output ends with exactly one verdict:
 A pure-docs sweep ("redo all docs to the format") is branch work. Run
 `rjv-work-plan` for the resumable plan (inventory + conformance status), use the
 format files here as the done target, and delegate the mechanical rewrites
-(cost rules in `rjv-delegate` and host mechanisms). The flagship model judges conformance. No
+(cost rules in the host mechanism skills). The flagship model judges conformance. No
 separate migration skill exists; these compose.
 
 ## Reality wins

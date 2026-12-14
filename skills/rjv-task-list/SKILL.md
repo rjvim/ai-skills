@@ -1,6 +1,6 @@
 ---
 name: rjv-task-list
-description: "How-to: keep a job's tasks in one durable list (Beads, the bd command) that the lead, its worker chats and later sessions share, in any agent, and draw it in T3 Code. Use when the user says task list, shared tasks, beads, bd, show the tasks, take up tasks, or when a job is split across several workers. Deciding what to delegate belongs to rjv-delegate; bars from a markdown table to rjv-progress-ticks; branch notes to rjv-work-plan."
+description: "How-to: keep a job's tasks in one durable list (Beads, the bd command) that the lead, its worker chats and later sessions share, in any agent, and draw it in T3 Code. Use when the user says task list, shared tasks, beads, bd, show the tasks, take up tasks, or when a job is split across several workers. Deciding what to delegate belongs to rjv-subagents-claude and rjv-subagents-codex; bars from a markdown table to rjv-progress-ticks; branch notes to rjv-work-plan."
 ---
 
 # Shared task list

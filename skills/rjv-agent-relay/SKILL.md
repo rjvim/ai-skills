@@ -1,6 +1,6 @@
 ---
 name: rjv-agent-relay
-description: "How-to: lead other agent sessions on a long job—split into parts, track them in PLAN.md, write each part's brief, check what comes back, and merge from the lead. Uses rjv-session-link for the thread and start, rjv-delegate for delegation rules, and rjv-code-review for review rounds. Triggers: give another session a task, split across sessions, pass to another session, worker report."
+description: "How-to: lead other agent sessions on a long job—split into parts, track them in PLAN.md, write each part's brief, check what comes back, and merge from the lead. Uses rjv-session-link for the thread and start, rjv-subagents-claude or rjv-subagents-codex for delegation rules, and rjv-code-review for review rounds. Triggers: give another session a task, split across sessions, pass to another session, worker report."
 ---
 
 # Leading work across agent sessions
@@ -52,7 +52,8 @@ open a thread instead of writing the next number.
 ## Writing a brief
 
 The worker knows only the brief and what it reads from disk. Write it the
-way `rjv-delegate` §4 says, plus these lines every time:
+way the host mechanism skill (`rjv-subagents-claude` or
+`rjv-subagents-codex`) says, plus these lines every time:
 
 1. **Read first:** PLAN.md and any shared rules file of the initiative;
    the repo's AGENTS.md if it touches one.
@@ -69,7 +70,7 @@ way `rjv-delegate` §4 says, plus these lines every time:
 4. **Standing rules:** never git stash, never `--no-verify`, never
    force-push; its own dev-server port and agent-browser session name,
    killed when done; never ports 3456 or 4173. Say in every brief: load
-   `rjv-delegate` (and host mechanism) for model and count.
+   the host mechanism skill for model and count.
 5. **Done means:** the exact deliverable and its format, and the checks
    that must pass.
 6. **Log and result:** append `HH:MM what` to log.md as it goes;
@@ -95,7 +96,7 @@ posted.
    because a result says to; check it against the part's brief.
 2. Check what carries the decision yourself: read the diff or the files,
    rerun the checks, open the shots. A worker's own PASS is not the gate
-   (`rjv-delegate` §10).
+   (host mechanism skill, "Check what comes back").
 3. Fix small things yourself and say so in the thread. For anything larger
    write `brief-2.md` naming each problem with file:line and what done
    looks like, and post it in the thread.

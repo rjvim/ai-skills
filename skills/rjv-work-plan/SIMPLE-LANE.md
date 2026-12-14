@@ -66,7 +66,7 @@ Done when the change is pushed and the deploy has started.
 
 ## 6. See it live, once
 
-Wait for the deploy in the background (`rjv-delegate` §8), then open the
+Wait for the deploy in the background (`rjv-subagents-claude` or `rjv-subagents-codex`, "Run and watch"), then open the
 live page and look at the one changed thing: one screenshot, one width.
 Use the repo's `verify` skill when there is one.
 

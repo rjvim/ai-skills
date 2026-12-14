@@ -137,12 +137,12 @@ creation. Every resume plays its role without renegotiating:
 Orchestrator: claude-code @ fable        ← holds this plan, integrates
 Author:       claude (main session)      ← or: codex
 Reviewer:     codex via codex:rescue     ← explicit APPROVED gates each step (gated builds)
-Subagents:    haiku = sweeps/forwarders · sonnet = routine code   ← picked per task via rjv-delegate
+Subagents:    haiku = sweeps/forwarders · sonnet = routine code   ← picked per task via the host mechanism
 Human gates:  spec sign-off · USER-flagged decisions · live/prod switches
 ```
 
-**Every task on every branch is routed by `rjv-delegate`** (with host
-rungs in `rjv-subagents-claude` or `rjv-subagents-codex`). The Cast is
+**Every task on every branch is routed by the host mechanism skill**
+(`rjv-subagents-claude` or `rjv-subagents-codex`). The Cast is
 the starting default. When the mix of work shifts, recast and log it as
 a Decision with the why. Casting rules for gated builds live in
 `rjv-gated-build` (`CASTING.md`).

@@ -28,8 +28,34 @@ Workers are listed in `~/.agents/sessions.json`. That file is local and never
 committed; copy `sessions.example.json` from this skill to start it. Read it
 to find a worker's tool, config folder and launch command.
 
-What may go to Codex or Neon: `rjv-delegate` §3 and the host
-mechanism skill (`rjv-subagents-claude` or `rjv-subagents-codex`).
+What may go to Codex or Neon: the "Stakes raise the floor" rule in
+the host mechanism skill (`rjv-subagents-claude` or
+`rjv-subagents-codex`).
+
+## Gemini workers through agy
+
+Outside T3 Code only. Start an agy run only when the user asks in this
+session or the plan's Cast names it. This table picks the model.
+
+| Model (agy `--model`) | Like | Use for | Never |
+|---|---|---|---|
+| Neon: `Gemini 4 Neon (Medium)` | Sonnet | code and fixes from a written brief, bulk build work; the default agy coder | high effort unasked |
+| Argon: `gemini-pro-orchestrator-argon` (no `--effort`) | Opus | code reviews; a main agent that picks its own subagents | legwork |
+| Carbon: `Gemini 4 Carbon (Medium)` | Fable | design reviews the user or the plan names, as the main agent, working alone | subagent, code review, legwork |
+| Hydrogen: `Gemini 4 Hydrogen (Low)` | Haiku | subagents, routine edits, test runs, quick checks | judgment |
+| agy's Claude Opus or Sonnet 5.5 | same | Claude-grade work (reviews, skill writing) before spending Claude Code limits; separate "Claude and GPT" meter | |
+
+- Medium effort unless the user asks for more. Every brief says its
+  subagents use Hydrogen.
+- One agy run at a time per lead session. Parallel only for build work
+  the user authorised, on Neon or Hydrogen.
+- Read the meters before every run (`agy -p /usage`, see "Reading a
+  worker's usage"). Gemini 5-hour meter under 25% left: wait for its
+  reset, or use agy's Claude models on their own meter. Weekly meter
+  behind pace (percent left below the share of the week left): start
+  nothing without the user's yes, and say the numbers. Read the meters
+  again when the run ends and report the change with the result. If the
+  user questions a running job's cost, stop it and rerun smaller.
 
 ## Reading a worker's usage
 

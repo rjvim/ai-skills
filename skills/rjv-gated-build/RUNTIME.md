@@ -20,7 +20,7 @@ connection drops mid-response. Same defense: **keep all state on disk.**
 - **Commit each approved step immediately.** A drop then loses at most
   the in-flight edit.
 - **Hand the grill off.** Hand the grill to a background command or a
-  watcher subagent (`rjv-delegate` §8); the host wakes you when it exits.
+  watcher subagent (`rjv-subagents-claude` or `rjv-subagents-codex`, "Run and watch"); the host wakes you when it exits.
   Never sleep or poll for it.
 - **Idempotent steps.** You may re-enter mid-step after a drop, so make
   side effects replay-safe (dedup keys, upserts, already-done checks).
