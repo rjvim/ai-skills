@@ -10,6 +10,21 @@ set -u
 root=$(git rev-parse --show-toplevel) || exit 2
 cd "$root" || exit 2
 
+# Private skills never go in this public repo. No `security-ok` gets past this.
+if [ "${1:-}" = --all ]; then
+  paths=$(git ls-files | grep 'rjv-private-')
+  texts=$(git grep -I -n -e 'rjv-private-' -- ':!scripts/security-check.sh' ':!SECURITY.md' | cut -c1-150)
+else
+  paths=$(git diff --cached --name-only --diff-filter=ACMR | grep 'rjv-private-')
+  texts=$(git diff --cached --unified=0 --no-color --diff-filter=ACMR -- . ':!scripts/security-check.sh' ':!SECURITY.md' |
+    grep '^+[^+].*rjv-private-\|^+rjv-private-' | cut -c1-150)
+fi
+if [ -n "$paths$texts" ]; then
+  printf 'private-skill:\n%s\n%s\n' "$paths" "$texts"
+  echo "security-check: a private skill (rjv-private-) must not go in this public repo. Remove it. Rules: SECURITY.md" >&2
+  exit 1
+fi
+
 # Emit "file<TAB>line<TAB>text" for the lines to check.
 if [ "${1:-}" = --all ]; then
   git grep -I -l -z -e '' | xargs -0 awk '{ print FILENAME "\t" FNR "\t" $0 }'
