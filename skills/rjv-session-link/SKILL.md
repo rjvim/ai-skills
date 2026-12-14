@@ -1,6 +1,6 @@
 ---
 name: rjv-session-link
-description: "Not for T3 Code: there, start workers with its delegate_task tool. Mechanism, outside T3 Code: link two agent sessions over a shared append-only thread file watched every 20 seconds, read another account's usage meters, and start another session (foreground by default; background only when asked, including dispatch.sh and OpenAI Codex CLI runner rules). Covers workers in ~/.agents/sessions.json. Use when opening, joining, watching, rotating or closing a thread, starting another session, or checking another session's usage. What travels over the link is owned by rjv-agent-relay and rjv-code-review."
+description: "Not for T3 Code: there, start workers with its delegate_task tool. Mechanism, outside T3 Code: link two agent sessions over a shared append-only thread file, read usage meters, and start another session (foreground by default; background only when asked: dispatch.sh, OpenAI Codex CLI, agy Gemini models Neon, Argon, Carbon, Hydrogen). Workers are in ~/.agents/sessions.json. Use when opening, joining, watching or closing a thread, starting another session, or checking usage. What travels over the link is owned by rjv-agent-relay and rjv-code-review."
 ---
 
 # Session link: thread file and start
@@ -34,8 +34,8 @@ the host mechanism skill (`rjv-subagents-claude` or
 
 ## Gemini workers through agy
 
-Outside T3 Code only. Start an agy run only when the user asks in this
-session or the plan's Cast names it. This table picks the model.
+Outside T3 Code only. Start an agy run only when the user asks for it
+in this session. This table picks the model.
 
 | Model (agy `--model`) | Like | Use for | Never |
 |---|---|---|---|
@@ -49,8 +49,8 @@ session or the plan's Cast names it. This table picks the model.
   subagents use Hydrogen.
 - One agy run at a time per lead session. Parallel only for build work
   the user authorised, on Neon or Hydrogen.
-- Read the meters before every run (`agy -p /usage`, see "Reading a
-  worker's usage"). Gemini 5-hour meter under 25% left: wait for its
+- Read the meters before every agy run, whether or not the user asked
+  for tracking: `agy -p /usage --model "Gemini 4 Hydrogen (Low)"`. Gemini 5-hour meter under 25% left: wait for its
   reset, or use agy's Claude models on their own meter. Weekly meter
   behind pace (percent left below the share of the week left): start
   nothing without the user's yes, and say the numbers. Read the meters
@@ -79,7 +79,7 @@ each run and log the change beside the thread. Antigravity (Gemini) meters:
 | Start | When | How |
 |---|---|---|
 | **foreground**: the default | always, unless the user asks for background | the user opens the session and hands it the thread path once |
-| **background** | only when the user asks for it in this session | Claude worker: `scripts/dispatch.sh` (below). Neon: `agy -p "<read the thread at PATH and follow it>"` as a background command. Codex: `codex:rescue` |
+| **background** | only when the user asks for it in this session | Claude worker: `scripts/dispatch.sh` (below). Neon: `agy -p "<read the thread at PATH and follow it>" --model "<model>" --add-dir <thread dir>` as a background command from the target repo, and name the model in the report. Codex: `codex:rescue` |
 
 **Never start another session yourself unless the user asks for a
 background start in this session.**

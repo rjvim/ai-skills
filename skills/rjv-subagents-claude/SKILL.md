@@ -1,6 +1,6 @@
 ---
 name: rjv-subagents-claude
-description: "Mechanism: delegate and launch subagents in Claude Code (Haiku, Sonnet, Opus): when to delegate, splitting, briefs, time boxes, watching slow work, checking results. Claude Code only; in Codex use rjv-subagents-codex. Inside T3 Code, start every worker with its delegate_task tool instead. Triggers: delegate, subagent, fan out, which model, waiting on a build or deploy, overnight run."
+description: "How-to: delegate and launch subagents in Claude Code (Haiku, Sonnet, Opus): when to delegate, splitting, briefs, time boxes, watching slow work, checking results. Claude Code only; in Codex use rjv-subagents-codex. Inside T3 Code, start every worker with its delegate_task tool instead. Use at the start of any task with legwork. Triggers: delegate, subagent, fan out, which model, waiting on a build or deploy, overnight run."
 ---
 
 # Claude Code subagents
@@ -46,7 +46,7 @@ bar.
 | Summaries, classification, a draft from a spec in the prompt | Delegate, text-only ladder |
 | Independent pieces of a bigger job | Delegate in parallel, in one message |
 | Rule-based sweeps, migrations, version bumps | A script, not an agent |
-| Waiting on a deploy, CI, a build or a remote job | Never yourself: background or watcher (see "Watch slow work") |
+| Waiting on a deploy, CI, a build or a remote job | Never yourself: background or watcher (see "Run and watch") |
 
 Delegating has fixed overhead (splitting, briefing, reviewing). Below
 that overhead, do it yourself.
@@ -56,7 +56,8 @@ that overhead, do it yourself.
 Each piece fits one time box, names its files, commands and done
 criteria, is independent or explicitly ordered, and returns a few
 distilled lines (`file:line`, a diff, a verdict). A piece that does not
-fit the largest box is split again before launch.
+fit the largest box is split again before launch. Done when every
+piece passes all four checks.
 
 The worker sees only the brief:
 
@@ -64,14 +65,14 @@ The worker sees only the brief:
 Goal:    one sentence, what done looks like
 Where:   exact files, dirs and commands allowed
 Know:    facts you already have, so it does not rediscover them
-Do not:  what to leave alone; start no subagents of your own
+Do not:  what to leave alone
 Return:  the shape you want back (file:line list, diff, verdict)
 Budget:  10 min; at 20 min you will be stopped. Push as soon as done.
 Limits:  no polling long runs; one browser job machine-wide;
          never stash; never --no-verify
 ```
 
-Never put real secrets, credentials or customer data in a brief. Code
+Never put real secrets, credentials or customer data in any brief. Code
 that handles them is fine; the values are not.
 
 ## Time boxes and the 2x stop
@@ -99,6 +100,12 @@ let a worker run past 2x because it says it is waiting.
   the cheapest rung, 5 or 10 min box. Brief it with what to watch, how
   to read state, what counts as done or failed. It returns only the URL
   or the failing log lines; you diagnose.
+- Check `uptime` before a heavy job; over 16 means wait. Never start a
+  dev server per worker. Cap heavy runs (tests, tsc, fallow) at two
+  machine-wide with a lock wrapper, and run fallow once at merge.
+- On a long multi-worker run, every 5 minutes kill your own processes
+  older than 20 minutes at under 1% CPU, and orphaned headless
+  browsers. Never touch other repos' processes.
 - Never sit in a foreground sleep, poll loop or blocking wait. Keep
   working, or talk with the user.
 
@@ -132,8 +139,8 @@ let a worker run past 2x because it says it is waiting.
   the saving. A subagent whose only job is one shell call to another
   agent (a forwarder) goes on Haiku.
 - **Stakes raise the floor.** Money, data, production, security, access
-  control and migrations go to Sonnet or higher, or to Gemini 4 Neon or
-  Carbon. Any code may go to Claude or Gemini (the user said so on
+  control and migrations go to Sonnet or higher, or to Gemini 4 Neon
+  and up, or Codex Terra or higher. Any code may go to Claude or Gemini (the user said so on
   2026-12-06).
 - **Codex reviews.** The user relays them by hand (`rjv-code-review`).
   Start Codex yourself only when the user asks or the plan's Cast names

@@ -193,6 +193,8 @@ install, and no other skill points to them.
 - `rjv-opencode-agents`: watched opencode runs as a cheap delegation lane.
 - `rjv-codex-ollama-subagents`: local Ollama models as Codex or opencode
   workers.
+- `rjv-delegate`: delegation policy. Its rules now stand in
+  `rjv-subagents-claude` and `rjv-subagents-codex`.
 
 ## License
 
