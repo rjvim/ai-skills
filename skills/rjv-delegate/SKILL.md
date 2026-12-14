@@ -20,10 +20,17 @@ stall on difficulty.
 
 ## Mechanisms
 
+**Inside T3 Code there is one mechanism: its `delegate_task` tool**, for
+every worker, also one of your own kind. You are in T3 Code when the
+session has that tool. Never start a worker from the shell, through an
+agent's server, or with your built-in helper tool there: the user can't
+see or stop it. The skills below still say which model fits. Outside T3
+Code:
+
 - **Claude subagents**: `rjv-subagents-claude` (Haiku, Sonnet, Opus).
 - **Codex subagents**: `rjv-subagents-codex` (Luna, Terra, Astra).
-- **Other sessions or accounts**: inside T3 Code, its `delegate_task`
-  tool. Anywhere else, `rjv-session-link` (shared thread file, dispatch).
+- **Other sessions or accounts**: `rjv-session-link` (shared thread file,
+  dispatch).
 
 ## 1. Do it yourself, or delegate
 
@@ -77,7 +84,8 @@ or `rjv-subagents-codex`).
 
 ### Gemini workers through agy (Antigravity CLI)
 
-Starting an agy run follows `rjv-session-link` (only when the user asks
+Inside T3 Code, start Gemini with `delegate_task`, never with `agy -p`.
+Outside it, starting an agy run follows `rjv-session-link` (only when the user asks
 in this session, or the plan's Cast names it). This table picks the
 model once you do.
 
@@ -93,7 +101,7 @@ model once you do.
   subagents use Hydrogen.
 - **One agy run at a time per lead session.** Parallel only for build
   work the user authorised, on Neon or Hydrogen.
-- Run: `agy -p "Read <brief.md> in full and follow it exactly." --model
+- Run, outside T3 Code only: `agy -p "Read <brief.md> in full and follow it exactly." --model
   "<model>" --add-dir <brief dir>` as a background command from the
   target repo (flags per `rjv-session-link`). Name the model in the report.
 

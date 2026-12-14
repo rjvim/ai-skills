@@ -1,9 +1,13 @@
 ---
 name: rjv-opencode-worker
-description: "Mechanism: drive an opencode session as a worker over rjv-session-link. Opencode does not wake on watcher output, so the lead posts every item with relay-opencode.sh: it compacts the session, appends the entry and nudges through the opencode server API. Triggers: the worker is opencode, nudge or wake an opencode session, worker sits idle waiting for the lead, compact or context too large, \"Timed out waiting for response headers\", worker retries forever or stops silently."
+description: "Not for T3 Code: there, start OpenCode with its delegate_task tool. Mechanism, outside T3 Code: drive an opencode session as a worker over rjv-session-link. Opencode does not wake on watcher output, so the lead posts every item with relay-opencode.sh: it compacts the session, appends the entry and nudges through the opencode server API. Triggers: the worker is opencode, nudge or wake an opencode session, worker sits idle waiting for the lead, compact or context too large, \"Timed out waiting for response headers\", worker retries forever or stops silently."
 ---
 
 # opencode worker: wake it through the server API
+
+**Never use this skill inside T3 Code.** You are in T3 Code when the
+session has the `delegate_task` tool. Stop reading and start OpenCode with
+that tool, so the user can see and stop it.
 
 Tested 2026-12-05, opencode 2.4.5 with qwen4 via Ollama as a foreground
 worker: the worker ran `watch-thread.sh` as a background command, the
