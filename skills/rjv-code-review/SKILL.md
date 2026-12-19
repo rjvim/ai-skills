@@ -15,6 +15,8 @@ A stated scope limits what you report on. It does not limit what you read. When 
 
 When you run the review loop with Codex or Neon (writing a round brief, opening the review thread, reading a round result, or cleaning up the round files under `~/Projects/agent-files/reviews/`), read [`ROUNDS.md`](ROUNDS.md). Starting a reviewer yourself follows `rjv-session-link`; the plan's Cast (`rjv-gated-build`) may name a self-started reviewer. Otherwise the user starts it and hands it the thread path, or relays each file by hand.
 
+Open the review with scope, before code quality. For each new file, component, model or dependency, ask: should it exist under the written rules (playbooks, standards, the plan's stated limits)? If the plan or the brief contradicts a written rule, the written rule wins. Report it as a finding.
+
 ## Before judging the diff
 
 1. State the behavior the change promises and the old behavior it must preserve.

@@ -90,6 +90,7 @@ stop after [success cond] OR [N iters] OR [$/token budget], verifier = [test/bui
   write the open blockers to the anchor doc and STOP that step. "Parked, here's
   why" beats a faked approval. This is non-negotiable when money or safety is at
   stake.
+- **Every decision and approval names the rule it rests on.** A decision that conflicts with a written rule (playbook, standard, spec) is void, whatever the plan says. A reviewer checks the slice against that rule, not only against the plan.
 - **Living plan / reach-backs.** A grill that invalidates an EARLIER approved step
   → reopen, fix, re-test, re-grill, LOG the reach-back. A locked-in wrong step is
   worse than a reopened one.

@@ -147,6 +147,8 @@ the starting default. When the mix of work shifts, recast and log it as
 a Decision with the why. Casting rules for gated builds live in
 `rjv-gated-build` (`CASTING.md`).
 
+**A plan line may narrow a written rule, never widen it.** If a plan line contradicts a playbook, standard or skill, the written rule wins. Fix the plan line.
+
 ## Build-mode gate: classify before code
 
 At plan creation and every reconcile, record exactly one `Build mode` by
