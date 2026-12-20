@@ -12,18 +12,7 @@ with your built-in helper tool there: the user can't see or stop it.
 The rules below still say what to delegate and how to brief it. Outside
 T3 Code, other sessions or accounts go through `rjv-session-link`.
 
-Big model on this host: **Opus** or **Fable**.
-
-## Ladders and rungs
-
-| Job needs… | Ladder (cheap → dear) |
-|---|---|
-| **Repo tools** (recon, file reads, edits, commands) | Haiku → Sonnet → Opus |
-| **Self-contained text** (context fits in prompt) | Haiku → Sonnet |
-
-| Rung | Mechanical | Standard | Hard |
-|---|---|---|---|
-| Claude subagent | Haiku | Sonnet | Opus |
+Which model for which job: use the model table in your global instructions or model skill.
 
 ## Time boxes
 
@@ -43,7 +32,7 @@ bar.
 | Design, trade-off, unknown root cause, final verify | Yourself |
 | Recon across many files, "where is X" | Delegate to a cheap repo-tool worker |
 | Mechanical edits, renames, tests from a spec | Delegate |
-| Summaries, classification, a draft from a spec in the prompt | Delegate, text-only ladder |
+| Summaries, classification, a draft from a spec in the prompt | Delegate |
 | Independent pieces of a bigger job | Delegate in parallel, in one message |
 | Rule-based sweeps, migrations, version bumps | A script, not an agent |
 | Waiting on a deploy, CI, a build or a remote job | Never yourself: background or watcher (see "Run and watch") |
@@ -135,17 +124,4 @@ let a worker run past 2x because it says it is waiting.
 - **Always set `model` explicitly** when spawning a subagent so it does
   not inherit the parent's model. Silent inheritance is the most common
   leak.
-- **Unsure means one rung up.** A failed cheap attempt costs more than
-  the saving. A subagent whose only job is one shell call to another
-  agent (a forwarder) goes on Haiku.
-- **Stakes raise the floor.** Money, data, production, security, access
-  control and migrations go to Sonnet or higher, or to Gemini 4 Neon
-  and up, or Codex Terra or higher. Any code may go to Claude or Gemini (the user said so on
-  2026-12-06).
-- **Codex reviews.** The user relays them by hand (`rjv-code-review`).
-  Start Codex yourself only when the user asks or the plan's Cast names
-  it (`rjv-session-link`); default model is `gpt-6.1-sol` at low effort
-  unless the user names another.
-- **Unattended runs.** Cheap rungs only for legwork. No Opus subagents
-  unless the piece is Hard.
 - **Global instructions** live at `~/.claude/CLAUDE.md`.
