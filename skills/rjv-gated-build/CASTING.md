@@ -10,8 +10,8 @@ run, so the human picks the driver. Choose by run length and stakes:
 | Orchestrator | Pick when | Reviewer it then requires |
 |---|---|---|
 | **Opus** (flagship) | short / interactive, or design-heavy where the driver's own judgment carries the loop | may self-review MECHANICAL steps only; high-stakes still gets an independent cross-vendor reviewer |
-| **Sonnet** (mid) | long autonomous / overnight: the all-night loop at ~1/5 Opus per-turn cost | never self-reviews non-trivial work → cast an **Opus** reviewer; live-money adds a **Codex** cross-grill |
-| **Codex** (external CLI) | repo-heavy mechanical drives | casts its reviewer cross-vendor via a forwarder/bridge (execution bindings below); high-stakes → Claude/Opus reviewer |
+| **Sonnet** (mid) | long autonomous / overnight: the all-night loop at ~1/5 Opus per-turn cost | never self-reviews non-trivial work → cast a **top reviewer from your model table**; live-money adds a **Codex** cross-grill |
+| **Codex** (external CLI) | repo-heavy mechanical drives | casts its reviewer cross-vendor via a forwarder/bridge (execution bindings below); high-stakes → a top reviewer from your model table, from another maker |
 
 **Reviewer floor: stakes first, orchestrator tier second.** The reviewer is at
 least as strong as the orchestrator. Above mechanical work, independence is
@@ -26,7 +26,8 @@ independent review, even at flagship.
 
 **Execution bindings.** Each cast needs a transport; use what exists:
 
-- External CLI Author/Reviewer (Codex-class) → its plugin or a thin Bash forwarder
+- Inside T3 Code: its `delegate_task`, for every role.
+- Outside T3 Code: external CLI Author/Reviewer (Codex-class) → its plugin or a thin Bash forwarder
   subagent (e.g. Codex rescue in Claude Code): one call in, stdout back.
 - Intra-family cheap Author → subagent spawn, model set explicitly.
 

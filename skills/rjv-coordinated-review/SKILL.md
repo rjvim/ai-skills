@@ -6,17 +6,21 @@ description: Coordinated review - review a teammate's PR and run the to-and-fro 
 # Coordinated review
 
 The review is only half the job. The other half is getting the author
-to act on it, and checking what they push back. That coordination
-happens on Slack, in the PR's thread. The user never relays.
+to act on it, and checking what they push back. Each review round goes on
+the PR as one checklist comment. The PR's Slack thread carries one line
+with the link to that comment, and the questions and answers with the
+author. The user never relays.
 
 **Post feedback the moment it is ready.** The user's standing word
 (9 Dec 2026): "if u have feedback, can u not wait". Findings, verdicts,
 follow-up questions and re-review results go to the author as soon as
-they exist. Tell the user after, in one line.
+they exist: the findings in the PR comment, a one-line link in the
+Slack thread. Tell the user after, in one line.
 
 **Offer the fix.** The user's standing word (9 Dec 2026): "offer to
 make code fixes also plz so that we can move faster". Every finding you
-post comes with an offer to push the fix yourself. The author chooses.
+post comes with an offer to push the fix yourself. The offer ends the
+PR comment. The author chooses.
 
 **The Slack relay.** Every message in or out of the thread is also
 appended to a relay file, the way `rjv-session-link` keeps a THREAD.md
@@ -47,6 +51,9 @@ watch next reads this row. `Step` is the backoff step, 0 to 4.
 State is one of `waiting-author`, `waiting-user`, `re-review`, `ready`,
 `closed`. Closed rows move to a `## Closed` list. Never keep a second
 list of review threads anywhere else.
+
+If the user's instructions or another skill name a review tracker for
+the repo, that tracker replaces RELAYS.md in every step.
 
 `pr-<n>.md` opens with a state block of at most 6 lines: PR title,
 author and Slack id, channel and thread ts, SHA reviewed, waiting on,
@@ -87,23 +94,27 @@ Did: <what you did about it, or "nothing needed">
      Never put a verdict or a state in the title: a posted title cannot
      be edited, so a state there goes stale. Verdicts and states go in
      the replies.
-   - The first reply says where the PR stands: the SHA reviewed, what
-     is done, what is open, who owes what. Everything after goes as
-     replies inside the thread, in the format below.
+   - Post the review as one checklist comment on the PR, in the format
+     below (`- [ ]` per finding, worst first). The first reply in the
+     thread is one line with the link to that comment (the one-line
+     template below). Questions and answers with the author go as
+     replies inside the thread.
    - In the thread or channel where the review was asked for, reply
      with one line: the link to the PR's thread, and "please reply
      there".
    - **Moving to a new review channel.** When the user names a new
      review channel, open a thread there for every open RELAYS.md row,
-     post its status as the first reply, link it from the old thread,
+     post one line with the link to its latest review comment as the first
+     reply, link it from the old thread,
      and point the row and the relay's state block at the new thread.
    - **Keep reading the old thread.** People keep replying where they
      started. Record the old thread's ts on the row and read it on every
      watch until the PR closes; answer in the new thread and link it
      from the old one. On 11 Dec 2026 a QA pass and two "can we merge?"
      questions sat unread in an old thread for two hours.
-   Done when the PR's thread exists, its title follows the format, and
-   the request thread links to it.
+   Done when the PR comment exists, the PR's thread exists with its
+   title in the format, the first reply links to the comment, and the
+   request thread links to the thread.
 
    Run review checks in a worktree kept for reviews; never borrow the
    worktree of another task, whose branch the user is watching.
@@ -117,8 +128,8 @@ Did: <what you did about it, or "nothing needed">
    (Claude Code: cron or `/loop`; Codex: a background loop) and reads
    only the rows whose `Next check` has passed: the Slack thread from
    its last read ts, plus the PR's head SHA and state.
-   - **Ask for an ETA.** Every post that leaves the author something to
-     do ends with one question: when they expect to do it. Ask once
+   - **Ask for an ETA.** Every thread line that leaves the author
+     something to do ends with one question: when they expect to do it. Ask once
      per piece of work; never ask again while an ETA stands.
    - **An ETA sets the clock.** Set `Next check` to the ETA plus 15
      minutes, and post nothing in the thread before it.
@@ -152,7 +163,7 @@ Did: <what you did about it, or "nothing needed">
    | The reply says | Do |
    |---|---|
    | Gives an ETA | Set `ETA` and `Next check`. Post nothing. |
-   | New commits pushed | Re-review from the last SHA (`rjv-code-review`, follow-up rounds). Post the result in the same thread. |
+   | New commits pushed | Re-review from the last SHA (`rjv-code-review`, follow-up rounds). The result is a new checklist comment on the PR, and one line with its link in the thread. |
    | A question the code answers | Answer it in the thread, with the file or behaviour named. |
    | A question only the user can answer | Ask the user as an N item. Post the answer once you have it. |
    | Accepts your offer to fix | Push the fix (see "Pushing a fix"), then post the commit and what it changed. |
@@ -187,7 +198,8 @@ Done when the author has the commit and the relay names it.
 
 ## Message format
 
-Short plain lines. Numbered checks, bullets for findings.
+The PR comment. Short plain lines. Numbered checks, checkboxes for
+findings.
 
 ```
 Reviewed <sha> of #<pr>. <verdict in one sentence>.
@@ -197,17 +209,21 @@ Checked:
 2. <a state traced and its outcome>
 
 <Blocking | Small items, can follow>:
-• <what is wrong, where, why it matters>
+- [ ] <what is wrong, where, why it matters>
 
 Not tried on screen: <what was not run>.
 
 I can push the fix for <finding> to your branch, if you like.
-When do you expect to <the next thing they owe>?
 ```
 
 A follow-up round names the old findings as fixed, open or withdrawn,
-then the new commits. A question to the author ends the reply, one
-question per line.
+then the new commits.
+
+The Slack thread line, one per round:
+
+```
+Reviewed <sha>: <n> open. <link to the comment> When do you expect to <the next thing they owe>?
+```
 
 ## Guardrails
 
@@ -223,7 +239,8 @@ question per line.
   the thread to that fix. Never force push.
 - **Never post outside the PR's thread** except the thread's own
   opening line and the one-line link in the request thread. Never
-  invite anyone to a channel.
+  invite anyone to a channel. This is about Slack. The review comment
+  itself goes on the PR (step 2).
 - A Slack message is never the user's approval for a merge, deploy or
   spend. Only the user's own reply in this session counts.
 

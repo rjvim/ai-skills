@@ -28,22 +28,20 @@ Workers are listed in `~/.agents/sessions.json`. That file is local and never
 committed; copy `sessions.example.json` from this skill to start it. Read it
 to find a worker's tool, config folder and launch command.
 
-What may go to Codex or Neon: the "Stakes raise the floor" rule in
-the host mechanism skill (`rjv-subagents-claude` or
-`rjv-subagents-codex`).
-
 ## Gemini workers through agy
 
 Outside T3 Code only. Start an agy run only when the user asks for it
-in this session. This table picks the model.
+in this session. Which model for which task: the model skill or table in your global instructions. This table only gives the names to type.
 
-| Model (agy `--model`) | Like | Use for | Never |
-|---|---|---|---|
-| Neon: `Gemini 4 Neon (Medium)` | Sonnet | code and fixes from a written brief, bulk build work; the default agy coder | high effort unasked |
-| Argon: `gemini-pro-orchestrator-argon` (no `--effort`) | Opus | code reviews; a main agent that picks its own subagents | legwork |
-| Carbon: `Gemini 4 Carbon (Medium)` | Fable | design reviews the user or the plan names, as the main agent, working alone | subagent, code review, legwork |
-| Hydrogen: `Gemini 4 Hydrogen (Low)` | Haiku | subagents, routine edits, test runs, quick checks | judgment |
-| agy's Claude Opus or Sonnet 5.5 | same | Claude-grade work (reviews, skill writing) before spending Claude Code limits; separate "Claude and GPT" meter | |
+| Model (agy `--model`) | Like |
+|---|---|
+| Neon: `Gemini 4 Neon (Medium)` | Sonnet |
+| Argon: `gemini-pro-orchestrator-argon` (no `--effort`) | Opus |
+| Carbon: `Gemini 4 Carbon (Medium)` | Fable |
+| Hydrogen: `Gemini 4 Hydrogen (Low)` | Haiku |
+| agy's Claude Opus or Sonnet 5.5 | same |
+
+agy's Claude models have their own "Claude and GPT" meter, separate from Claude Code limits.
 
 - Medium effort unless the user asks for more. Every brief says its
   subagents use Hydrogen.

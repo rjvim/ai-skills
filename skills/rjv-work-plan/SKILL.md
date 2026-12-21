@@ -136,7 +136,7 @@ creation. Every resume plays its role without renegotiating:
 ## Cast
 Orchestrator: claude-code @ fable        ← holds this plan, integrates
 Author:       claude (main session)      ← or: codex
-Reviewer:     codex via codex:rescue     ← explicit APPROVED gates each step (gated builds)
+Reviewer:     a top model from another maker than the author  ← started with delegate_task in T3 Code; explicit APPROVED gates each step (gated builds)
 Subagents:    haiku = sweeps/forwarders · sonnet = routine code   ← picked per task via the host mechanism
 Human gates:  spec sign-off · USER-flagged decisions · live/prod switches
 ```

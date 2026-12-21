@@ -116,6 +116,9 @@ A loop can run 10 to 20 rounds. Keep every round in the brief and
 result files only. Posting each round to the PR or the issue buries the
 thread and slows the loop.
 
+Exception: when the user's or the project's instructions ask for every
+round on the PR, post each round there as one checklist comment.
+
 When the review is done, write one summary in the place the project
 records reviews (for example one PR comment with the head SHA, the
 reviewers, the round count, what ran and any accepted risk). If the
