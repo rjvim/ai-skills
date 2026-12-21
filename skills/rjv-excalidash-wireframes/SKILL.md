@@ -5,7 +5,7 @@ description: "How-to: draw hand-drawn UI wireframes and journey boards on the us
 
 # Wireframes and journey boards
 
-**Boards are on Excalidraw Plus until the trial ends (about 2026-12-22);
+**Boards are on Excalidraw Plus;
 local ExcaliDash is paused.** `rjv-excalidash-drawing` opens with where the
 boards are and how to write to them safely. Where this skill says
 "push live", follow those rules.

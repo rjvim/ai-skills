@@ -5,12 +5,10 @@ description: "How-to: draw free-form diagrams on the user's Excalidraw Plus boar
 
 # Free drawing on Excalidraw
 
-## Where the boards are: Excalidraw Plus, for the trial
+## Where the boards are: Excalidraw Plus
 
-From 2026-12-08 until the trial ends (about 2026-12-22), every board is on
-Excalidraw Plus. **Never start local ExcaliDash, push to it or edit its
-boards until the user says so.** When the trial ends, ask the user
-whether to stay on Plus before drawing anything.
+Every board is on Excalidraw Plus, and stays there (Rajiv, 2026-12-21). **Never start local ExcaliDash, push to it or edit its
+boards until the user says so.**
 
 | Thing | Where |
 |---|---|
