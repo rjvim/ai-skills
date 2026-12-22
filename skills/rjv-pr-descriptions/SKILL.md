@@ -130,8 +130,11 @@ template. Do not infer a screen from a function name.
 ## Voice
 
 Plain English. Short sentences. One idea per line. Write from the tester's
-view: what they do, then what they see. Hard-wrap the source at 72
-characters so diffs stay readable.
+view: what they do, then what they see.
+
+**Never break a line inside a paragraph or a list item.** Write each one as
+one source line, however long. GitHub shows every newline in a PR body as a
+line break, so wrapped text fills only half the page.
 
 Do not write:
 
@@ -238,6 +241,7 @@ Answer each. Any "no" means fix it and re-check.
    then observe a result?
 6. Is it inside every cap above?
 7. Does every line tell the reviewer something the PR title did not?
+8. Is every paragraph and list item one source line?
 
 ### Updating an existing description
 
