@@ -1,6 +1,6 @@
 ---
 name: rjv-monochart
-description: "How-to: draw a system as a terminal-native text diagram (boxes, rails, arrows) for a README, code comment or chat. Covers topology (fan-out), flow (decisions, loops) and the compact mini-monochart, via PLAN-DRAW-VERIFY. Triggers: monochart, mini-monochart, draw a flowchart, flowchart this, diagram it, draw the flow, ascii diagram, terminal diagram, box diagram, sketch the architecture, show the topology."
+description: "How-to: draw a system as a terminal-native text diagram (boxes, rails, arrows) for a README, code comment or chat. Covers topology (fan-out), flow (decisions, loops) the compact mini-monochart, and the pathchart (a user's happy paths with what can go wrong at each step), via PLAN-DRAW-VERIFY. Triggers: monochart, mini-monochart, pathchart, happy paths, user journey as text, draw a flowchart, flowchart this, diagram it, draw the flow, ascii diagram, terminal diagram, box diagram, sketch the architecture, show the topology."
 ---
 
 # monochart: draw a system in text, in the terminal
@@ -8,6 +8,7 @@ description: "How-to: draw a system as a terminal-native text diagram (boxes, ra
 WHAT: box + arrow picture. pure text. no render tool. goes in README, comment, chat.
 WHY: cheap. read at glance. git-diffable. renders anywhere monospace runs.
 TWO KINDS: **topology** (boxes fan out, who talks to who) · **flow** (decisions, loops, steps).
+USER'S STEPS + what can go wrong at each: that is a **pathchart**. read `pathchart.md`, skip the rest of this file.
 
 > **VOICE: read this first.** This file is written terse to stay small. The
 > diagram you draw is written in plain words for a stranger: `return
