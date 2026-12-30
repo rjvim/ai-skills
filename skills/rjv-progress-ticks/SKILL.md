@@ -121,8 +121,10 @@ signed-out account), say "usage unreadable" once and carry on.
 ## 5. Schedule the tick, only when the user asks for one (Claude Code)
 
 Draw the bars when the user asks or a worker reports. Set a schedule only
-when the user asks for one, and always longer than 30 minutes: each tick
-makes the session read its whole chat again. Create it with CronCreate,
+when the user asks for one: each tick makes the session read its whole
+chat again. Make it longer than 30 minutes, unless the user names a
+shorter time. For a shorter one, let a small helper watch, and end the
+timer when the thing it watches ends. Create it with CronCreate,
 `0 * * * *` unless the user names another interval. Its prompt:
 
 ```text
