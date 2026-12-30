@@ -1,6 +1,6 @@
 ---
 name: rjv-progress-ticks
-description: "How-to: progress bars for a multi-task job, drawn from its markdown task table with recent commits and the workers' usage meters, shown on a schedule (default every 10 minutes). Use when the user asks for a progress bar, progress ticks, progress updates every N minutes, usage tracking while agents work, or diligent tracking of work another session or agent is doing. The tracking table rules belong to the repo's own project skill; relay threads to rjv-session-link."
+description: "How-to: progress bars for a multi-task job, drawn from its markdown task table with recent commits and the workers' usage meters, shown when the user asks or a worker reports. Use when the user asks for a progress bar, progress ticks, progress updates on a schedule, usage tracking while agents work, or diligent tracking of work another session or agent is doing. The tracking table rules belong to the repo's own project skill; relay threads to rjv-session-link."
 ---
 
 # Progress ticks
@@ -118,10 +118,12 @@ passes 70%, say so in the bold line, so the user can move work before
 the account stops. If a meter does not print (an untrusted folder, a
 signed-out account), say "usage unreadable" once and carry on.
 
-## 5. Schedule the tick (Claude Code)
+## 5. Schedule the tick, only when the user asks for one (Claude Code)
 
-Create a recurring job with CronCreate, `*/10 * * * *` unless the user
-names another interval. Its prompt:
+Draw the bars when the user asks or a worker reports. Set a schedule only
+when the user asks for one, and always longer than 30 minutes: each tick
+makes the session read its whole chat again. Create it with CronCreate,
+`0 * * * *` unless the user names another interval. Its prompt:
 
 ```text
 Progress tick. First, if a worker report arrived that the task table does

@@ -101,7 +101,7 @@ let a worker run past 2x because it says it is waiting.
 ## Parallel and unattended limits
 
 - At most 5 workers at once. Past 5, run in waves.
-- Unattended (overnight, user away): at most 2 at once, in waves. No
+- The limit is 5, also at night and when the user is away. No
   nesting: say in every brief that the worker starts no sub-agents. Write
   the total worker count in the plan first; at the cap, finish solo. In
   the morning report the workers launched per model.

@@ -124,10 +124,11 @@ Did: <what you did about it, or "nothing needed">
    RELAYS.md.
    Done when the row, the state block and Slack agree.
 
-4. **Watch with backoff.** One recurring job runs every 15 minutes
-   (Claude Code: cron or `/loop`; Codex: a background loop) and reads
-   only the rows whose `Next check` has passed: the Slack thread from
-   its last read ts, plus the PR's head SHA and state.
+4. **Watch with backoff.** Set no recurring job. Read the
+   open threads when the user asks, and when you are awake for other
+   work and a row's `Next check` has passed: at most once an hour. For
+   each row, read the Slack thread from its last read ts, plus the PR's
+   head SHA and state.
    - **Ask for an ETA.** Every thread line that leaves the author
      something to do ends with one question: when they expect to do it. Ask once
      per piece of work; never ask again while an ETA stands.
@@ -137,25 +138,18 @@ Did: <what you did about it, or "nothing needed">
 
      | Step | Next check after |
      |---|---|
-     | 0 | 15 min |
-     | 1 | 30 min |
-     | 2 | 1 hour |
-     | 3 | 2 hours |
-     | 4 | 4 hours, the cap |
+     | 0 | 1 hour |
+     | 1 | 2 hours |
+     | 2 | 4 hours, the cap |
 
    - **Any new reply or push resets** the row to step 0.
-   - **Nudge at most once.** An ETA passed with nothing new, or step 4
+   - **Nudge at most once.** An ETA passed with nothing new, or step 2
      reached with no reply: post one short nudge that asks for a new
      ETA. After that, no more posts until the author replies; tell the
      user the row is stuck.
    - Checks run 9 am to 9 pm in the author's time zone; a `Next check`
      outside that moves to 9 am.
-   - **Working hours: every 5 minutes.** From 10 am to 7 pm (Rajiv, 11
-     Dec 2026) a second job runs every 5 minutes, reads every open
-     row's thread whatever its `Next check`, and reads the review
-     channel for new requests. Backoff and nudges apply outside those
-     hours only.
-   Done when the job is scheduled and every open row has a `Next check`.
+   Done when every open row has a `Next check`.
 
 5. **Act on each new reply.** Append an `in` entry first, then walk
    this table, top row first. Append an `out` entry for what you post.
@@ -180,7 +174,7 @@ Did: <what you did about it, or "nothing needed">
 6. **Close.** When the PR merges or closes, append a closing entry,
    set the state block and the row to `closed`. When no row is open,
    stop the watch job.
-   Done when RELAYS.md, the relays and the scheduled jobs agree.
+   Done when RELAYS.md and the relays agree.
 
 ## Pushing a fix
 
