@@ -1,6 +1,6 @@
 ---
 name: rjv-ts-code-style
-description: "How-to: write and wire strict TypeScript and TSX in a pnpm monorepo—imports (package names, ./, @/ for bundled code, #src/ for Node-run code, never ../), kebab-case files, shared tsconfig package, no enums or any. Use when writing, moving, converting or reviewing .ts/.tsx files, package.json or tsconfig.json."
+description: "How-to: write and wire strict TypeScript and TSX in a pnpm monorepo—imports (package names, ./, @/ for bundled code, #src/ for Node-run code, ../ only in tests and scripts), kebab-case files, shared tsconfig package, no enums or any. Use when writing, moving, converting or reviewing .ts/.tsx files, package.json or tsconfig.json."
 ---
 
 # TypeScript code style
@@ -13,18 +13,21 @@ Pick by where the target lives:
 
 | Target | Write | Example |
 |---|---|---|
-| a file in the same folder | `./` | `import { esc } from './svg.ts'` |
-| another package | its package name | `import { bind } from '@acme/engine'` |
-| elsewhere in a package a bundler builds (browser code, apps) | `@/` (tsconfig `paths`) | `import { layoutOf } from '@/grid/input.ts'` |
-| elsewhere in a package Node runs (CLI, servers, libraries Node imports) | `#src/` (package.json `imports`) | `import { StaleBase } from '#src/store.ts'` |
+| a file in the same folder, or a folder below it | `./` | `import { esc } from './svg.ts'` |
+| another package | its package name, in `exports` and in `dependencies` | `import { bind } from '@acme/engine'` |
+| elsewhere in the same package, when every file of it is open to other packages | the package's own name | `import { Button } from '@acme/screens/parts/button.tsx'` |
+| elsewhere in the same package, with private files or a finished copy in `dist/` | `#src/` (test files also `#test/`) | `import { StaleBase } from '#src/store.ts'` |
+| elsewhere in the same app, which a bundler builds (browser code, apps) | `@/` (tsconfig `paths`) | `import { layoutOf } from '@/grid/input.ts'` |
+| elsewhere in the same app, which Node runs without a bundler | `#src/`, `#test/` (package.json `imports`) | `import { serve } from '#src/server.ts'` |
 
-- **Never `../`.** One `../` today becomes `../../../` after the next move, and it hides where the file is.
+- **Never `../`**, except in tests, scripts and settings files that sit outside the folders these names reach (for example a `.mjs` script). One `../` today becomes `../../../` after the next move, and it hides where the file is.
+- A package's own name reaches only what the package opens to others. A private file is not open, so the name cannot reach it; in a package with a finished copy in `dist/`, the name leads to that copy, which is old until the next build.
 - Node runs `.ts` by stripping types and never reads tsconfig `paths`. So `@/` in a Node-run package passes the type-check and fails at run time with "module not found"; Node-run packages use `#src/`.
-- Declare the Node alias once per package: `"imports": { "#src/*": "./src/*" }`. Node (14.6+), TypeScript, Vitest and esbuild all read it. It must start with `#`: an `@` name means an npm scope.
+- Declare the Node aliases once per package: `"imports": { "#src/*": "./src/*", "#test/*": "./test/*" }`. Node (14.6+), TypeScript, Vitest and esbuild all read it. It must start with `#`: an `@` name means an npm scope.
 - Write the real extension (`.ts`, `.tsx`) on every relative and aliased import. Node needs it; `allowImportingTsExtensions` allows it.
 - Never reach into another package's files (`@acme/engine/src/...`): import what its `exports` offers, and add to that `exports` when something is missing.
 
-Done when `rg "(from|import\()\s*['\"]\.\./" --glob '*.{ts,tsx}'` finds nothing and every import is a package name, `./`, `@/` or `#src/`.
+Done when `rg "(from|import\()\s*['\"]\.\./" --glob '*.{ts,tsx}'` finds nothing outside tests and scripts, and every other import is a package name, `./`, `@/`, `#src/` or `#test/`.
 
 ## 2. Packages and files
 
