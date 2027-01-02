@@ -1,6 +1,6 @@
 // Browser side of screen-measure.mjs. Runs in the page, reads it, changes nothing
 // except the scroll position (put back at the end). Returns a JSON string.
-// Options come from window.__screenReviewOpts: { primary, title, scrolls }.
+// Options come from window.__screenReviewOpts: { primary, title, scrolls, form, expect }.
 //
 // Every limit is a number in LIMITS, with its reason. Change a limit here only
 // with a source; the reviewer's report quotes these numbers.
@@ -57,6 +57,19 @@
     }
     return true;
   };
+  // A control drawn 1 px big or clipped away (sr-only radio of a tab control, hidden checkbox):
+  // the person taps something else, so it is not measured. proxyOf finds that something.
+  const visuallyHidden = el => {
+    const b = el.getBoundingClientRect(), cs = styleOf(el);
+    return (b.width <= 2 && b.height <= 2) || /rect\(\s*0(px)?[ ,]+0(px)?[ ,]+0(px)?[ ,]+0(px)?\s*\)/.test(cs.clip) || /inset\(\s*(50%|100%)/.test(cs.clipPath);
+  };
+  const proxyOf = el => {
+    const cands = [...(el.labels || []), el.nextElementSibling, el.previousElementSibling, el.closest('[role=tab], [role=radio], [role=checkbox]')]
+      .filter(c => c && c !== el && shown(c) && !visuallyHidden(c));
+    let best = null, area = 0;
+    for (const c of cands) { const b = c.getBoundingClientRect(); if (b.width * b.height > area) { area = b.width * b.height; best = c; } }
+    return best;
+  };
   const SKIP = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEMPLATE', 'HEAD', 'META', 'LINK', 'TITLE']);
   const CONTROL = 'input:not([type=hidden]), select, textarea, button, [role=button]';
   const MEDIA = 'img, svg, video, canvas, picture, [role=img]';
@@ -75,7 +88,7 @@
       if (!rs.length) continue;
       if (!textByEl.has(p)) textByEl.set(p, []);
       textByEl.get(p).push(...rs);
-    } else if (n.matches && (n.matches(CONTROL) || n.matches(MEDIA)) && !SKIP.has(n.tagName) && !seenEl.has(n) && shown(n)) {
+    } else if (n.matches && (n.matches(CONTROL) || n.matches(MEDIA)) && !SKIP.has(n.tagName) && !seenEl.has(n) && shown(n) && !(n.matches(CONTROL) && visuallyHidden(n))) {
       const b = n.getBoundingClientRect();
       if (b.width > 0 && b.height > 0) { seenEl.add(n); items.push({ el: n, kind: n.matches(CONTROL) ? 'control' : 'media', rects: [b], fixed: isFixed(n) }); }
     }
@@ -121,6 +134,34 @@
   const metaContent = meta ? meta.getAttribute('content') : null;
   const metaBad = !metaContent || !/width\s*=\s*device-width/.test(metaContent) || /user-scalable\s*=\s*(no|0)|maximum-scale\s*=\s*1(\.0)?\b/.test(metaContent);
   add('metaViewport', 'meta viewport', metaBad ? (metaContent ? 'wrong' : 'missing') : 'ok', 'device-width, zoom allowed', !metaBad, metaBad ? (metaContent || 'no tag') + ': phones lay the page out at 980 px without width=device-width; a zoom lock fails low-vision users' : metaContent, '');
+
+  // ---------- the top of the page can be reached ----------
+  // Content that starts above the window at scroll 0 can never be scrolled to (a column centred
+  // with flex or grid and taller than the window). The bottom check cannot see it.
+  const scrollerTop = scroller ? scroller.getBoundingClientRect().top : 0;
+  let worstTop = Infinity, worstEl = null;
+  for (const it of items) {
+    if (it.fixed) continue;
+    const floor = scroller && scroller.contains(it.el) ? scrollerTop : 0;
+    const t = top(it) - floor;
+    if (t < worstTop) { worstTop = t; worstEl = it.el; }
+  }
+  add('topReach', 'top of the page reachable', round(worstTop), '>= 0', worstTop >= -1,
+    worstTop >= -1 ? 'highest: ' + describe(worstEl) + ' at ' + round(worstTop) : describe(worstEl) + ' starts ' + round(-worstTop) + ' px above the window at scroll 0: no scroll brings it back');
+
+  // ---------- fonts, styles and pictures loaded ----------
+  // Fonts or styles from another host that did not load give wrong heights everywhere else.
+  const failedAssets = [];
+  try { for (const f of document.fonts) if (f.status === 'error') failedAssets.push('font ' + f.family); } catch (e) {}
+  for (const l of document.querySelectorAll('link[rel~=stylesheet]')) if (!l.disabled && !l.sheet && l.href) failedAssets.push('stylesheet ' + l.href.slice(-40));
+  for (const im of document.images) if (im.complete && im.naturalWidth === 0 && im.currentSrc && !/\.svg(\?|#|$)/i.test(im.currentSrc) && shown(im)) failedAssets.push('picture ' + im.currentSrc.slice(-40));
+  add('assets', 'fonts, styles, pictures loaded', failedAssets.length, 0, failedAssets.length === 0, [...new Set(failedAssets)].slice(0, 3).join('; ') || 'none failed', ' failed');
+
+  // ---------- the capture shows the state meant ----------
+  if (o.expect) {
+    const seen = document.body.innerText.includes(o.expect);
+    add('state', 'the state meant is shown', seen ? 'found' : 'NOT FOUND', 'text "' + o.expect.slice(0, 40) + '"', seen, seen ? '' : 'this text is not visible: wrong state, or still loading');
+  } else looks.push('no --expect: the script cannot tell if this is the state you meant. Pass a phrase only that state shows.');
 
   // ---------- sideways scroll ----------
   const overshoot = de.scrollWidth - de.clientWidth;
@@ -196,10 +237,11 @@
   let tapCount = 0;
   for (const el of document.body.querySelectorAll(TAP)) {
     if (!shown(el) || el.disabled) continue;
-    let b = el.getBoundingClientRect();
-    if (b.width === 0 || b.height === 0) {
-      const lab = el.labels && [...el.labels].find(l => shown(l)); // hidden native checkbox, styled label
-      if (!lab) continue; b = lab.getBoundingClientRect();
+    let b = el.getBoundingClientRect(), target = el;
+    if (b.width === 0 || b.height === 0 || visuallyHidden(el)) { // hidden native control: the person taps its label or its look-alike
+      target = proxyOf(el);
+      if (!target) continue;
+      b = target.getBoundingClientRect();
     } else if (el.labels && el.labels.length) {
       for (const l of el.labels) { const lb = l.getBoundingClientRect(); if (shown(l) && lb.width * lb.height > b.width * b.height) b = lb; }
     }
@@ -212,9 +254,9 @@
     if (side >= tapLimit - 0.01) continue;
     // a pseudo-element can extend the hit area: probe the corners of a limit-sized box around the centre
     const cx = b.left + b.width / 2, cy = b.top + b.height / 2, h = tapLimit / 2 - 1;
-    const hit = (x, y) => { const t = document.elementFromPoint(x, y); return t && (t === el || el.contains(t) || t.contains(el)); };
+    const hit = (x, y) => { const t = document.elementFromPoint(x, y); return t && (t === target || target.contains(t) || t.contains(target) || t === el || el.contains(t)); };
     if ([[-h, -h], [h, -h], [-h, h], [h, h]].every(([dx, dy]) => hit(cx + dx, cy + dy))) continue;
-    small.push({ el, side });
+    small.push({ el: target, side });
   }
   add('tapSize', 'tap size (smallest side)', small.length ? round(Math.min(...small.map(s => s.side))) : 'all ok', '>= ' + tapLimit, small.length === 0,
     small.length ? small.length + ' of ' + tapCount + ' too small: ' + small.slice(0, 3).map(s => describe(s.el) + ' ' + round(s.side)).join('; ') : tapCount + ' checked');
@@ -235,17 +277,22 @@
     const b = primary.getBoundingClientRect();
     const inside = b.top >= -0.5 && b.bottom <= vh + 0.5 && b.left >= -0.5 && b.right <= de.clientWidth + 0.5;
     let covered = 0;
+    // A disabled button often has pointer-events:none, and then the hit test sees what is under it.
+    // Turn that off for the test, and put it back after.
+    const peOld = primary.style.getPropertyValue('pointer-events'), pePrio = primary.style.getPropertyPriority('pointer-events');
+    primary.style.setProperty('pointer-events', 'auto', 'important');
     for (const fx of [0.1, 0.5, 0.9]) for (const fy of [0.1, 0.5, 0.9]) {
       const t = document.elementFromPoint(Math.min(Math.max(b.left + b.width * fx, 0), vw - 1), Math.min(Math.max(b.top + b.height * fy, 0), vh - 1));
       if (!(t && (t === primary || primary.contains(t)))) covered++;
     }
+    if (peOld) primary.style.setProperty('pointer-events', peOld, pePrio); else primary.style.removeProperty('pointer-events');
     add('primaryVisible', 'main button in first view', inside && !covered ? 'visible' : (inside ? covered + ' of 9 points covered' : 'bottom ' + round(b.bottom) + ' of ' + vh), 'fully inside, nothing over it', inside && !covered,
-      describe(primary) + ' (found by ' + primaryBy + ')', '');
+      describe(primary) + ' (found by ' + primaryBy + ')' + (primary.disabled || primary.getAttribute('aria-disabled') === 'true' ? ', disabled' : ''), '');
   }
 
   // ---------- same edges for title, fields, button ----------
   const titleEl = (o.title && shownEls(o.title)[0]) || shownEls('h1')[0] || shownEls('h2')[0];
-  const fieldEls = shownEls('input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]), select, textarea');
+  const fieldEls = shownEls('input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]), select, textarea').filter(e => !visuallyHidden(e));
   const edgeSet = [['title', titleEl], ...fieldEls.map(e => ['field', e]), ['button', primary]].filter(([, e]) => e);
   const kinds = new Set(edgeSet.map(([k]) => k));
   if (kinds.size < 2) add('edges', 'same edges: title, fields, button', 'skipped', '', true, 'needs at least two of the three on the page', '');
@@ -267,6 +314,32 @@
   const placement = fills ? 'fills' : Math.abs(offset) <= LIMITS.centreBand ? 'centre' : offset < 0 ? 'top' : 'bottom';
   const group = { top: round(gTop), bottom: round(gBottom), topGap: round(gTop), bottomGap: round(vh - gBottom), centreOffset: round(offset * 1000) / 1000, placement, width: round(Math.max(...gi.map(right)) - Math.min(...gi.map(left))) };
 
+  // ---------- a toast or message laid over the content ----------
+  const toasts = [...document.querySelectorAll('[role=status], [role=alert], [aria-live]:not([aria-live=off]), [data-sonner-toast], [class*=toast i]')]
+    .filter(el => shown(el) && (isFixed(el) || /(absolute|fixed|sticky)/.test(styleOf(el).position)));
+  for (const t of toasts.slice(0, 5)) {
+    const tb = t.getBoundingClientRect();
+    const under = items.find(i => !i.fixed && !t.contains(i.el) && !i.el.contains(t) && i.rects.some(r => Math.min(r.right, tb.right) - Math.max(r.left, tb.left) > LIMITS.overlapTol && Math.min(r.bottom, tb.bottom) - Math.max(r.top, tb.top) > LIMITS.overlapTol));
+    if (under) looks.push('a message or toast ' + describe(t) + ' lies over ' + describe(under.el) + ': wait until it is gone (about 5 s) and measure again; if it covers a field or the button for as long as it shows, that is a finding');
+  }
+
+  // ---------- a block centred between what is above and what is below ----------
+  // --form SEL names the block the design centres (title, fields, error) between a top part (logo)
+  // and a bottom part (button, legal line). The content group cannot check this: it holds the logo and the foot too.
+  if (o.form) {
+    const fel = shownEls(o.form)[0];
+    if (!fel) add('formCentred', 'block centred between neighbours', 'not found', '', false, '--form ' + o.form + ' matches nothing visible', '');
+    else {
+      const fb = fel.getBoundingClientRect();
+      const others = items.filter(i => !fel.contains(i.el) && !i.el.contains(fel));
+      const above = others.filter(i => bottom(i) <= fb.top + 1).reduce((m, i) => Math.max(m, bottom(i)), 0);
+      const below = others.filter(i => top(i) >= fb.bottom - 1).reduce((m, i) => Math.min(m, top(i)), vh);
+      const spaceAbove = fb.top - above, spaceBelow = below - fb.bottom, diff = Math.abs(spaceAbove - spaceBelow), lim = LIMITS.moveShare * vh;
+      add('formCentred', 'block centred between neighbours', round(diff), '<= ' + round(lim), diff <= lim + 0.01,
+        'space above ' + round(spaceAbove) + ' (to ' + (above ? 'the thing over it' : 'the window top') + '), below ' + round(spaceBelow) + ' (to ' + (below < vh ? 'the thing under it' : 'the window bottom') + ') for ' + describe(fel));
+    }
+  }
+
   // ---------- safe area ----------
   const cover = /viewport-fit\s*=\s*cover/.test(metaContent || '');
   let usesEnv = false, unreadable = 0;
@@ -284,7 +357,7 @@
   let coveredBy = '';
   for (const el of document.body.querySelectorAll('*')) {
     const cs = styleOf(el);
-    if (cs.position !== 'fixed' && cs.position !== 'sticky') continue;
+    if (cs.position !== 'fixed') continue; // a sticky bar sits in the flow at the end of the page: nothing hides under it
     if (!shown(el)) continue;
     const b = el.getBoundingClientRect();
     if (b.width < vw * 0.4 || b.height === 0 || b.bottom < vh - 2 || b.top <= vh * 0.3) continue; // a bar along the bottom edge

@@ -21,6 +21,10 @@ Options:
   --label TEXT       name for the report, e.g. "sign-in error"
   --primary SEL      CSS selector of the main button (default: [data-primary], the submit button, the largest button)
   --title SEL        CSS selector of the title (default: first h1, then h2)
+  --expect TEXT      a phrase only the state you mean shows (e.g. "attempts remaining"). The check fails when it is not
+                     visible, so a busy or half-loaded page is never measured as the wrong state.
+  --form SEL         the block the design centres between a top part and a bottom part (title, fields, error).
+                     Checks its space above against its space below (at most 5% of the height apart).
   --scrolls          the page is meant to scroll (a list, an article): skip the "main button in first view" check
   --windows          a Windows row: when the page scrolls, a classic scrollbar takes 15 px of width.
                      Worst case: the size you give is taken as the width with no scrollbar.
@@ -66,7 +70,7 @@ function measure(width) {
     r = ab(['set', 'viewport', String(width), String(H)]);
     if (r.status !== 0) die(`agent-browser could not set the viewport: ${r.stderr || r.stdout}`.trim(), 2);
   }
-  const opts = { primary: opt.primary || null, title: opt.title || null, scrolls: !!opt.scrolls };
+  const opts = { primary: opt.primary || null, title: opt.title || null, scrolls: !!opt.scrolls, form: opt.form || null, expect: opt.expect || null };
   r = ab(['eval', '--stdin', '--json'], `window.__screenReviewOpts = ${JSON.stringify(opts)};\n${script}`);
   let out;
   try { out = JSON.parse(r.stdout); } catch { die(`no answer from the page. Is session "${session}" open? ${r.stderr || r.stdout}`.trim(), 2); }
@@ -103,7 +107,7 @@ console.log(`size ${res.size.vw}x${res.size.vh} (page width ${res.size.clientWid
 console.log(` ${pad('CHECK', 34)}${pad('MEASURED', 22)}${pad('LIMIT', 32)}RESULT`);
 rows.forEach(r => console.log(r));
 console.log(` content group: ${g.placement}, ${g.topGap}px from the top, ${g.bottomGap}px from the bottom of the first view, ${g.width}px wide`);
-if (res.scrolls) console.log(` the page scrolls${res.innerScroller ? ' inside ' + res.innerScroller : ''}`);
+if (res.scrolls) console.log(` the page scrolls${res.innerScroller ? ' inside ' + res.innerScroller : ''}: take two pictures, the first view and the end (name it -end). The table cell is the first view.`);
 if (emulatedScrollbar) console.log(` Windows scrollbar: page scrolls, so ${res.limits.scrollbar}px were taken off the width`);
 if (res.scrolls && res.scrollbarWidth === 0 && W >= 768 && !opt.windows) console.log(' LOOK: scrollbars are overlay here. On Windows a scrolling page is 15px narrower: run again with --windows.');
 for (const l of res.looks) console.log(` LOOK: ${l}`);

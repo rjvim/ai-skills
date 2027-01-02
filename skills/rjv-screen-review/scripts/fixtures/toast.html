@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toast over the title</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; padding: 24px 20px; }
+  h1 { margin: 0 0 12px; font-size: 28px; line-height: 1.2; }
+  button { font: inherit; height: 48px; width: 100%; }
+  .toast { position: fixed; top: 12px; left: 20px; right: 20px; background: #222; color: #fff; padding: 12px; border-radius: 8px; }
+</style></head>
+<body>
+  <h1>Enter the code</h1>
+  <button type="submit">Verify</button>
+  <div class="toast" role="status">Code sent to your phone</div>
+</body></html>

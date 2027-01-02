@@ -19,4 +19,8 @@ node <this skill>/scripts/screen-measure.mjs --session kb --no-resize --label "s
 
 5. iOS: the simulator works the same way for the picture. The page does not resize there, only the visual viewport does, so the measurement is less reliable: trust the picture.
 
+## Pictures someone else took
+
+Use another agent's keyboard pictures only when the report records, for each: who took it, the device and Android or iOS version, the browser, the build or commit the page ran, and the time. A picture taken before the commit under review says nothing about it. If one of these is missing, write "seen in a borrowed picture, not verified" in the cell and list it under "Borrowed pictures" in the report. Never write `ok` for a cell you only saw in a borrowed picture.
+
 Not run on an emulator when this file was written: the commands in step 4 follow the documented Chrome remote debugging and the `agent-browser connect` help text. If one fails, say so in the report and review by picture alone.

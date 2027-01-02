@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tab control with hidden radios</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; padding: 24px 20px; position: relative; }
+  h1 { margin: 0 0 16px; font-size: 28px; line-height: 1.2; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+  .tabs input { position: absolute; left: 0; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); border: 0; }
+  .tabs span { flex: 1; display: block; min-height: 48px; line-height: 48px; text-align: center; border: 1px solid #999; border-radius: 8px; }
+  .tabs input:checked + span { background: #222; color: #fff; }
+  button { font: inherit; height: 48px; width: 100%; }
+</style></head>
+<body>
+  <h1>Sign in</h1>
+  <div class="tabs">
+    <input type="radio" name="t" id="t1" checked><span>Mobile</span>
+    <input type="radio" name="t" id="t2"><span>Email</span>
+  </div>
+  <button type="submit">Send code</button>
+</body></html>

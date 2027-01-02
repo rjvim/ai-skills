@@ -3,6 +3,7 @@
 Reviewer: <name or agent and model>. I did not build these screens.
 Reviewed at: <commit or build, date>. App: <url>.
 Today's page compared: <yes, pictures at <path> / no, new screen>.
+Platforms and made-up customers: <each one below has its own table, for example Carnelian; MFStack; customer with no logo; longest name; palest brand colour>.
 
 ## Verdict
 
@@ -12,11 +13,15 @@ Today's page compared: <yes, pictures at <path> / no, new screen>.
 
 ## Cells
 
+One table for each platform or made-up customer. Name it on the line above.
+
+**<platform or customer>**
+
 | Screen / state | Phone 390x844 | Short phone 375x553 | Phone, keyboard open | Short laptop 1351x625 | Short laptop 1280x680 | Standard 1440x900 | Tall 1728x1000 |
 |---|---|---|---|---|---|---|---|
 | <sign-in / first paint> | ok | F2 | not checked: <why> | ok | ok | ok | ok |
 
-`ok` = picture opened, script passed. `F<n>` = finding n. `not checked` = say why.
+`ok` = picture opened, script passed, the `--expect` phrase on the picture. `F<n>` = finding n. `not checked` = say why. A page that scrolls: the cell is the first view; the `-end` picture is named in the finding.
 
 ## Findings, worst first
 
@@ -39,6 +44,10 @@ AGAINST TODAY: <asked for: quote, who, when | not asked for | not applicable>
 ## Not checked
 
 - <cell, state or kind of fault not covered, and why>
+
+## Borrowed pictures
+
+- <picture, who took it, device and version, browser, build or commit, time; or "none">
 
 ## Files
 
