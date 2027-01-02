@@ -60,7 +60,8 @@ const here = dirname(fileURLToPath(import.meta.url));
 const script = readFileSync(join(here, 'measure.js'), 'utf8');
 
 function ab(args, input) {
-  const r = spawnSync('agent-browser', ['--session', session, ...args], { encoding: 'utf8', input, maxBuffer: 64 * 1024 * 1024 });
+  const r = spawnSync('agent-browser', ['--session', session, ...args], { encoding: 'utf8', input, maxBuffer: 64 * 1024 * 1024, timeout: 60000 });
+  if (r.error && r.error.code === 'ETIMEDOUT') die('agent-browser did not answer in 60 s. Close your own session and run again.', 2);
   if (r.error) die(`cannot run agent-browser (${r.error.code}). Install it (npm i -g agent-browser) and run again.`, 2);
   return r;
 }

@@ -14,9 +14,10 @@
     // 16 = Material 3 compact-window margin.
     sideGap: 16,
     // Smallest side of a tap target, CSS px. 44 touch (Apple HIG; emil-touch-and-accessibility),
-    // 40 desktop (emil-ui-polish). Below 768 wide a page counts as touch.
+    // 24 desktop (WCAG 2.5.8). Below 768 wide a page counts as touch.
     tapTouch: 44,
-    tapDesktop: 40,
+    tapDesktop: 24, // WCAG 2.2 SC 2.5.8 (AA), target size minimum, for a pointer. emil-ui-polish asks 40: shown as LOOK.
+    tapDesktopLook: 40,
     touchMaxWidth: 768,
     // Title, fields and button share a left edge or a centre, CSS px of play.
     edgeTol: 1,
@@ -35,6 +36,15 @@
 
   await document.fonts.ready;
   await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+
+  // Jump, never glide: a page with scroll-behavior:smooth is still moving 2 frames after scrollTo.
+  // Then wait until the position stops changing.
+  const jump = async (y, sc) => {
+    const get = () => (sc ? sc.scrollTop : window.scrollY);
+    if (sc) sc.scrollTo({ top: y, behavior: 'instant' }); else window.scrollTo({ top: y, behavior: 'instant' });
+    let last = -1, same = 0;
+    for (let i = 0; i < 90 && same < 3; i++) { await new Promise(r => requestAnimationFrame(r)); const c = get(); same = c === last ? same + 1 : 0; last = c; }
+  };
 
   const de = document.documentElement;
   const vw = innerWidth, vh = innerHeight;
@@ -63,6 +73,17 @@
     const b = el.getBoundingClientRect(), cs = styleOf(el);
     return (b.width <= 2 && b.height <= 2) || /rect\(\s*0(px)?[ ,]+0(px)?[ ,]+0(px)?[ ,]+0(px)?\s*\)/.test(cs.clip) || /inset\(\s*(50%|100%)/.test(cs.clipPath);
   };
+  // An input that draws nothing (an overlay over boxes that are drawn by other elements): the person
+  // sees and taps the boxes, so the input itself is not measured.
+  const clear = c => /^rgba\(.*,\s*0\)$/.test(c) || c === 'transparent';
+  const unseen = el => {
+    if (!el.matches('input, textarea')) return false;
+    const cs = styleOf(el);
+    const noBorder = ['Top', 'Right', 'Bottom', 'Left'].every(k => parseFloat(cs['border' + k + 'Width']) === 0 || cs['border' + k + 'Style'] === 'none');
+    return parseFloat(cs.opacity) < 0.05 || (clear(cs.color) && clear(cs.backgroundColor) && noBorder && cs.boxShadow === 'none');
+  };
+  // Text in a screen-reader-only element (1 px, clipped) is not on the screen.
+  const srOnly = el => { for (let a = el; a && a !== document.body && a !== de; a = a.parentElement) if (visuallyHidden(a)) return true; return false; };
   const proxyOf = el => {
     const cands = [...(el.labels || []), el.nextElementSibling, el.previousElementSibling, el.closest('[role=tab], [role=radio], [role=checkbox]')]
       .filter(c => c && c !== el && shown(c) && !visuallyHidden(c));
@@ -82,13 +103,13 @@
   for (let n = walker.nextNode(); n; n = walker.nextNode()) {
     if (n.nodeType === 3) {
       const p = n.parentElement;
-      if (!p || SKIP.has(p.tagName) || !n.textContent.trim() || !shown(p)) continue;
+      if (!p || SKIP.has(p.tagName) || !n.textContent.trim() || !shown(p) || srOnly(p)) continue;
       const r = document.createRange(); r.selectNodeContents(n);
       const rs = [...r.getClientRects()].filter(x => x.width > 0 && x.height > 0);
       if (!rs.length) continue;
       if (!textByEl.has(p)) textByEl.set(p, []);
       textByEl.get(p).push(...rs);
-    } else if (n.matches && (n.matches(CONTROL) || n.matches(MEDIA)) && !SKIP.has(n.tagName) && !seenEl.has(n) && shown(n) && !(n.matches(CONTROL) && visuallyHidden(n))) {
+    } else if (n.matches && (n.matches(CONTROL) || n.matches(MEDIA)) && !SKIP.has(n.tagName) && !seenEl.has(n) && shown(n) && !(n.matches(CONTROL) && (visuallyHidden(n) || unseen(n)))) {
       const b = n.getBoundingClientRect();
       if (b.width > 0 && b.height > 0) { seenEl.add(n); items.push({ el: n, kind: n.matches(CONTROL) ? 'control' : 'media', rects: [b], fixed: isFixed(n) }); }
     }
@@ -119,8 +140,7 @@
   }
   const scrolls = scrollsPage || !!scroller;
 
-  window.scrollTo(0, 0); if (scroller) scroller.scrollTop = 0;
-  await new Promise(r => requestAnimationFrame(r));
+  await jump(0); if (scroller) await jump(0, scroller);
   // re-read rects at scroll 0
   const refresh = it => { if (it.kind === 'text') { it.rects = []; for (const n of it.el.childNodes) if (n.nodeType === 3 && n.textContent.trim()) { const r = document.createRange(); r.selectNodeContents(n); it.rects.push(...[...r.getClientRects()].filter(x => x.width > 0 && x.height > 0)); } } else it.rects = [it.el.getBoundingClientRect()]; };
   items.forEach(refresh);
@@ -180,7 +200,11 @@
   add('sideScroll', 'sideways scroll', Math.max(0, overshoot), 0, overshoot <= 1, offenders.slice(0, 3).map(x => describe(x.el) + ' +' + round(x.over)).join('; '));
 
   // ---------- gutters: text and controls against the page edges ----------
-  const gutterItems = items.filter(i => i.kind !== 'media');
+  // A control with no frame of its own (a "Back" button drawn as plain text) is measured by its words:
+  // its padding is not something the person sees.
+  const framed = el => { const cs = styleOf(el); return ['Top', 'Right', 'Bottom', 'Left'].some(k => parseFloat(cs['border' + k + 'Width']) > 0 && cs['border' + k + 'Style'] !== 'none') || !clear(cs.backgroundColor) || cs.boxShadow !== 'none'; };
+  const ghost = i => i.kind === 'control' && !i.el.matches('input, select, textarea') && i.el.textContent.trim() && !framed(i.el);
+  const gutterItems = items.filter(i => i.kind !== 'media' && !ghost(i));
   let minL = Infinity, minR = Infinity, elL = null, elR = null;
   for (const it of gutterItems) {
     const l = left(it), r = de.clientWidth - right(it);
@@ -233,12 +257,12 @@
   const touch = vw < LIMITS.touchMaxWidth;
   const tapLimit = touch ? LIMITS.tapTouch : LIMITS.tapDesktop;
   const TAP = 'a[href], button, input:not([type=hidden]), select, textarea, summary, [role=button], [role=link], [role=checkbox], [role=radio], [role=tab], [role=switch], [tabindex]:not([tabindex="-1"])';
-  const small = [];
+  const small = [], belowLook = [];
   let tapCount = 0;
   for (const el of document.body.querySelectorAll(TAP)) {
     if (!shown(el) || el.disabled) continue;
     let b = el.getBoundingClientRect(), target = el;
-    if (b.width === 0 || b.height === 0 || visuallyHidden(el)) { // hidden native control: the person taps its label or its look-alike
+    if (b.width === 0 || b.height === 0 || visuallyHidden(el) || unseen(el)) { // hidden native control: the person taps its label or its look-alike
       target = proxyOf(el);
       if (!target) continue;
       b = target.getBoundingClientRect();
@@ -251,15 +275,17 @@
     }
     tapCount++;
     const side = Math.min(b.width, b.height);
-    if (side >= tapLimit - 0.01) continue;
+    if (side >= tapLimit - 0.01) { if (!touch && side < LIMITS.tapDesktopLook - 0.01) belowLook.push(describe(target) + ' ' + round(side)); continue; }
     // a pseudo-element can extend the hit area: probe the corners of a limit-sized box around the centre
     const cx = b.left + b.width / 2, cy = b.top + b.height / 2, h = tapLimit / 2 - 1;
-    const hit = (x, y) => { const t = document.elementFromPoint(x, y); return t && (t === target || target.contains(t) || t.contains(target) || t === el || el.contains(t)); };
+    const hit = (x, y) => { const t = document.elementFromPoint(x, y); return t && (t === target || target.contains(t) || t === el || el.contains(t)); }; // a parent that holds the control is not its hit area
     if ([[-h, -h], [h, -h], [-h, h], [h, h]].every(([dx, dy]) => hit(cx + dx, cy + dy))) continue;
     small.push({ el: target, side });
   }
   add('tapSize', 'tap size (smallest side)', small.length ? round(Math.min(...small.map(s => s.side))) : 'all ok', '>= ' + tapLimit, small.length === 0,
     small.length ? small.length + ' of ' + tapCount + ' too small: ' + small.slice(0, 3).map(s => describe(s.el) + ' ' + round(s.side)).join('; ') : tapCount + ' checked');
+
+  if (belowLook.length) looks.push(belowLook.length + ' controls are under ' + LIMITS.tapDesktopLook + ' px (emil-ui-polish asks 40 for a pointer; WCAG asks 24, which they meet): ' + belowLook.slice(0, 3).join('; '));
 
   // ---------- main button visible without scrolling ----------
   const shownEls = sel => [...document.querySelectorAll(sel)].filter(shown);
@@ -292,14 +318,30 @@
 
   // ---------- same edges for title, fields, button ----------
   const titleEl = (o.title && shownEls(o.title)[0]) || shownEls('h1')[0] || shownEls('h2')[0];
-  const fieldEls = shownEls('input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]), select, textarea').filter(e => !visuallyHidden(e));
-  const edgeSet = [['title', titleEl], ...fieldEls.map(e => ['field', e]), ['button', primary]].filter(([, e]) => e);
+  const FIELD = 'input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]), select, textarea';
+  const fieldEls = shownEls(FIELD).filter(e => !visuallyHidden(e));
+  // What the person sees as the field: the widest ancestor (3 levels) that holds this one field and neither
+  // the title nor the main button. A "+91" in front or an eye button behind sits inside it.
+  const frameOf = f => {
+    let best = f;
+    for (let a = f.parentElement, n = 0; a && a !== document.body && n < 3; a = a.parentElement, n++) {
+      if ((titleEl && a.contains(titleEl)) || (primary && a.contains(primary)) || a.querySelectorAll(FIELD).length !== 1) break;
+      best = a;
+    }
+    return best;
+  };
+  const edgeSet = [['title', titleEl], ...fieldEls.filter(e => !unseen(e)).map(e => ['field', e]), ['button', primary]].filter(([, e]) => e);
   const kinds = new Set(edgeSet.map(([k]) => k));
   if (kinds.size < 2) add('edges', 'same edges: title, fields, button', 'skipped', '', true, 'needs at least two of the three on the page', '');
   else {
-    const boxes = edgeSet.map(([k, e]) => ({ k, e, b: e.getBoundingClientRect() }));
+    const boxes = edgeSet.map(([k, e]) => {
+      const b = (k === 'field' ? frameOf(e) : e).getBoundingClientRect();
+      // a title whose words are centred is compared by where its words sit, not by its box
+      if (k === 'title' && styleOf(e).textAlign === 'center') { const r = document.createRange(); r.selectNodeContents(e); const t = r.getBoundingClientRect(); if (t.width > 0) return { k, e, b: { left: b.left, width: b.width, centre: t.left + t.width / 2 } }; }
+      return { k, e, b: { left: b.left, width: b.width, centre: b.left + b.width / 2 } };
+    });
     const spread = f => { const v = boxes.map(f); return Math.max(...v) - Math.min(...v); };
-    const sl = spread(x => x.b.left), sc = spread(x => x.b.left + x.b.width / 2);
+    const sl = spread(x => x.b.left), sc = spread(x => x.b.centre);
     const best = Math.min(sl, sc);
     add('edges', 'same edges: title, fields, button', round(best), '<= ' + LIMITS.edgeTol, best <= LIMITS.edgeTol + 0.01,
       'left edges differ by ' + round(sl) + ', centres by ' + round(sc) + ' across ' + boxes.length + ' boxes: ' + boxes.slice(0, 4).map(x => x.k + ' ' + round(x.b.left)).join(', '));
@@ -348,8 +390,7 @@
   group.safeAreaCover = cover; group.safeAreaPadding = usesEnv;
 
   // ---------- room under the last thing, at the end of the page ----------
-  if (scroller) scroller.scrollTop = scroller.scrollHeight; else window.scrollTo(0, de.scrollHeight);
-  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+  if (scroller) await jump(scroller.scrollHeight, scroller); else await jump(de.scrollHeight);
   items.forEach(refresh);
   const flow = items.filter(i => !i.fixed && (!scroller || scroller.contains(i.el)));
   const last = flow.reduce((m, i) => (bottom(i) > bottom(m) ? i : m), flow[0]);
@@ -367,7 +408,7 @@
   add('bottomGap', 'space under the last thing', round(gap), '>= ' + LIMITS.bottomGap, gap >= LIMITS.bottomGap - 0.01,
     'last: ' + describe(last.el) + (coveredBy ? '; a fixed bar ' + coveredBy + ' starts at ' + round(endEdge) : '') + (scrolls ? '; measured at the end of the scroll' : '; the page does not scroll'));
 
-  window.scrollTo(0, 0); if (scroller) scroller.scrollTop = 0;
+  await jump(0); if (scroller) await jump(0, scroller);
 
   return JSON.stringify({
     empty: false, url: location.href, title: document.title,

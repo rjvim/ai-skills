@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fields with a prefix and an eye button, centred title</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; }
+  main { max-width: 420px; margin: 0 auto; padding: 24px 20px; }
+  h1 { display: table; margin: 0 auto 16px; text-align: center; font-size: 28px; line-height: 1.2; }
+  .row { display: flex; align-items: center; border: 1px solid #999; border-radius: 8px; margin-bottom: 12px; }
+  .row span { padding: 0 12px; line-height: 48px; }
+  .row input { flex: 1; min-width: 0; border: 0; height: 48px; font: inherit; padding: 0 12px; }
+  .row button { width: 44px; height: 48px; border: 0; background: none; }
+  button.go { font: inherit; height: 48px; width: 100%; }
+</style></head>
+<body><main>
+  <h1>Sign in</h1>
+  <div class="row"><span>+91</span><input type="tel" aria-label="Mobile number"></div>
+  <div class="row"><input type="password" aria-label="Password"><button type="button" aria-label="Show">o</button></div>
+  <button class="go" type="submit">Continue</button>
+</main></body></html>

@@ -6,14 +6,16 @@
 set -u
 here="$(cd "$(dirname "$0")" && pwd)"
 session="sr-fixtures-$$"
+limit="${CASE_SECONDS:-90}"   # one case may take this long; a hung browser fails the case instead of the run
 pass=0; fail=0
-cleanup() { agent-browser --session "$session" close >/dev/null 2>&1; }
+cleanup() { perl -e 'alarm shift; exec @ARGV' 20 agent-browser --session "$session" close >/dev/null 2>&1; }
 trap cleanup EXIT
 
 t() {
   local name="$1" fixture="$2" size="$3" want="$4" text="$5"; shift 5
   local out code
-  out="$(node "$here/screen-measure.mjs" --session "$session" --size "$size" --url "file://$here/fixtures/$fixture" "$@" 2>&1)"; code=$?
+  out="$(perl -e 'alarm shift; exec @ARGV' "$limit" node "$here/screen-measure.mjs" --session "$session" --size "$size" --url "file://$here/fixtures/$fixture" "$@" 2>&1)"; code=$?
+  if [ "$code" = 142 ]; then out="TIMED OUT after ${limit}s: the browser did not answer"; cleanup; fi
   local ok=1
   [ "$code" = "$want" ] || ok=0
   if [ "$text" != "-" ]; then printf '%s' "$out" | grep -qF -- "$text" || ok=0; fi
@@ -50,6 +52,15 @@ t "12 state missing fails"          good.html      390x844  1 "NOT FOUND" --expe
 # 13 the top can be reached
 t "13 cut-off top fails"            cutoff.html    390x844  1 "no scroll brings it back" --scrolls
 t "13 good page top reachable"      good.html      1351x625 0 "top of the page reachable"
+# round 2: false alarms that must stay gone, and the real faults beside them that must still fail
+t "R2-1 smooth scroll: gap is 28.4"   smoothscroll.html 390x500 0 "28.4px" --scrolls
+t "R2-2 prefix, eye, centred title" prefixfields.html 390x844 0 "RESULT: every measured check passes"
+t "R2-3 hidden label, overlay input" otp.html       390x844  0 "RESULT: every measured check passes"
+t "R2-4 plain-text Back button"     ghostback.html 390x844  0 "RESULT: every measured check passes"
+t "R2-5 24 and 30 px at desktop"    taps-desktop.html 1351x625 0 "LOOK: 3 controls are under 40"
+t "R2-5 30 px tab fails on a phone" taps-desktop.html 390x844 1 "tap size"
+t "R2-5 20 px control fails at desktop" bad.html    1351x625 1 "a.tiny 20"
+t "R2 real: left-aligned title vs field" bad.html   390x844  1 "same edges"
 
 echo "$pass passed, $fail failed"
 [ "$fail" = 0 ]
