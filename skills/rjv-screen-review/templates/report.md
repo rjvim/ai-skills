@@ -3,7 +3,7 @@
 Reviewer: <name or agent and model>. I did not build these screens.
 Reviewed at: <commit or build, date>. App: <url>.
 Today's page compared: <yes, pictures at <path> / no, new screen>.
-Platforms and made-up customers: <each one below has its own table, for example Carnelian; MFStack; customer with no logo; longest name; palest brand colour>.
+Platforms and made-up customers: <each one below has its own table, for example customer A; customer B; customer with no logo; longest name; palest brand colour>.
 
 ## Verdict
 
