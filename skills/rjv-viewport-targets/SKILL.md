@@ -124,6 +124,8 @@ but not the taskbar, scaling or font rendering.
 Done when every row has a screenshot, each required element passes the three checks on the short rows, and the tall
 row matches its before screenshot.
 
+To review a finished screen at these sizes as someone who did not build it, with a measuring script and a report, use `rjv-screen-review`.
+
 ## Evidence
 
 A client app, short-screens feature, 2026-09-25: the home hero was cut off at 1351 × 625 and 1280 × 680 on real

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bad sign-in</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; }
+  main { padding: 8px 8px 4px 8px; }
+  .art { height: 520px; background: #eee; }
+  h1 { margin: 0 0 12px 32px; font-size: 28px; line-height: 1.2; }
+  input { font: inherit; height: 48px; padding: 0 12px; width: 100%; display: block; margin-bottom: 12px; }
+  button { font: inherit; height: 48px; width: 70%; margin-left: 0; }
+  .wide { width: 430px; background: #fdd; height: 20px; }
+  .card { width: 150px; height: 40px; overflow: hidden; background: #def; }
+  a.tiny { display: inline-block; width: 20px; height: 20px; background: #ccc; }
+  p.legal { margin: 8px 0 0; font-size: 13px; color: #555; }
+  .a, .b { margin: 0; } .b { position: relative; top: -10px; }
+</style></head>
+<body><main>
+  <div class="art"></div>
+  <h1>Sign in</h1>
+  <input type="tel" placeholder="Mobile number" aria-label="Mobile number">
+  <button type="submit">Send code</button>
+  <div class="wide"></div>
+  <div class="card">A long name that does not fit inside the small box at all</div>
+  <a class="tiny" href="#" aria-label="help"></a>
+  <p class="a">Need help signing in to your account</p>
+  <p class="b">Call the support desk on weekdays</p>
+  <p class="legal">By continuing you accept the terms and the privacy policy.</p>
+</main></body></html>

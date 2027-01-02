@@ -127,11 +127,12 @@ the real app.
 
 ## Step 7. Hold a style
 
-Fix the screen sizes a UI must fit and the shape TypeScript code takes.
+Fix the screen sizes a UI must fit, review a screen against them, and set the shape TypeScript code takes.
 
 | Skill | Stage | What it does |
 |---|---|---|
 | [`rjv-viewport-targets`](./skills/rjv-viewport-targets/SKILL.md) | Sandbox | Screen sizes a web UI must fit (including short laptop windows like 1351 × 625), two opt-in height variants (`fit-screen` and `fit-screen-tight`), non-shrinking reading type, `svh` height budget, and fully-visible checks. |
+| [`rjv-screen-review`](./skills/rjv-screen-review/SKILL.md) | Sandbox | Review a web screen you did not build from the running app: every state at phone, short phone, short Windows laptop, standard and tall sizes, a measuring script (space under the last line, sides, cut-off text, sideways scroll, tap size, main button, shared edges, where the content sits against today's page), a fixed report, and which `emil-*` skill to open for each kind of fault. |
 | [`rjv-ts-code-style`](./skills/rjv-ts-code-style/SKILL.md) | Sandbox | Strict TypeScript and TSX conventions in a pnpm monorepo: package-name / `./` / `@/` / `#src/` imports (never `../`), kebab-case files, `exports`, shared tsconfig package, no `enum` or `any`. |
 
 ## Step 8. Draw it
