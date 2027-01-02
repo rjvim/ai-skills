@@ -41,6 +41,8 @@ node <this skill>/scripts/screen-measure.mjs --session S --size 390x844 --label 
 
 It checks, with a number and a limit for each: space under the last visible thing, space at the sides, text cut off or overlapping, sideways scroll, tap size, main button visible without scrolling, the same edges for title, fields and button, and where the content group sits (top, centre, fills) against today's page. Exit 0 all pass, 1 a check failed, 3 nothing to measure. A blank page is never a pass. The limits and where each comes from are in `LIMITS.md`; read it when a check fails and you need the reason.
 
+Use a browser session name of your own, and close only that one. Never run `agent-browser close --all`: it closes other agents' browsers too.
+
 Take a picture of every cell too (`agent-browser screenshot`; `rjv-hidpi-fullpage` for a tall page). A passing script says nothing about how the page looks.
 
 Done when every cell has a JSON and a picture with a name that holds size, screen and state.
