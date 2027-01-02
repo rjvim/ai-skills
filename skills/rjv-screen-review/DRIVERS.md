@@ -1,6 +1,6 @@
 # Run the measuring script with your own driver
 
-Read this when the screen needs a flow with state (a code, an MPIN, a session that only a script can reach, a run over ssh), or when the browser is not driven by agent-browser. `screen-measure.mjs` only sets the size, opens the page, runs `measure.js` and prints. `measure.js` alone needs nothing but a page to run in.
+Read this when the screen needs a flow with state (several steps before the screen shows, a run over ssh), or when the browser is not driven by agent-browser. `screen-measure.mjs` only sets the size, opens the page, runs `measure.js` and prints. `measure.js` alone needs nothing but a page to run in.
 
 ## Run `measure.js` alone
 
@@ -29,4 +29,4 @@ Not tested: Playwright `page.evaluate(text)` and CDP `Runtime.evaluate` with `aw
 | Prints the table, the exit code, `--out` JSON with `findings` | Write the result JSON yourself, with the size and the state in its name. |
 | Checks the size is the same as the baseline's | Check it. |
 
-The wrapper cannot do what your driver does: type the code, wait for the server, reach the state. Write down in the report how your driver reached each state, and pass `expect` so the script can tell that it did.
+The wrapper cannot do what your driver does: fill the form, wait for the server, reach the state. Reach a state behind a sign-in with the project's own test account and its documented way to sign in on a test environment. Never ask for, read, print or write down a real person's password, code or token, and leave them out of the script, the JSON and the report. Write down in the report how your driver reached each state, and pass `expect` so the script can tell that it did.
