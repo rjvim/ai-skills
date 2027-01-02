@@ -108,7 +108,7 @@ harder to place. So keep the loop fast:
 
 - Run only the checks the diff triggers: touched files, the slice's
   own scenarios, the checklist items whose trigger matches.
-- One heavy run per merge batch, before the commit, never per edit.
+- Before a merge, one run of the test files of what the branch changed, once its code is finished. No full suite before a merge: the full suite runs once a night on main. Never a heavy run per edit.
 - On a loaded machine, run test files one at a time with a longer
   timeout. A timeout under load is not a pass: rerun the file alone
   once to place the cause, and say in the commit body that the first
